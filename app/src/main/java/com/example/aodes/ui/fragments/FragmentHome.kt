@@ -1,0 +1,91 @@
+package com.example.aodes.ui.fragments
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.aodes.R
+import com.example.aodes.data.model.DataCatalogMenu
+import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.databinding.FragmentHomeBinding
+import com.example.aodes.ui.adapters.AdapterRecyclerHome
+
+class FragmentHome : Fragment() {
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val adapter = AdapterRecyclerHome(
+            listOf(
+                SealedHomeFragment.Header,
+                SealedHomeFragment.Categories(
+                    listOf(
+                        DataCatalogMenu(
+                            1,
+                            "Квадроциклы",
+                            "Квадроциклы AODES с двигателями 650 см³, 800 см³ и 1000 см³ на короткой (одноместной) и длинной (двухместной) базе",
+                            R.drawable.kv_1
+                        ),
+                        DataCatalogMenu(
+                            2,
+                            "Снегоходы",
+                            "Утилитарные снегоходы AODES SnowCross и SiberiaCross с двумя вариантами гусениц: 508 мм и 600 мм, с двумя вариантами подвесок: рычажной и телескопической, с объемом двигателя 1000 см.",
+                            R.drawable.sn_1
+                        ),
+                        DataCatalogMenu(
+                            3,
+                            "Квадроциклы",
+                            "Квадроциклы AODES с двигателями 650 см³, 800 см³ и 1000 см³ на короткой (одноместной) и длинной (двухместной) базе",
+                            R.drawable.kv_1
+                        ),
+                        DataCatalogMenu(
+                            4,
+                            "Снегоходы",
+                            "Утилитарные снегоходы AODES SnowCross и SiberiaCross с двумя вариантами гусениц: 508 мм и 600 мм, с двумя вариантами подвесок: рычажной и телескопической, с объемом двигателя 1000 см.",
+                            R.drawable.sn_1
+                        )
+                    )
+                ),
+                SealedHomeFragment.News(
+                    listOf(
+                        DataNewsRecyclerHome(
+                            1,
+                            "«Цена, которая греет» — снегоход AODES от 1 200 000 ₽",
+                            "Только до 31 января 2026 года, при покупке снегохода AODES Snowcross 1000 SWT действует специальная цена на данную модель.",
+                            R.drawable.news_test,
+                            "Условия акции  >"
+                        ),
+                        DataNewsRecyclerHome(
+                            1,
+                            "Выгода до 300 000 ₽ на технику AODES",
+                            "Только до 31 января 2026 года специальные предложения на модельный ряд AODES с выгодой до 300 000 рублей!",
+                            R.drawable.news_test,
+                            "Подробные условия  >")
+                    )
+                )
+            )
+        )
+
+        binding.recyclerHome.adapter = adapter
+        binding.recyclerHome.layoutManager = LinearLayoutManager(requireContext())
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

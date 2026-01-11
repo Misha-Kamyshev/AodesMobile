@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">test</string>
+    <string name="fragmentHome">HOME FRAGMENT</string>
+    <string name="fragmentSearch">SEARCH FRAGMENT</string>
+    <string name="fragmentCart">CART FRAGMENT</string>
+    <string name="fragmentCatalog">CATALOG FRAGMENT</string>
+    <string name="fragmentMenu">MENU FRAGMENT</string>
+</resources>

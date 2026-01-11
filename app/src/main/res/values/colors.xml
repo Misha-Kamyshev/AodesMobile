@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="black">@android:color/black</color>
+    <color name="white">@android:color/white</color>
+
+    <color name="red">#f02c3c</color>
+    <color name="gray">#4B494C</color>
+    <color name="dark_blue">#0e131d</color>
+
+    <color name="background_searchEdit">#F0F0F0</color>
+    <color name="hint_color_searchEdit">#808080</color>
+    <color name="background_toolbars">@android:color/white</color>
+
+    <color name="ic_catalog_menu">@color/gray</color>
+
+    <color name="second_text">#99FFFFFF</color>
+</resources>
+
+
+<!--<color name="red_old">#FF2E2E</color>-->

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_marginEnd="20dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/icon_main"
+        android:src="@drawable/ic_main" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center"
+        android:layout_weight="4"
+        android:background="@drawable/border_radius_17"
+        android:gravity="center_vertical">
+
+        <EditText
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:layout_weight="6"
+            android:autofillHints="search"
+            android:background="@android:color/transparent"
+            android:gravity="center_vertical"
+            android:hint="@string/icon_search"
+            android:inputType="text"
+            android:layout_marginStart="15dp"
+            android:paddingVertical="0dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/hint_color_searchEdit"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="20dp"
+            android:layout_weight="1"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_search"/>
+
+    </LinearLayout>
+
+</merge>

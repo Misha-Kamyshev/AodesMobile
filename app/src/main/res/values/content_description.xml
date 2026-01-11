@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icon_arrow">Иконка перехода на страницу</string>
+    <string name="icon_product">Иконка товара</string>
+    <string name="image_product">Изображение товара</string>
+    <string name="icon_main">Иконка приложения</string>
+    <string name="icon_search">Поиск по каталогу</string>
+</resources>

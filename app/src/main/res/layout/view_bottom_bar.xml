@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:id="@+id/nav_home"
+        android:layout_width="0dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_weight="1"
+        android:contentDescription="@string/menu_home"
+        android:src="@drawable/ic_home"
+        app:tint="@color/bottom_nav_icon" />
+
+    <ImageView
+        android:id="@+id/nav_search"
+        android:layout_width="0dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_weight="1"
+        android:contentDescription="@string/menu_search"
+        android:src="@drawable/ic_search"
+        app:tint="@color/bottom_nav_icon" />
+
+    <ImageView
+        android:id="@+id/nav_catalog"
+        android:layout_width="0dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_weight="1"
+        android:contentDescription="@string/menu_catalog"
+        android:src="@drawable/ic_catalog"
+        app:tint="@color/bottom_nav_icon" />
+
+    <ImageView
+        android:id="@+id/nav_cart"
+        android:layout_width="0dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_weight="1"
+        android:contentDescription="@string/menu_cart"
+        android:src="@drawable/ic_cart"
+        app:tint="@color/bottom_nav_icon" />
+
+    <ImageView
+        android:id="@+id/nav_menu"
+        android:layout_width="0dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_weight="1"
+        android:contentDescription="@string/menu_menu"
+        android:src="@drawable/ic_menu"
+        app:tint="@color/bottom_nav_icon" />
+
+</merge>
