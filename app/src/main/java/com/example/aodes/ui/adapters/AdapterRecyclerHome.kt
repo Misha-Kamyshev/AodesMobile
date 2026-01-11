@@ -104,15 +104,28 @@ class AdapterRecyclerHome(
             snapHelper.attachToRecyclerView(recycler)
 
             recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-                override fun onScrollStateChanged(rv: RecyclerView, newState: Int) {
-                    if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                        val layoutManager = rv.layoutManager as LinearLayoutManager
-                        val snapView = snapHelper.findSnapView(layoutManager)
-                        val position = snapView?.let { layoutManager.getPosition(it) } ?: 0
+                override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                    val layoutManager = rv.layoutManager as LinearLayoutManager
+                    val first = layoutManager.findFirstVisibleItemPosition()
+                    val last = layoutManager.findLastVisibleItemPosition()
 
-                        for (i in 0 until indicator.tabCount) {
-                            indicator.getTabAt(i)?.customView?.isSelected = i == position
+                    var activePosition = first
+
+                    for (i in first..last) {
+                        val view = layoutManager.findViewByPosition(i) ?: continue
+
+                        val visibleWidth =
+                            (view.right.coerceAtMost(rv.width) - view.left.coerceAtLeast(0)).toFloat()
+                        val visiblePercent = visibleWidth / view.width.toFloat()
+
+                        if (visiblePercent >= 0.5f) {
+                            activePosition = i
+                            break
                         }
+                    }
+
+                    for (j in 0 until indicator.tabCount) {
+                        indicator.getTabAt(j)?.customView?.isSelected = j == activePosition
                     }
                 }
             })
