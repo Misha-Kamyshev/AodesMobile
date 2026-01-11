@@ -1,4 +1,4 @@
-package com.example.aodes.ui.adapters
+package com.example.aodes.ui.adapters.home
 
 import android.view.LayoutInflater
 import android.view.View

@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.ui.adapters.home.AdapterHomeCatalogsButton
+import com.example.aodes.ui.adapters.home.AdapterHomeNews
 import com.google.android.material.tabs.TabLayout
 
 class AdapterRecyclerHome(
@@ -139,6 +141,7 @@ class AdapterRecyclerHome(
             }
             indicator.getTabAt(0)?.select()
         }
+
         val Int.dp get() = (this * Resources.getSystem().displayMetrics.density).toInt()
     }
 }
