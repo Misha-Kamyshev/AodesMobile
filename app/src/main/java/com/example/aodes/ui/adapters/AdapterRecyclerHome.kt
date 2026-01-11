@@ -74,6 +74,13 @@ class AdapterRecyclerHome(
         }
     }
 
+    override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+        if (holder is NewsVH) {
+            holder.stopAutoScroll()
+        }
+        super.onViewRecycled(holder)
+    }
+
     override fun getItemCount(): Int = blocks.size
 
 
@@ -93,6 +100,10 @@ class AdapterRecyclerHome(
         private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomeNews)
         private val indicator: TabLayout = view.findViewById(R.id.homeNewsIndicator)
         private val snapHelper = PagerSnapHelper()
+        private val autoScrollDelay = 5_000L
+        private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        private var autoScrollRunnable: Runnable? = null
+
 
         init {
             recycler.layoutManager = LinearLayoutManager(
@@ -134,6 +145,7 @@ class AdapterRecyclerHome(
         fun bind(items: List<DataNewsRecyclerHome>) {
             adapter.submitList(items)
             setupIndicator(items.size)
+            startAutoScroll()
         }
 
         private fun setupIndicator(count: Int) {
@@ -154,6 +166,34 @@ class AdapterRecyclerHome(
             }
             indicator.getTabAt(0)?.select()
         }
+
+        private fun startAutoScroll() {
+            stopAutoScroll()
+
+            autoScrollRunnable = object : Runnable {
+                override fun run() {
+                    val layoutManager = recycler.layoutManager as LinearLayoutManager
+                    val itemCount = adapter.itemCount
+                    if (itemCount == 0) return
+
+                    val currentPosition = layoutManager.findFirstVisibleItemPosition()
+                    val nextPosition =
+                        if (currentPosition == itemCount - 1) 0 else currentPosition + 1
+
+                    recycler.smoothScrollToPosition(nextPosition)
+
+                    handler.postDelayed(this, autoScrollDelay)
+                }
+            }
+
+            handler.postDelayed(autoScrollRunnable!!, autoScrollDelay)
+        }
+
+        fun stopAutoScroll() {
+            autoScrollRunnable?.let { handler.removeCallbacks(it) }
+            autoScrollRunnable = null
+        }
+
 
         val Int.dp get() = (this * Resources.getSystem().displayMetrics.density).toInt()
     }
