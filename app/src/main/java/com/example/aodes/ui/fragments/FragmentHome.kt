@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogMenu
 import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.databinding.FragmentHomeBinding
 import com.example.aodes.ui.adapters.AdapterRecyclerHome
@@ -75,6 +76,28 @@ class FragmentHome : Fragment() {
                             "Только до 31 января 2026 года специальные предложения на модельный ряд AODES с выгодой до 300 000 рублей!",
                             R.drawable.news_test,
                             "Подробные условия  >")
+                    )
+                ),
+                SealedHomeFragment.Popular(
+                    listOf(
+                        DataPopularRecyclerHome(
+                            1,
+                            R.drawable.test_popular,
+                            "Снегоход",
+                            "Snowcross 1000 WT",
+                            1690000,
+                            1520000,
+                            "31.01.2026"
+                        ),
+                        DataPopularRecyclerHome(
+                            1,
+                            R.drawable.test_popular,
+                            "Мотовездеход",
+                            "DESERTCROSS 1000CC-3 2025",
+                            2495000,
+                            2245000,
+                            "31.01.2026"
+                        )
                     )
                 )
             )

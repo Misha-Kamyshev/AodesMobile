@@ -14,6 +14,7 @@ import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.adapters.home.AdapterHomeCatalogsButton
 import com.example.aodes.ui.adapters.home.AdapterHomeNews
+import com.example.aodes.ui.adapters.home.AdapterHomePopularModel
 import com.google.android.material.tabs.TabLayout
 
 class AdapterRecyclerHome(
@@ -24,7 +25,7 @@ class AdapterRecyclerHome(
         private const val TYPE_HEADER = 0
         private const val TYPE_CATEGORIES = 1
         private const val TYPE_NEWS = 2
-//        private const val TYPE_POPULAR = 3
+        private const val TYPE_POPULAR = 3
 //        private const val TYPE_DEALERS = 4
 //        private const val TYPE_EVENTS = 5
     }
@@ -33,7 +34,7 @@ class AdapterRecyclerHome(
         is SealedHomeFragment.Header -> TYPE_HEADER
         is SealedHomeFragment.Categories -> TYPE_CATEGORIES
         is SealedHomeFragment.News -> TYPE_NEWS
-//        is SealedHomeFragment.Popular -> TYPE_POPULAR
+        is SealedHomeFragment.Popular -> TYPE_POPULAR
 //        is SealedHomeFragment.Dealers -> TYPE_DEALERS
 //        is SealedHomeFragment.Events -> TYPE_EVENTS
     }
@@ -55,6 +56,11 @@ class AdapterRecyclerHome(
                     .inflate(R.layout.block_home_news, parent, false)
             )
 
+            TYPE_POPULAR -> PopularModelVH(
+                LayoutInflater.from(parent.context)
+                    .inflate(R.layout.block_home_popular_model, parent, false)
+            )
+
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
 
@@ -70,6 +76,10 @@ class AdapterRecyclerHome(
             is SealedHomeFragment.News -> {
                 val view = holder as NewsVH
                 view.bind(block.items)
+            }
+            is SealedHomeFragment.Popular -> {
+                val view = holder as PopularModelVH
+                view.adapter.submitList(block.items)
             }
         }
     }
@@ -196,5 +206,18 @@ class AdapterRecyclerHome(
 
 
         val Int.dp get() = (this * Resources.getSystem().displayMetrics.density).toInt()
+    }
+
+    class PopularModelVH(view: View) : RecyclerView.ViewHolder(view) {
+        val adapter = AdapterHomePopularModel()
+        private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomePopularModel)
+
+        init {
+            recycler.adapter = adapter
+            recycler.layoutManager = LinearLayoutManager(
+                recycler.context,
+                LinearLayoutManager.HORIZONTAL,
+                false)
+        }
     }
 }
