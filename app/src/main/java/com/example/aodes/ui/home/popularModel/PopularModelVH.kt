@@ -16,7 +16,7 @@ import com.google.android.material.tabs.TabLayout
 class PopularModelVH(view: View) : RecyclerView.ViewHolder(view) {
     private val adapter = AdapterHomePopularModel()
     private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomePopularModel)
-    private val indicator: TabLayout = view.findViewById(R.id.homePopularIndicator)
+    private val indicator: TabLayout = view.findViewById(R.id.indicatorHomePopular)
     private val snapHelper: PagerSnapHelper = PagerSnapHelper()
 
     init {
