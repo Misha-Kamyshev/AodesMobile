@@ -17,4 +17,6 @@
     <color name="ic_catalog_menu">@color/gray</color>
 
     <color name="second_text">#99FFFFFF</color>
+
+    <color name="disable_indicator">#cecfd1</color>
 </resources>

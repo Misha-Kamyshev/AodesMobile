@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
+import com.example.aodes.ui.home.dealers.DealersVH
 import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
@@ -19,7 +20,7 @@ class AdapterRecyclerHome(
         private const val TYPE_CATEGORIES: Int = 1
         private const val TYPE_NEWS: Int = 2
         private const val TYPE_POPULAR: Int = 3
-//        private const val TYPE_DEALERS: Int = 4
+        private const val TYPE_DEALERS: Int = 4
 //        private const val TYPE_EVENTS: Int = 5
     }
 
@@ -28,7 +29,7 @@ class AdapterRecyclerHome(
         is SealedHomeFragment.Categories -> TYPE_CATEGORIES
         is SealedHomeFragment.News -> TYPE_NEWS
         is SealedHomeFragment.Popular -> TYPE_POPULAR
-//        is SealedHomeFragment.Dealers -> TYPE_DEALERS
+        is SealedHomeFragment.Dealers -> TYPE_DEALERS
 //        is SealedHomeFragment.Events -> TYPE_EVENTS
     }
 
@@ -38,6 +39,7 @@ class AdapterRecyclerHome(
             TYPE_CATEGORIES -> CategoriesVH.from(parent)
             TYPE_NEWS -> NewsVH.from(parent)
             TYPE_POPULAR -> PopularModelVH.from(parent)
+            TYPE_DEALERS -> DealersVH.from(parent)
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
 
@@ -60,6 +62,12 @@ class AdapterRecyclerHome(
             }
 
             is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(block.items)
+
+            is SealedHomeFragment.Dealers -> {
+                val view = holder as DealersVH
+                view.bind()
+                view.changeBackgroundColor(backgroundColor)
+            }
         }
     }
 

@@ -99,7 +99,8 @@ class FragmentHome : Fragment() {
                             "31.01.2026"
                         )
                     )
-                )
+                ),
+                SealedHomeFragment.Dealers
             )
         )
 
