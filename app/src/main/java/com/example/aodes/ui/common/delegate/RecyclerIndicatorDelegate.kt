@@ -15,6 +15,16 @@ object RecyclerIndicatorDelegate {
                 update(rv, indicator)
             }
         })
+
+        indicator.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                val position = tab.position
+                recycler.smoothScrollToPosition(position)
+            }
+
+            override fun onTabUnselected(p0: TabLayout.Tab?) {}
+            override fun onTabReselected(p0: TabLayout.Tab?) {}
+        })
     }
 
     private fun update(
