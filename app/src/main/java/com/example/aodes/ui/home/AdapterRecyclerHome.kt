@@ -1,7 +1,9 @@
 package com.example.aodes.ui.home
 
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.example.aodes.R
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
 import com.example.aodes.ui.home.header.HeaderVH
@@ -41,10 +43,22 @@ class AdapterRecyclerHome(
 
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        val backgroundColor = ContextCompat.getColor(holder.itemView.context, R.color.light_gray)
         when (val block = blocks[position]) {
             is SealedHomeFragment.Header -> Unit
-            is SealedHomeFragment.Categories -> (holder as CategoriesVH).bind(block.items)
-            is SealedHomeFragment.News -> (holder as NewsVH).bind(block.items)
+
+            is SealedHomeFragment.Categories -> {
+                val view = holder as CategoriesVH
+                view.bind(block.items)
+                view.changeBackgroundColor(backgroundColor)
+            }
+
+            is SealedHomeFragment.News -> {
+                val view = holder as NewsVH
+                view.bind(block.items)
+                view.changeBackgroundColor(backgroundColor)
+            }
+
             is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(block.items)
         }
     }

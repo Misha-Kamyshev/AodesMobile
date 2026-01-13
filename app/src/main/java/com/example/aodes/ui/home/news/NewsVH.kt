@@ -5,6 +5,8 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -17,6 +19,7 @@ import com.google.android.material.tabs.TabLayout
 
 class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
     private val adapter: AdapterHomeNews = AdapterHomeNews()
+    private val layout: LinearLayout = view.findViewById(R.id.layoutBlockHomeNews)
     private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomeNews)
     private val indicator: TabLayout = view.findViewById(R.id.homeNewsIndicator)
     private val snapHelper: PagerSnapHelper = PagerSnapHelper()
@@ -48,6 +51,10 @@ class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
         indicator.setupDots(items.size)
         RecyclerIndicatorDelegate.attach(recycler, indicator)
         startAutoScroll()
+    }
+
+    fun changeBackgroundColor(color: Int) {
+        layout.setBackgroundColor(color)
     }
 
     private fun startAutoScroll() {
