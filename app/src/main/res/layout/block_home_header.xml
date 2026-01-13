@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="50dp">
 
-<!--  TODO Сменить цвет текста после добавления видео  -->
+    <!--  TODO Сменить цвет текста после добавления видео  -->
 
     <TextView
         android:id="@+id/textView"
@@ -47,10 +47,11 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="24dp"
         android:layout_marginEnd="16dp"
+        android:paddingVertical="16dp"
         android:text="Каталог  >"
         android:textColor="@android:color/white"
         android:textSize="14sp"
-        android:textStyle="normal"
+        android:textStyle="bold"
         app:backgroundTint="@color/red"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -63,6 +64,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
+        android:paddingVertical="16dp"
         android:text="Найти дилера  >"
         android:textColor="@color/black"
         android:textSize="14sp"
