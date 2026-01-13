@@ -1,4 +1,4 @@
-package com.example.aodes.ui.adapters.home
+package com.example.aodes.ui.home.popularModel
 
 import android.graphics.Paint
 import android.view.LayoutInflater

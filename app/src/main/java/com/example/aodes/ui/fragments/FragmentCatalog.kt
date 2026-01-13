@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogMenu
 import com.example.aodes.databinding.FragmentCatalogBinding
-import com.example.aodes.ui.adapters.AdapterCatalogMenu
+import com.example.aodes.ui.catalog.AdapterCatalogMenu
 
 class FragmentCatalog : Fragment() {
     private var _binding: FragmentCatalogBinding? = null

@@ -1,4 +1,4 @@
-package com.example.aodes.ui.components
+package com.example.aodes.ui.main.components
 
 import com.example.aodes.R
 import android.content.Context

@@ -1,0 +1,60 @@
+package com.example.aodes.ui.home
+
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.ui.home.categories.CategoriesVH
+import com.example.aodes.ui.home.header.HeaderVH
+import com.example.aodes.ui.home.news.NewsVH
+import com.example.aodes.ui.home.popularModel.PopularModelVH
+
+class AdapterRecyclerHome(
+    private val blocks: List<SealedHomeFragment>
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+
+    companion object {
+        private const val TYPE_HEADER: Int = 0
+        private const val TYPE_CATEGORIES: Int = 1
+        private const val TYPE_NEWS: Int = 2
+        private const val TYPE_POPULAR: Int = 3
+//        private const val TYPE_DEALERS: Int = 4
+//        private const val TYPE_EVENTS: Int = 5
+    }
+
+    override fun getItemViewType(position: Int): Int = when (blocks[position]) {
+        is SealedHomeFragment.Header -> TYPE_HEADER
+        is SealedHomeFragment.Categories -> TYPE_CATEGORIES
+        is SealedHomeFragment.News -> TYPE_NEWS
+        is SealedHomeFragment.Popular -> TYPE_POPULAR
+//        is SealedHomeFragment.Dealers -> TYPE_DEALERS
+//        is SealedHomeFragment.Events -> TYPE_EVENTS
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
+        when (viewType) {
+            TYPE_HEADER -> HeaderVH.from(parent)
+            TYPE_CATEGORIES -> CategoriesVH.from(parent)
+            TYPE_NEWS -> NewsVH.from(parent)
+            TYPE_POPULAR -> PopularModelVH.from(parent)
+            else -> throw IllegalArgumentException("Unknown viewType $viewType")
+        }
+
+
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        when (val block = blocks[position]) {
+            is SealedHomeFragment.Header -> Unit
+            is SealedHomeFragment.Categories -> (holder as CategoriesVH).bind(block.items)
+            is SealedHomeFragment.News -> (holder as NewsVH).bind(block.items)
+            is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(block.items)
+        }
+    }
+
+    override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+        if (holder is NewsVH) {
+            holder.stopAutoScroll()
+        }
+        super.onViewRecycled(holder)
+    }
+
+    override fun getItemCount(): Int = blocks.size
+}

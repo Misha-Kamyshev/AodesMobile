@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogSub
 import com.example.aodes.databinding.FragmentCatalogSubBinding
-import com.example.aodes.ui.adapters.AdapterCatalogSub
+import com.example.aodes.ui.catalog.AdapterCatalogSub
 
 class FragmentCatalogSub: Fragment() {
     private var _binding: FragmentCatalogSubBinding? = null

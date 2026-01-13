@@ -7,7 +7,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.aodes.databinding.ActivityMainBinding
-import com.example.aodes.ui.components.BottomBarView
 import com.example.aodes.ui.fragments.FragmentCart
 import com.example.aodes.ui.fragments.FragmentCatalog
 import com.example.aodes.ui.fragments.FragmentCatalogSub
@@ -15,6 +14,7 @@ import com.example.aodes.ui.fragments.FragmentHome
 import com.example.aodes.ui.fragments.FragmentMenu
 import com.example.aodes.ui.fragments.FragmentNavigator
 import com.example.aodes.ui.fragments.FragmentSearch
+import com.example.aodes.ui.main.components.BottomBarView
 
 class MainActivity : AppCompatActivity(), FragmentNavigator {
     private lateinit var binding: ActivityMainBinding

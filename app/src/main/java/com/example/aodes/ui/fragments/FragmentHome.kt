@@ -12,7 +12,7 @@ import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.databinding.FragmentHomeBinding
-import com.example.aodes.ui.adapters.AdapterRecyclerHome
+import com.example.aodes.ui.home.AdapterRecyclerHome
 
 class FragmentHome : Fragment() {
     private var _binding: FragmentHomeBinding? = null
