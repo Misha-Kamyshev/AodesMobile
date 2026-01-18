@@ -7,6 +7,7 @@ import com.example.aodes.R
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
 import com.example.aodes.ui.home.dealers.DealersVH
+import com.example.aodes.ui.home.videos.VideosVH
 import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
@@ -21,7 +22,7 @@ class AdapterRecyclerHome(
         private const val TYPE_NEWS: Int = 2
         private const val TYPE_POPULAR: Int = 3
         private const val TYPE_DEALERS: Int = 4
-//        private const val TYPE_EVENTS: Int = 5
+        private const val TYPE_VIDEOS: Int = 5
     }
 
     override fun getItemViewType(position: Int): Int = when (blocks[position]) {
@@ -30,7 +31,7 @@ class AdapterRecyclerHome(
         is SealedHomeFragment.News -> TYPE_NEWS
         is SealedHomeFragment.Popular -> TYPE_POPULAR
         is SealedHomeFragment.Dealers -> TYPE_DEALERS
-//        is SealedHomeFragment.Events -> TYPE_EVENTS
+        is SealedHomeFragment.Videos -> TYPE_VIDEOS
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
@@ -40,6 +41,7 @@ class AdapterRecyclerHome(
             TYPE_NEWS -> NewsVH.from(parent)
             TYPE_POPULAR -> PopularModelVH.from(parent)
             TYPE_DEALERS -> DealersVH.from(parent)
+            TYPE_VIDEOS -> VideosVH.from(parent)
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
 
@@ -67,6 +69,11 @@ class AdapterRecyclerHome(
                 val view = holder as DealersVH
                 view.bind()
                 view.changeBackgroundColor(backgroundColor)
+            }
+
+            is SealedHomeFragment.Videos -> {
+                val view = holder as VideosVH
+                view.bind(block.items)
             }
         }
     }

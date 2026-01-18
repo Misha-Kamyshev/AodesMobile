@@ -10,6 +10,7 @@ import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogMenu
 import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
+import com.example.aodes.data.model.DataVideosRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.databinding.FragmentHomeBinding
 import com.example.aodes.ui.home.AdapterRecyclerHome
@@ -100,7 +101,27 @@ class FragmentHome : Fragment() {
                         )
                     )
                 ),
-                SealedHomeFragment.Dealers
+                SealedHomeFragment.Dealers,
+                SealedHomeFragment.Videos(
+                    listOf(
+                        DataVideosRecyclerHome(
+                            "",
+                            R.drawable.news_test
+                        ),
+                        DataVideosRecyclerHome(
+                            "",
+                            R.drawable.news_test
+                        ),
+                        DataVideosRecyclerHome(
+                            "",
+                            R.drawable.news_test
+                        ),
+                        DataVideosRecyclerHome(
+                            "",
+                            R.drawable.news_test
+                        )
+                    )
+                )
             )
         )
 

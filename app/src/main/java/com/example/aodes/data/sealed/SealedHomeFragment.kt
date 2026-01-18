@@ -4,6 +4,7 @@ import com.example.aodes.data.model.DataCatalogMenu
 import com.example.aodes.data.model.DataEventRecyclerHome
 import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
+import com.example.aodes.data.model.DataVideosRecyclerHome
 
 sealed class SealedHomeFragment {
     object Header : SealedHomeFragment()
@@ -11,5 +12,5 @@ sealed class SealedHomeFragment {
     data class News(val items: List<DataNewsRecyclerHome>) : SealedHomeFragment()
     data class Popular(val items: List<DataPopularRecyclerHome>) : SealedHomeFragment()
     object Dealers : SealedHomeFragment()
-//    data class Events(val items: List<DataEventRecyclerHome>) : SealedHomeFragment()
+    data class Videos(val items: List<DataVideosRecyclerHome>) : SealedHomeFragment()
 }
