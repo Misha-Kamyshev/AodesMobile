@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogMenu
+import com.example.aodes.data.model.DataEventRecyclerHome
 import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.example.aodes.data.model.DataVideosRecyclerHome
@@ -118,6 +119,22 @@ class FragmentHome : Fragment() {
                         ),
                         DataVideosRecyclerHome(
                             "",
+                            R.drawable.news_test
+                        )
+                    )
+                ),
+                SealedHomeFragment.Events(
+                    listOf(
+                        DataEventRecyclerHome(
+                            1,
+                            "Большая экспедиция «Весь Урал — на снегоходах»",
+                            "Медиапроект-экспедиция через весь Урал на снегоходах AODES, при поддержке официального дистрибьютора техники AODES в России, компании МДВ Групп.",
+                            R.drawable.news_test
+                        ),
+                        DataEventRecyclerHome(
+                            2,
+                            "Программа рассрочки на технику AODES",
+                            "Простой и удобный способ стать собственником AODES уже сейчас!",
                             R.drawable.news_test
                         )
                     )

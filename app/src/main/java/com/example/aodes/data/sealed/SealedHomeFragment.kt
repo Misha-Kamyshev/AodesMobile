@@ -13,4 +13,5 @@ sealed class SealedHomeFragment {
     data class Popular(val items: List<DataPopularRecyclerHome>) : SealedHomeFragment()
     object Dealers : SealedHomeFragment()
     data class Videos(val items: List<DataVideosRecyclerHome>) : SealedHomeFragment()
+    data class Events(val items: List<DataEventRecyclerHome>) : SealedHomeFragment()
 }
