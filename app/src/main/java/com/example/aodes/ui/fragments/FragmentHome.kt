@@ -138,7 +138,8 @@ class FragmentHome : Fragment() {
                             R.drawable.news_test
                         )
                     )
-                )
+                ),
+                SealedHomeFragment.Contacts
             )
         )
 
