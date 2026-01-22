@@ -1,11 +1,24 @@
 package com.example.aodes.data.model
 
+import com.google.gson.annotations.SerializedName
+
 data class DataPopularRecyclerHome(
     val id: Int,
-    val imageRes: Int,
-    val typeProduct: String,
-    val title: String,
+    val name: String,
+    val image: String,
+    val price: Int,
+
+    @SerializedName("old_price")
     val oldPrice: Int,
-    val newPrice: Int,
-    val endPromotion: String
+
+    @SerializedName("discount_date")
+    val discountDate: String,
+
+    val stock: Boolean,
+
+    @SerializedName("special_price")
+    val specialPrice: Boolean,
+
+    @SerializedName("category_name")
+    val categoryName: String
 )

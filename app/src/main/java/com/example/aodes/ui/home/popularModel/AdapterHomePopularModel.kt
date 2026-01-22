@@ -7,7 +7,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.aodes.R
+import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.google.android.material.textview.MaterialTextView
 
@@ -41,12 +43,15 @@ class AdapterHomePopularModel : RecyclerView.Adapter<AdapterHomePopularModel.Vie
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = data[position]
 
-        holder.typeModel.text = item.typeProduct
-        holder.imagePopularModel.setImageResource(item.imageRes)
-        holder.titlePopularModel.text = item.title
+        holder.typeModel.text = item.categoryName
+        holder.titlePopularModel.text = item.name
         holder.oldPrice.text = item.oldPrice.toString() + " Р"
-        holder.newPrice.text = item.newPrice.toString() + " Р"
-        holder.endPromotion.text = "АКЦИЯ до " + item.endPromotion
+        holder.newPrice.text = item.price.toString() + " Р"
+        holder.endPromotion.text = "АКЦИЯ до " + item.discountDate
+
+        Glide.with(holder.imagePopularModel.context)
+            .load(ApiConstants.BASE_URL + item.image)
+            .into(holder.imagePopularModel)
 
         holder.oldPrice.paintFlags =
             holder.oldPrice.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG

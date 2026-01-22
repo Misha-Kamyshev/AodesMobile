@@ -53,12 +53,14 @@ class FragmentHome : Fragment() {
             try {
                 val catalogList = async { ApiClient.apiService.getCategories() }
                 val newsList = async { ApiClient.apiService.getNews() }
+                val popularList = async { ApiClient.apiService.getPopular() }
 
                 adapter.submitList(
                     listOf(
                         SealedHomeFragment.Header,
                         SealedHomeFragment.Categories(catalogList.await()),
                         SealedHomeFragment.News(newsList.await()),
+                        SealedHomeFragment.Popular(popularList.await())
                     )
                 )
             } catch (e: Exception) {
