@@ -60,7 +60,8 @@ class FragmentHome : Fragment() {
                         SealedHomeFragment.Header,
                         SealedHomeFragment.Categories(catalogList.await()),
                         SealedHomeFragment.News(newsList.await()),
-                        SealedHomeFragment.Popular(popularList.await())
+                        SealedHomeFragment.Popular(popularList.await()),
+                        SealedHomeFragment.Dealers
                     )
                 )
             } catch (e: Exception) {
