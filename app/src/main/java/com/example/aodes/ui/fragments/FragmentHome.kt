@@ -50,28 +50,45 @@ class FragmentHome : Fragment() {
 
     private fun setupData() {
         viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val catalogList = async { ApiClient.apiService.getCategories() }
-                val newsList = async { ApiClient.apiService.getNews() }
-                val popularList = async { ApiClient.apiService.getPopular() }
-
-                adapter.submitList(
-                    listOf(
-                        SealedHomeFragment.Header,
-                        SealedHomeFragment.Categories(catalogList.await()),
-                        SealedHomeFragment.News(newsList.await()),
-                        SealedHomeFragment.Popular(popularList.await()),
-                        SealedHomeFragment.Dealers
-                    )
-                )
-            } catch (e: Exception) {
-                e.printStackTrace()
-                Toast.makeText(
-                    requireContext(),
-                    "Ошибка загрузки, попробуйте позже",
-                    Toast.LENGTH_LONG
-                ).show()
+            val catalogDeferred = async {
+                runCatching { ApiClient.apiService.getCategories() }
+                    .onFailure { showToast() }
+                    .getOrNull()
             }
+
+            val newsDeferred = async {
+                runCatching { ApiClient.apiService.getNews() }
+                    .onFailure { showToast() }
+                    .getOrNull()
+            }
+
+            val popularDeferred = async {
+                runCatching { ApiClient.apiService.getPopular() }
+                    .onFailure { showToast() }
+                    .getOrNull()
+            }
+
+            val catalogList = catalogDeferred.await()
+            val newsList = newsDeferred.await()
+            val popularList = popularDeferred.await()
+
+            val adapterList = mutableListOf<SealedHomeFragment>()
+            adapterList.add(SealedHomeFragment.Header)
+            catalogList?.let { adapterList.add(SealedHomeFragment.Categories(it)) }
+            newsList?.let { adapterList.add(SealedHomeFragment.News(it)) }
+            popularList?.let { adapterList.add(SealedHomeFragment.Popular(it)) }
+            adapterList.add(SealedHomeFragment.Dealers)
+
+            adapter.submitList(adapterList)
         }
+    }
+
+    private fun showToast() {
+        Toast.makeText(
+            requireContext(),
+            "Не удалось загрузить блок. Попробуйте позже",
+            Toast.LENGTH_LONG
+        )
+            .show()
     }
 }
