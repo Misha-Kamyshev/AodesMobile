@@ -14,9 +14,9 @@ import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
 
-class AdapterRecyclerHome(
-    private val blocks: List<SealedHomeFragment>
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class AdapterRecyclerHome(items: List<SealedHomeFragment>) :
+    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    private val blocks: MutableList<SealedHomeFragment> = items.toMutableList()
 
     companion object {
         private const val TYPE_HEADER: Int = 0
@@ -99,4 +99,10 @@ class AdapterRecyclerHome(
     }
 
     override fun getItemCount(): Int = blocks.size
+
+    fun submitList(items: List<SealedHomeFragment>) {
+        blocks.clear()
+        blocks.addAll(items)
+        notifyDataSetChanged()
+    }
 }

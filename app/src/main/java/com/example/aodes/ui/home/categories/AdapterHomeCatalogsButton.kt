@@ -1,12 +1,15 @@
 package com.example.aodes.ui.home.categories
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.aodes.R
+import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataCatalogMenu
 
 class AdapterHomeCatalogsButton : RecyclerView.Adapter<AdapterHomeCatalogsButton.ViewHolder>() {
@@ -36,7 +39,12 @@ class AdapterHomeCatalogsButton : RecyclerView.Adapter<AdapterHomeCatalogsButton
 
         holder.title.text = item.name
         holder.description.text = item.description
-        holder.image.setImageResource(item.imageRes)
+
+        Glide.with(holder.image.context)
+            .load(ApiConstants.BASE_URL + item.iconUrl)
+            .into(holder.image)
+
+        Log.w("LINK", "http://192.168.100.10:8000/${item.iconUrl}")
     }
 
     override fun getItemCount(): Int = data.size
