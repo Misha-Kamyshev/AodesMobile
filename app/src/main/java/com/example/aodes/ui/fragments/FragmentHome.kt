@@ -52,11 +52,13 @@ class FragmentHome : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val catalogList = async { ApiClient.apiService.getCategories() }
+                val newsList = async { ApiClient.apiService.getNews() }
 
                 adapter.submitList(
                     listOf(
                         SealedHomeFragment.Header,
-                        SealedHomeFragment.Categories(catalogList.await())
+                        SealedHomeFragment.Categories(catalogList.await()),
+                        SealedHomeFragment.News(newsList.await()),
                     )
                 )
             } catch (e: Exception) {

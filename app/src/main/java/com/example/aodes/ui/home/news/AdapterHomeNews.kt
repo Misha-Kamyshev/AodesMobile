@@ -6,7 +6,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.aodes.R
+import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.google.android.material.button.MaterialButton
 
@@ -37,9 +39,12 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
         val item = data[position]
 
         holder.title.text = item.title
-        holder.description.text = item.description
-        holder.image.setImageResource(item.imageRes)
+        holder.description.text = item.previewText
         holder.button.text = item.buttonText
+
+        Glide.with(holder.image.context)
+            .load(ApiConstants.BASE_URL + item.previewImage)
+            .into(holder.image)
     }
 
     override fun getItemCount(): Int = data.size
