@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
@@ -69,7 +70,7 @@ class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
                 val nextPosition =
                     if (currentPosition == itemCount - 1) 0 else currentPosition + 1
 
-                recycler.smoothScrollToPosition(nextPosition)
+                smoothScrollToPositionWithSpeed(recycler, nextPosition)
 
                 handler.postDelayed(this, autoScrollDelay)
             }
@@ -77,6 +78,17 @@ class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
 
         handler.postDelayed(autoScrollRunnable!!, autoScrollDelay)
     }
+
+    private fun smoothScrollToPositionWithSpeed(recyclerView: RecyclerView, position: Int) {
+        val smoothScroller = object : LinearSmoothScroller(recyclerView.context) {
+            override fun calculateTimeForScrolling(dx: Int): Int {
+                return super.calculateTimeForScrolling(dx) * 2f.toInt()
+            }
+        }
+        smoothScroller.targetPosition = position
+        recyclerView.layoutManager?.startSmoothScroll(smoothScroller)
+    }
+
 
     fun stopAutoScroll() {
         autoScrollRunnable?.let { handler.removeCallbacks(it) }
