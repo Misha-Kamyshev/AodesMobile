@@ -48,28 +48,28 @@
         app:layout_constraintTop_toBottomOf="@id/imagePopularModel" />
 
     <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/oldPricePopularModel"
+        android:id="@+id/newPricePopularModel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:textColor="@color/black"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/red"
+        android:textSize="18sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/titlePopularModel" />
 
     <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/newPricePopularModel"
+        android:id="@+id/oldPricePopularModel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="2dp"
         android:layout_marginBottom="35dp"
-        android:textColor="@color/red"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        android:textColor="@color/black"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/oldPricePopularModel" />
+        app:layout_constraintTop_toBottomOf="@id/newPricePopularModel" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/endPromotionPopularModel"

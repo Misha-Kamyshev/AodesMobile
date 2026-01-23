@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="4dp"
-        android:text="Будь в Курсе"
+        android:text="AODES:"
         android:textColor="@color/black"
         android:textSize="16dp"
         android:textStyle="bold" />
@@ -20,9 +20,10 @@
     <com.google.android.material.textview.MaterialTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="4dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="30dp"
         android:layout_marginBottom="18dp"
-        android:text="Наши предстоящие мероприятия и новости"
+        android:text="Грядущие события, новинки и специальные предложения"
         android:textColor="@color/black"
         android:textSize="26dp"
         android:textStyle="bold" />
