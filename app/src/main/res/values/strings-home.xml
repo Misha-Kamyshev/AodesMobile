@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="header_title">ОФИЦИАЛЬНЫЙ ДИСТРИБЬЮТОР AODES В РОССИИ</string>
+    <string name="text_home_header">Универсальная техника в богатой комплектации от проверенного поставщика MDV Group.
+Квадроциклы, мотовездеходы и снегоходы AODES для настоящих ценителей активного отдыха.
+Выбирайте модель под свои задачи и в путь!</string>
+
+    <string name="button_catalog">Каталог  ></string>
+    <string name="button_search_dealer">Найти дилера  ></string>
+    <string name="popular_model">Популярные модели AODES</string>
+
     <string name="contacts_join">ПРИСОЕДИНЯЙСЯ К AODES</string>
     
     <string name="policy">
