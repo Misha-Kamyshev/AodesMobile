@@ -5,7 +5,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.aodes.R
+import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataEventRecyclerHome
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textview.MaterialTextView
@@ -38,8 +40,10 @@ class AdapterHomeEvents : RecyclerView.Adapter<AdapterHomeEvents.ViewHolder>() {
         val item = data[position]
 
         holder.title.text = item.title
-        holder.description.text = item.description
-        holder.image.setImageResource(item.imageRes)
+        holder.description.text = item.previewText
+        Glide.with(holder.image.context)
+            .load(ApiConstants.BASE_URL + item.previewImage)
+            .into(holder.image)
 
         if (itemWidth == 0) {
             val dm = holder.item.context.resources.displayMetrics

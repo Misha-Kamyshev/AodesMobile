@@ -68,9 +68,16 @@ class FragmentHome : Fragment() {
                     .getOrNull()
             }
 
+            val eventsDeferred = async {
+                runCatching { ApiClient.apiService.getEvents() }
+                    .onFailure { showToast() }
+                    .getOrNull()
+            }
+
             val catalogList = catalogDeferred.await()
             val newsList = newsDeferred.await()
             val popularList = popularDeferred.await()
+            val eventsList = eventsDeferred.await()
 
             val adapterList = mutableListOf<SealedHomeFragment>()
             adapterList.add(SealedHomeFragment.Header)
@@ -78,6 +85,7 @@ class FragmentHome : Fragment() {
             newsList?.let { adapterList.add(SealedHomeFragment.News(it)) }
             popularList?.let { adapterList.add(SealedHomeFragment.Popular(it)) }
             adapterList.add(SealedHomeFragment.Dealers)
+            eventsList?.let { adapterList.add(SealedHomeFragment.Events(it)) }
 
             adapter.submitList(adapterList)
         }
