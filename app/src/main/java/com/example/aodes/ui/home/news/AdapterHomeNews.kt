@@ -40,7 +40,7 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
 
         holder.title.text = item.title
         holder.description.text = item.previewText
-        holder.button.text = item.buttonText
+        holder.button.text = item.safeButtonText
 
         Glide.with(holder.image.context)
             .load(ApiConstants.BASE_URL + item.previewImage)
