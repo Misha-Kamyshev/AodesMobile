@@ -6,7 +6,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.aodes.R
+import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataVideosRecyclerHome
 
 class AdapterHomeVideos : RecyclerView.Adapter<AdapterHomeVideos.ViewHolder>() {
@@ -35,7 +37,9 @@ class AdapterHomeVideos : RecyclerView.Adapter<AdapterHomeVideos.ViewHolder>() {
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = data[position]
 
-        holder.image.setImageResource(item.imageRes)
+        Glide.with(holder.image.context)
+            .load(ApiConstants.BASE_URL + item.image)
+            .into(holder.image)
 
         if (itemWidth == 0) {
             val dm = holder.itemView.context.resources.displayMetrics

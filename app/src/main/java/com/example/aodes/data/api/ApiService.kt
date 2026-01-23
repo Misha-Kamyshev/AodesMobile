@@ -4,6 +4,7 @@ import com.example.aodes.data.model.DataCatalogMenu
 import com.example.aodes.data.model.DataEventRecyclerHome
 import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
+import com.example.aodes.data.model.DataVideosRecyclerHome
 import retrofit2.http.GET
 
 interface ApiService {
@@ -18,4 +19,7 @@ interface ApiService {
 
     @GET("/news/latest/5")
     suspend fun getEvents(): List<DataEventRecyclerHome>
+
+    @GET("/videos/")
+    suspend fun getVideos(): List<DataVideosRecyclerHome>
 }
