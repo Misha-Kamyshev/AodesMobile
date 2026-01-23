@@ -47,7 +47,7 @@ class AdapterHomePopularModel : RecyclerView.Adapter<AdapterHomePopularModel.Vie
         holder.titlePopularModel.text = item.name
         holder.oldPrice.text = item.oldPrice.toString() + " Р"
         holder.newPrice.text = item.price.toString() + " Р"
-        holder.endPromotion.text = "АКЦИЯ до " + item.discountDate
+        holder.endPromotion.text = "АКЦИЯ до " + item.discountDateRu
 
         Glide.with(holder.imagePopularModel.context)
             .load(ApiConstants.BASE_URL + item.image)

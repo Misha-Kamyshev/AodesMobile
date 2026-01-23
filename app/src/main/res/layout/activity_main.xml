@@ -12,7 +12,7 @@
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="@drawable/border_bottom"
+        android:background="@color/background_toolbars"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp" />
@@ -28,6 +28,6 @@
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:background="@drawable/border_top" />
+        android:background="@color/background_toolbars" />
 
 </LinearLayout>

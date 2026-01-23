@@ -1,5 +1,6 @@
 package com.example.aodes.data.model
 
+import com.example.aodes.utils.DateUtils
 import com.google.gson.annotations.SerializedName
 
 data class DataPopularRecyclerHome(
@@ -21,4 +22,9 @@ data class DataPopularRecyclerHome(
 
     @SerializedName("category_name")
     val categoryName: String
-)
+) {
+    val discountDateRu: String
+        get() {
+            return DateUtils.format(discountDate)
+        }
+}

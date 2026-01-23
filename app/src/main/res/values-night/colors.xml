@@ -4,6 +4,8 @@
     <color name="white">@android:color/black</color>
 
     <color name="ic_catalog_menu">@android:color/white</color>
+    <color name="gray">#A2A2A2</color>
+    <color name="background_light_gray">#494B4E</color>
 
     <color name="background_toolbars">#2B2D30</color>
     <color name="background_searchEdit">#494B4E</color>

@@ -55,7 +55,7 @@ class AdapterRecyclerHome(items: List<SealedHomeFragment>) :
 
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        val backgroundColor = ContextCompat.getColor(holder.itemView.context, R.color.light_gray)
+        val backgroundColor = ContextCompat.getColor(holder.itemView.context, R.color.background_light_gray)
         when (val block = blocks[position]) {
             is SealedHomeFragment.Header -> (holder as HeaderVH).bind()
 
