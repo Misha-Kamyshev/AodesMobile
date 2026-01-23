@@ -1,6 +1,5 @@
 package com.example.aodes.ui.home.categories
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -41,10 +40,8 @@ class AdapterHomeCatalogsButton : RecyclerView.Adapter<AdapterHomeCatalogsButton
         holder.description.text = item.description
 
         Glide.with(holder.image.context)
-            .load(ApiConstants.BASE_URL + item.iconUrl)
+            .load(ApiConstants.BASE_URL + item.icon)
             .into(holder.image)
-
-        Log.w("LINK", "http://192.168.100.10:8000/${item.iconUrl}")
     }
 
     override fun getItemCount(): Int = data.size

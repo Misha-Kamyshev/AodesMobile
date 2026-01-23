@@ -4,5 +4,5 @@ data class DataCatalogMenu(
     val id: Int,
     val name: String,
     val description: String,
-    val iconUrl: String
+    val icon: String
 )
