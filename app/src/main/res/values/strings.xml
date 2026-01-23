@@ -1,8 +1,18 @@
 <resources>
     <string name="app_name">test</string>
-    <string name="fragmentHome">HOME FRAGMENT</string>
     <string name="fragmentSearch">SEARCH FRAGMENT</string>
     <string name="fragmentCart">CART FRAGMENT</string>
-    <string name="fragmentCatalog">CATALOG FRAGMENT</string>
     <string name="fragmentMenu">MENU FRAGMENT</string>
+    <string name="ic_telegram">Иконка телеграмма</string>
+    <string name="ic_vk">Иконка ВК</string>
+    <string name="ic_youtube">Иконка youtube</string>
+    <string name="image_map">Картинка карты</string>
+    <string name="image_background">Фоновое изображение</string>
+    <string name="ic_avatar">Иконка аватара</string>
+    <string name="image_events">Изображение события</string>
+    <string name="image_discount">Изображение акции</string>
+    <string name="image_popular">Изображение популярной модели</string>
+    <string name="preview_video">Превью видео</string>
+    <string name="ic_play">Иконка play</string>
+    <string name="ic_search">Иконка поиска</string>
 </resources>

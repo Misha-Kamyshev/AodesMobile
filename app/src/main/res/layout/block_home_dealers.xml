@@ -20,17 +20,17 @@
         android:id="@+id/textDealers"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="5dp"
         android:textColor="@color/black"
         android:textSize="36sp"
-        android:layout_marginBottom="5dp"
         android:textStyle="bold" />
 
     <com.google.android.material.textview.MaterialTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
         android:text="AODES — 86 дилеров в 52 городах"
         android:textColor="@color/black"
-        android:layout_marginBottom="20dp"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -59,6 +59,7 @@
         android:layout_height="0dp"
         android:layout_weight="0.5625"
         android:adjustViewBounds="true"
+        android:contentDescription="@string/image_map"
         android:scaleType="centerCrop"
         android:src="@drawable/map" />
 

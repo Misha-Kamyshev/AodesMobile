@@ -20,13 +20,15 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:scaleType="centerCrop"
+            android:contentDescription="@string/preview_video"
             app:layout_constraintDimensionRatio="H,16:9" />
 
         <ImageView
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_play_full" />
+            android:src="@drawable/ic_play_full"
+            android:contentDescription="@string/ic_play"/>
 
     </com.google.android.material.card.MaterialCardView>
 

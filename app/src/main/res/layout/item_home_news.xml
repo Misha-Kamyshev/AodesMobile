@@ -13,6 +13,7 @@
         android:layout_height="0dp"
         android:background="@drawable/rounded_top_shape"
         android:clipToOutline="true"
+        android:contentDescription="@string/image_discount"
         android:scaleType="centerCrop"
         app:layout_constraintDimensionRatio="H,3:2"
         app:layout_constraintEnd_toEndOf="parent"

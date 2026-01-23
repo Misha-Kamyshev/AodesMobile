@@ -10,6 +10,6 @@
         android:layout_height="match_parent"
         android:gravity="center"
         android:text="@string/fragmentMenu"
-        android:textSize="70dp"/>
+        android:textSize="70sp"/>
 
 </FrameLayout>

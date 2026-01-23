@@ -35,8 +35,6 @@ class AdapterCatalogMenu(
         val item = data[position]
 
         holder.textCatalog.text = item.name
-        holder.iconMenu.setImageResource(item.imageRes)
-
     }
 
     override fun getItemCount(): Int = data.size

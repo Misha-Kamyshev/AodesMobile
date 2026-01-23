@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogMenu
 import com.example.aodes.databinding.FragmentCatalogBinding
 import com.example.aodes.ui.catalog.AdapterCatalogMenu
@@ -32,8 +31,6 @@ class FragmentCatalog : Fragment() {
 
         val navigator = activity as? FragmentNavigator
 
-        setTestData()
-
         val adapter = AdapterCatalogMenu(testData) { item ->
             navigator?.navigateToCatalogItem(item.id, item.name)
         }
@@ -45,10 +42,4 @@ class FragmentCatalog : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-
-    private fun setTestData() {
-        testData.add(DataCatalogMenu(1, "Квадроциклы", null, R.drawable.kv_1))
-        testData.add(DataCatalogMenu(2, "Снегоходы", null, R.drawable.sn_1))
-    }
-
 }

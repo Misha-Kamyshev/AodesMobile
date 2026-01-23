@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
-import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogSub
 import com.example.aodes.databinding.FragmentCatalogSubBinding
 import com.example.aodes.ui.catalog.AdapterCatalogSub
@@ -36,15 +35,13 @@ class FragmentCatalogSub: Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentCatalogSubBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        setData()
 
         val adapter = AdapterCatalogSub(testData)
         binding.recyclerViewCatalogSub.adapter = adapter
@@ -55,13 +52,5 @@ class FragmentCatalogSub: Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    private fun setData() {
-        testData.clear()
-        if (arguments?.getString("item_title") == "Квадроциклы")
-            testData.add(DataCatalogSub(1, "PATHCROSS 300L 2026", R.drawable.kv_full))
-        else if (arguments?.getString("item_title") == "Снегоходы")
-            testData.add(DataCatalogSub(1, "Siberiacross 1000 WT", R.drawable.sn_full))
     }
 }
