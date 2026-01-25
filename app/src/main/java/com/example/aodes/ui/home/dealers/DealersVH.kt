@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
+import com.example.aodes.data.model.DataSpanConfig
+import com.example.aodes.utils.buildColoredSpannable
 import com.google.android.material.textview.MaterialTextView
 
 class DealersVH(view: View) : RecyclerView.ViewHolder(view) {
@@ -25,24 +27,23 @@ class DealersVH(view: View) : RecyclerView.ViewHolder(view) {
     }
 
     fun bind() {
-        val redColorInt = ContextCompat.getColor(itemView.context, R.color.red)
-        val blackColorInt = ContextCompat.getColor(itemView.context, R.color.black)
+        val text = "Более 80 диллерских центров MDV"
 
-        val fullText = "Более 80 диллерских центров MDV"
-        val spannable = SpannableString(fullText)
-
-        spannable.setSpan(
-            ForegroundColorSpan(redColorInt),
-            0,
-            8,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        spannable.setSpan(
-            ForegroundColorSpan(blackColorInt),
-            8,
-            fullText.length,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        val spannable = buildColoredSpannable(
+            context = itemView.context,
+            fullText = text,
+            spans = listOf(
+                DataSpanConfig(
+                    start = 0,
+                    end = 8,
+                    colorRes = R.color.red
+                ),
+                DataSpanConfig(
+                    start = 8,
+                    end = text.length,
+                    colorRes = R.color.black
+                )
+            )
         )
 
         dealersText.text = spannable

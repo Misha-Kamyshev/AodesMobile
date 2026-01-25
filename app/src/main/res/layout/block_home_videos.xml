@@ -8,11 +8,11 @@
     android:paddingVertical="50dp">
 
     <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/staticTextVideos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
         android:paddingHorizontal="4dp"
-        android:text="AODES техника в деле"
         android:textColor="@color/black"
         android:textSize="26sp"
         android:textStyle="bold" />

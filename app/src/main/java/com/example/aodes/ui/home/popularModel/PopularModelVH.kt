@@ -12,8 +12,10 @@ import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.DataPopularRecyclerHome
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.common.delegate.RecyclerIndicatorDelegate
 import com.example.aodes.ui.common.ext.setupDots
+import com.example.aodes.utils.buildColoredSpannable
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textview.MaterialTextView
 
@@ -51,23 +53,23 @@ class PopularModelVH(view: View) : RecyclerView.ViewHolder(view) {
     }
 
     fun editText() {
-        val redColorInt = ContextCompat.getColor(itemView.context, R.color.red)
-        val blackColorInt = ContextCompat.getColor(itemView.context, R.color.black)
+        val text = ContextCompat.getString(itemView.context, R.string.popular_model)
 
-        val fullText = ContextCompat.getString(itemView.context, R.string.popular_model)
-        val spannable = SpannableString(fullText)
-        spannable.setSpan(
-            ForegroundColorSpan(redColorInt),
-            0,
-            10,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        spannable.setSpan(
-            ForegroundColorSpan(blackColorInt),
-            11,
-            fullText.length,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        val spannable = buildColoredSpannable(
+            context = itemView.context,
+            fullText = text,
+            spans = listOf(
+                DataSpanConfig(
+                    start = 0,
+                    end = 10,
+                    colorRes = R.color.red
+                ),
+                DataSpanConfig(
+                    start = 11,
+                    end = text.length,
+                    colorRes = R.color.black
+                )
+            )
         )
 
         textView.text = spannable

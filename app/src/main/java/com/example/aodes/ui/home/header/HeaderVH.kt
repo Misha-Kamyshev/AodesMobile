@@ -10,6 +10,8 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
+import com.example.aodes.data.model.DataSpanConfig
+import com.example.aodes.utils.buildColoredSpannable
 
 class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
     private val textView: TextView = view.findViewById(R.id.titleHomeHeader)
@@ -23,31 +25,28 @@ class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
     }
 
     fun bind() {
-        val redColorInt = ContextCompat.getColor(itemView.context, R.color.red)
-        val blackColorInt = ContextCompat.getColor(itemView.context, R.color.black)
+        val text = ContextCompat.getString(itemView.context, R.string.header_title)
 
-        val fullText = ContextCompat.getString(itemView.context, R.string.header_title)
-
-        val spannable = SpannableString(fullText)
-        spannable.setSpan(
-            ForegroundColorSpan(blackColorInt),
-            0,
-            11,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        spannable.setSpan(
-            ForegroundColorSpan(redColorInt),
-            12,
-            30,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-
-        spannable.setSpan(
-            ForegroundColorSpan(blackColorInt),
-            31,
-            fullText.length,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        val spannable = buildColoredSpannable(
+            context = itemView.context,
+            fullText = text,
+            spans = listOf(
+                DataSpanConfig(
+                    start = 0,
+                    end = 11,
+                    colorRes = R.color.black
+                ),
+                DataSpanConfig(
+                    start = 12,
+                    end = 30,
+                    colorRes = R.color.red
+                ),
+                DataSpanConfig(
+                    start = 31,
+                    end = text.length,
+                    colorRes = R.color.black
+                )
+            )
         )
 
         textView.text = spannable

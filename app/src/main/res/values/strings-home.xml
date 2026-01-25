@@ -7,7 +7,10 @@
 
     <string name="button_catalog">Каталог  ></string>
     <string name="button_search_dealer">Найти дилера  ></string>
+
     <string name="popular_model">Популярные модели AODES</string>
+
+    <string name="static_text_videos">AODES техника в деле</string>
 
     <string name="contacts_join">ПРИСОЕДИНЯЙСЯ К AODES</string>
     
