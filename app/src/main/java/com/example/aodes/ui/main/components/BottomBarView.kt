@@ -19,7 +19,8 @@ class BottomBarView @JvmOverloads constructor(
     private lateinit var navCatalog: ImageView
     private lateinit var navCart: ImageView
     private lateinit var navMenu: ImageView
-    var onItemSelected: ((Item) -> Unit)? = null
+    lateinit var onItemSelected: ((Item) -> Unit)
+    private var currentItem: Item? = null
 
     init {
         orientation = HORIZONTAL
@@ -43,13 +44,17 @@ class BottomBarView @JvmOverloads constructor(
     }
 
     fun select(item: Item) {
+        onItemSelected.invoke(item)
+
+        if (currentItem == item) return
+        currentItem = item
+
         navHome.isSelected = item == Item.HOME
         navSearch.isSelected = item == Item.SEARCH
         navCatalog.isSelected = item == Item.CATALOG
         navCart.isSelected = item == Item.CART
         navMenu.isSelected = item == Item.MENU
 
-        onItemSelected?.invoke(item)
 
         animateItem(navHome, item == Item.HOME)
         animateItem(navSearch, item == Item.SEARCH)
