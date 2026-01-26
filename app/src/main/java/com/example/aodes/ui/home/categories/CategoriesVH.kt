@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataCatalogMenu
+import com.example.aodes.data.model.DataCatalogRecyclerHome
 
 class CategoriesVH(view: View) : RecyclerView.ViewHolder(view) {
     private val adapter: AdapterHomeCatalogsButton = AdapterHomeCatalogsButton()
@@ -17,7 +17,7 @@ class CategoriesVH(view: View) : RecyclerView.ViewHolder(view) {
         recycler.layoutManager = LinearLayoutManager(recycler.context)
     }
 
-    fun bind(items: List<DataCatalogMenu>) {
+    fun bind(items: List<DataCatalogRecyclerHome>) {
         adapter.submitList(items)
     }
 

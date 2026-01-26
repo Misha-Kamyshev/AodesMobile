@@ -20,7 +20,7 @@ class FragmentCatalogSub: Fragment() {
         private const val ARG_ID = "item_id"
         private const val ARG_TITLE = "item_title"
 
-        fun newInstance(id: Int, title: String): FragmentCatalogSub {
+        fun newInstance(id: Int, title: String, products: List<DataCatalogSub>): FragmentCatalogSub {
             val fragment = FragmentCatalogSub()
             val args = Bundle().apply {
                 putInt(ARG_ID, id)

@@ -9,10 +9,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataCatalogMenu
+import com.example.aodes.data.model.DataCatalogRecyclerHome
 
 class AdapterHomeCatalogsButton : RecyclerView.Adapter<AdapterHomeCatalogsButton.ViewHolder>() {
-    private val data = mutableListOf<DataCatalogMenu>()
+    private val data = mutableListOf<DataCatalogRecyclerHome>()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val image: ImageView = view.findViewById(R.id.imageCatalogsButtonHome)
@@ -20,7 +20,7 @@ class AdapterHomeCatalogsButton : RecyclerView.Adapter<AdapterHomeCatalogsButton
         val description: TextView = view.findViewById(R.id.descriptionCatalogsButtonHome)
     }
 
-    fun submitList(newData: List<DataCatalogMenu>) {
+    fun submitList(newData: List<DataCatalogRecyclerHome>) {
         data.clear()
         data.addAll(newData)
         notifyDataSetChanged()
