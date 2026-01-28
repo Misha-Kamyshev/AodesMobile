@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataNewsRecyclerHome
@@ -44,6 +45,7 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
 
         Glide.with(holder.image.context)
             .load(ApiConstants.BASE_URL + item.previewImage)
+            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
             .into(holder.image)
     }
 

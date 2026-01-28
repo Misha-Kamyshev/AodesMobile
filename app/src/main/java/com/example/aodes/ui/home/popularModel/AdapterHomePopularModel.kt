@@ -8,6 +8,7 @@ import android.widget.ImageView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataPopularRecyclerHome
@@ -51,6 +52,7 @@ class AdapterHomePopularModel : RecyclerView.Adapter<AdapterHomePopularModel.Vie
 
         Glide.with(holder.imagePopularModel.context)
             .load(ApiConstants.BASE_URL + item.image)
+            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
             .into(holder.imagePopularModel)
 
         holder.oldPrice.paintFlags =

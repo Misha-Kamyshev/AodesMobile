@@ -29,6 +29,10 @@ class AdapterCatalogSub(
 
         holder.imageItem.setImageResource(item.imageRes)
         holder.textItem.text = item.name
+        Glide.with(holder.imageItem.context)
+            .load(ApiConstants.BASE_URL + item.image)
+            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
+            .into(holder.imageItem)
     }
 
     override fun getItemCount(): Int = data.size

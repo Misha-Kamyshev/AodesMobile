@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataEventRecyclerHome
@@ -43,6 +44,7 @@ class AdapterHomeEvents : RecyclerView.Adapter<AdapterHomeEvents.ViewHolder>() {
         holder.description.text = item.previewText
         Glide.with(holder.image.context)
             .load(ApiConstants.BASE_URL + item.previewImage)
+            .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
             .into(holder.image)
 
         if (itemWidth == 0) {
