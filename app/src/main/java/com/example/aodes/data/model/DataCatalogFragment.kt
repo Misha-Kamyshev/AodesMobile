@@ -4,5 +4,5 @@ data class DataCatalogFragment(
     val id: Int,
     val name: String,
     val icon: String,
-    val products: List<DataCatalogSub>
+    val products: List<DataDetailCatalog>
 )

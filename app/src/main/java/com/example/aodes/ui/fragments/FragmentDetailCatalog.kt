@@ -1,19 +1,17 @@
 package com.example.aodes.ui.fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.aodes.data.model.DataCatalogSub
-import com.example.aodes.databinding.FragmentCatalogSubBinding
+import com.example.aodes.data.model.DataDetailCatalog
+import com.example.aodes.databinding.FragmentDetailCatalogBinding
 import com.example.aodes.ui.catalog.detail.AdapterDetailCatalog
 
 class FragmentDetailCatalog : Fragment() {
-    private var _binding: FragmentCatalogSubBinding? = null
+    private var _binding: FragmentDetailCatalogBinding? = null
     private val binding get() = _binding!!
     private lateinit var adapter: AdapterDetailCatalog
 
@@ -26,7 +24,7 @@ class FragmentDetailCatalog : Fragment() {
         fun newInstance(
             id: Int,
             title: String,
-            products: List<DataCatalogSub>
+            products: List<DataDetailCatalog>
         ): FragmentDetailCatalog {
             val fragment = FragmentDetailCatalog()
             val args = Bundle().apply {
@@ -44,7 +42,7 @@ class FragmentDetailCatalog : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentCatalogSubBinding.inflate(inflater, container, false)
+        _binding = FragmentDetailCatalogBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -70,16 +68,16 @@ class FragmentDetailCatalog : Fragment() {
     }
 
     @Suppress("DEPRECATION")
-    private fun getProducts(): List<DataCatalogSub> {
+    private fun getProducts(): List<DataDetailCatalog> {
         return if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             arguments
                 ?.getSerializable(ARG_PRODUCTS, ArrayList::class.java)
-                ?.filterIsInstance<DataCatalogSub>()
+                ?.filterIsInstance<DataDetailCatalog>()
                 ?: arrayListOf()
         } else {
             (arguments
                 ?.getSerializable(ARG_PRODUCTS) as? ArrayList<*>)
-                ?.filterIsInstance<DataCatalogSub>()
+                ?.filterIsInstance<DataDetailCatalog>()
                 ?: emptyList()
         }
     }

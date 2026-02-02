@@ -7,7 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataCatalogSub
+import com.example.aodes.data.model.DataDetailCatalog
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.catalog.detail.products.AdapterDetailCatalogProducts
 import com.example.aodes.ui.common.delegate.GridSpacingItemDecoration
@@ -16,7 +16,7 @@ import com.example.aodes.utils.buildColoredSpannable
 
 class AdapterDetailCatalog(
     private val headerTitle: String,
-    private val data: List<DataCatalogSub>
+    private val data: List<DataDetailCatalog>
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val title: TextView = view.findViewById(R.id.nameCatalogSub)
