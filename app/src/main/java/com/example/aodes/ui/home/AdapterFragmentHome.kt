@@ -14,10 +14,11 @@ import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
 
-class AdapterRecyclerHome(items: List<SealedHomeFragment>) :
+class AdapterFragmentHome(items: List<SealedHomeFragment>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val blocks: MutableList<SealedHomeFragment> = items.toMutableList()
-
+    // TODO     private val recycledViewPool = RecyclerView.RecycledViewPool()
+    // Все внутренние RecyclerView используют один пул ViewHolder’ов.
     companion object {
         private const val TYPE_HEADER: Int = 0
         private const val TYPE_CATEGORIES: Int = 1

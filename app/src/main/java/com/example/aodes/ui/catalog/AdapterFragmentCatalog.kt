@@ -11,9 +11,9 @@ import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.DataCatalogFragment
 
-class AdapterCatalogMenu(
+class AdapterFragmentCatalog(
     private val onItemClick: (DataCatalogFragment) -> Unit
-) : RecyclerView.Adapter<AdapterCatalogMenu.ViewHolder>() {
+) : RecyclerView.Adapter<AdapterFragmentCatalog.ViewHolder>() {
     private val data: MutableList<DataCatalogFragment> = mutableListOf()
 
     inner class ViewHolder(view: View): RecyclerView.ViewHolder(view) {
