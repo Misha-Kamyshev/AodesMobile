@@ -46,7 +46,6 @@ class BottomBarView @JvmOverloads constructor(
     fun select(item: Item) {
         onItemSelected.invoke(item)
 
-        if (currentItem == item) return
         currentItem = item
 
         navHome.isSelected = item == Item.HOME
@@ -61,6 +60,45 @@ class BottomBarView @JvmOverloads constructor(
         animateItem(navCatalog, item == Item.CATALOG)
         animateItem(navCart, item == Item.CART)
         animateItem(navMenu, item == Item.MENU)
+    }
+
+    fun changeDetailFragment() {
+        navHome.isSelected = false
+        navSearch.isSelected = false
+        navCatalog.isSelected = false
+        navCart.isSelected = false
+        navMenu.isSelected = false
+
+        animateItem(navHome, false)
+        animateItem(navSearch, false)
+        animateItem(navCatalog, false)
+        animateItem(navCart, false)
+        animateItem(navMenu, false)
+    }
+
+    fun backFromDetail(item: Item) {
+        when (item) {
+            Item.CATALOG -> {
+                navCatalog.isSelected = true
+                animateItem(navCatalog, true)
+            }
+            Item.SEARCH -> {
+                navSearch.isSelected = true
+                animateItem(navSearch, true)
+            }
+            Item.CART -> {
+                navCart.isSelected = true
+                animateItem(navCart, true)
+            }
+            Item.HOME -> {
+                navHome.isSelected = true
+                animateItem(navHome, true)
+            }
+            Item.MENU -> {
+                navMenu.isSelected = true
+                animateItem(navMenu, true)
+            }
+        }
     }
 
     private fun animateItem(view: View, selected: Boolean) {

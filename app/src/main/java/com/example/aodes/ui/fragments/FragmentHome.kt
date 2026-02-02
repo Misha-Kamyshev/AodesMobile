@@ -9,13 +9,13 @@ import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.databinding.FragmentHomeBinding
-import com.example.aodes.ui.home.AdapterRecyclerHome
+import com.example.aodes.ui.home.AdapterFragmentHome
 import com.example.aodes.ui.viewmodel.HomeViewModel
 
 class FragmentHome : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-    private lateinit var adapter: AdapterRecyclerHome
+    private lateinit var adapter: AdapterFragmentHome
     private val viewModel: HomeViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -42,7 +42,7 @@ class FragmentHome : Fragment() {
     }
 
     private fun setupRecycler() {
-        adapter = AdapterRecyclerHome(listOf(SealedHomeFragment.Header))
+        adapter = AdapterFragmentHome(listOf(SealedHomeFragment.Header))
         binding.recyclerHome.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@FragmentHome.adapter

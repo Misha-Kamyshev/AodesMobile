@@ -1,16 +1,15 @@
 package com.example.aodes.ui.main
 
 import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import com.example.aodes.data.model.DataCatalogSub
 import com.example.aodes.databinding.ActivityMainBinding
 import com.example.aodes.ui.fragments.FragmentCart
 import com.example.aodes.ui.fragments.FragmentCatalog
-import com.example.aodes.ui.fragments.FragmentCatalogSub
 import com.example.aodes.ui.fragments.FragmentHome
 import com.example.aodes.ui.fragments.FragmentMenu
 import com.example.aodes.ui.fragments.FragmentNavigator
@@ -35,11 +34,16 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
             insets
         }
 
-        initRootFragments()
         initBottomBar()
+        setupBackHandling()
 
-        val restoredTag = savedInstanceState?.getString("ACTIVE_FRAGMENT") ?: "HOME"
-        binding.bottomBar.select(BottomBarView.Item.valueOf(restoredTag))
+        if (savedInstanceState == null) {
+            initRootFragments()
+            binding.bottomBar.select(BottomBarView.Item.HOME)
+        } else {
+            restoreRootFragments()
+            activeFragmentTag = savedInstanceState.getString("ACTIVE_FRAGMENT") ?: "HOME"
+        }
     }
 
     private fun initRootFragments() {
@@ -57,6 +61,14 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
                 .add(binding.fragmentContainer.id, fragment, tag)
                 .apply { if (tag != "HOME") hide(fragment) }
                 .commit()
+        }
+    }
+
+    private fun restoreRootFragments() {
+        listOf("HOME", "SEARCH", "CATALOG", "CART", "MENU").forEach { tag ->
+            supportFragmentManager.findFragmentByTag(tag)?.let {
+                rootFragments[tag] = it
+            }
         }
     }
 
@@ -80,7 +92,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
         }
 
         ft.show(newFragment)
-            .commitNow()
+            .commit()
 
         activeFragmentTag = tag
     }
@@ -103,10 +115,32 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
             .add(binding.fragmentContainer.id, fragment, uniqueTag)
             .addToBackStack(uniqueTag)
             .commit()
+
+        binding.bottomBar.changeDetailFragment()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("ACTIVE_FRAGMENT", activeFragmentTag)
+    }
+
+    private fun setupBackHandling() {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val fm = supportFragmentManager
+                if (fm.backStackEntryCount > 0) {
+                    fm.popBackStack()
+
+                    rootFragments[activeFragmentTag]?.let { root ->
+                        fm.beginTransaction().show(root).commitNow()
+                    }
+
+                    binding.bottomBar.backFromDetail(BottomBarView.Item.valueOf(activeFragmentTag))
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
     }
 }
