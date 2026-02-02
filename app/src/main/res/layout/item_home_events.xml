@@ -7,7 +7,7 @@
     android:layout_marginHorizontal="4dp"
     app:cardBackgroundColor="@android:color/transparent"
     app:cardCornerRadius="20dp"
-    app:strokeColor="#e4e4e4"
+    app:strokeColor="@color/disable_indicator"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout

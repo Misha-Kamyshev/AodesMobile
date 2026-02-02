@@ -11,39 +11,46 @@
         android:contentDescription="@string/icon_main"
         android:src="@drawable/ic_main" />
 
-    <LinearLayout
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
         android:layout_height="32dp"
         android:layout_gravity="center"
         android:layout_weight="4"
-        android:background="@drawable/background_gray_radius_17"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        app:strokeColor="@color/gray"
+        app:strokeWidth="1dp">
 
-        <EditText
-            android:layout_width="0dp"
-            android:layout_height="32dp"
-            android:layout_gravity="center"
-            android:layout_weight="6"
-            android:autofillHints="search"
-            android:background="@android:color/transparent"
-            android:gravity="center_vertical"
-            android:hint="@string/icon_search"
-            android:inputType="text"
-            android:layout_marginStart="15dp"
-            android:paddingVertical="0dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/hint_color_searchEdit"
-            android:textSize="14sp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-        <ImageView
-            android:layout_width="0dp"
-            android:layout_height="20dp"
-            android:layout_weight="1"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_search"
-            android:contentDescription="@string/ic_search"
-            app:tint="@color/gray" />
+            <EditText
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="15dp"
+                android:layout_weight="6"
+                android:autofillHints="search"
+                android:background="@android:color/transparent"
+                android:gravity="center_vertical"
+                android:hint="@string/icon_search"
+                android:inputType="text"
+                android:paddingVertical="0dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/hint_color_searchEdit"
+                android:textSize="14sp" />
 
-    </LinearLayout>
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:contentDescription="@string/ic_search"
+                android:src="@drawable/ic_search"
+                app:tint="@color/gray" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
 </merge>
