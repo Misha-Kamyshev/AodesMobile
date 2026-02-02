@@ -10,10 +10,10 @@ data class DataPopularRecyclerHome(
     val price: Int,
 
     @SerializedName("old_price")
-    val oldPrice: Int,
+    val oldPrice: Int?,
 
     @SerializedName("discount_date")
-    val discountDate: String,
+    val discountDate: String?,
 
     val stock: Boolean,
 
@@ -23,8 +23,8 @@ data class DataPopularRecyclerHome(
     @SerializedName("category_name")
     val categoryName: String
 ) {
-    val discountDateRu: String
+    val discountDateRu: String?
         get() {
-            return DateUtils.format(discountDate)
+            return if (discountDate != null) DateUtils.format(discountDate) else null
         }
 }

@@ -5,9 +5,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
+import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 class HomeViewModel : ViewModel() {
     private val _homeData = MutableLiveData<List<SealedHomeFragment>>()
@@ -32,7 +34,7 @@ class HomeViewModel : ViewModel() {
             adapterList.add(SealedHomeFragment.Header)
             catalogDeferred.await()?.let { adapterList.add(SealedHomeFragment.Categories(it)) }
             newsDeferred.await()?.let { adapterList.add(SealedHomeFragment.News(it)) }
-            popularDeferred.await()?.let { adapterList.add(SealedHomeFragment.Popular(it)) }
+            popularDeferred.await()?.let { adapterList.add(SealedHomeFragment.Popular(processingDate(it))) }
             adapterList.add(SealedHomeFragment.Dealers)
             videosDeferred.await()?.let { adapterList.add(SealedHomeFragment.Videos(it)) }
             eventsDeferred.await()?.let { adapterList.add(SealedHomeFragment.Events(it)) }
@@ -40,5 +42,30 @@ class HomeViewModel : ViewModel() {
 
             _homeData.postValue(adapterList)
         }
+    }
+
+
+    fun processingDate(data: List<DataPopularRecyclerHome>): List<DataPopularRecyclerHome> {
+        val newData = mutableListOf<DataPopularRecyclerHome>()
+        val today = LocalDate.now()
+
+        for (row in data) {
+            val discountDate = row.discountDate?.let { LocalDate.parse(it) }
+
+            if (discountDate == null || discountDate.isBefore(today)) {
+                newData.add(
+                    row.copy(
+                        oldPrice = null,
+                        discountDate = null,
+                        stock = false,
+                        specialPrice = false
+                    )
+                )
+            } else {
+                newData.add(row)
+            }
+        }
+
+        return newData
     }
 }
