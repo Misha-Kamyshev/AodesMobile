@@ -9,4 +9,6 @@
 
     <color name="background_toolbars">#2B2D30</color>
     <color name="background_searchEdit">#494B4E</color>
+
+    <color name="disable_indicator">#7C7C7C</color>
 </resources>

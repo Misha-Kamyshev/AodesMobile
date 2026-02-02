@@ -4,23 +4,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.aodes.data.api.ApiClient
-import com.example.aodes.data.model.DataCatalogFragment
 import com.example.aodes.databinding.FragmentCatalogBinding
-import com.example.aodes.ui.catalog.AdapterCatalogMenu
+import com.example.aodes.ui.catalog.AdapterFragmentCatalog
 import com.example.aodes.ui.viewmodel.CatalogViewModel
-import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
 
 class FragmentCatalog : Fragment() {
     private var _binding: FragmentCatalogBinding? = null
     private val binding get() = _binding!!
-    private lateinit var adapter: AdapterCatalogMenu
+    private lateinit var adapter: AdapterFragmentCatalog
     private val viewModel: CatalogViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -48,9 +42,9 @@ class FragmentCatalog : Fragment() {
     }
 
     private fun setupRecycler() {
-        adapter = AdapterCatalogMenu { item ->
+        adapter = AdapterFragmentCatalog { item ->
             (activity as? FragmentNavigator)?.openDetailFragment(
-                FragmentCatalogSub.newInstance(item.id, item.name, item.products)
+                FragmentDetailCatalog.newInstance(item.id, item.name, item.products)
             )
         }
 

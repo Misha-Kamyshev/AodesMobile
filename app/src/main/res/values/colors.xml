@@ -2,7 +2,9 @@
 <resources>
 
     <color name="black">@android:color/black</color>
+    <color name="all_black">@android:color/black</color>
     <color name="white">@android:color/white</color>
+    <color name="all_white">@android:color/white</color>
 
     <color name="red">#f02c3c</color>
     <color name="gray">#4B494C</color>
