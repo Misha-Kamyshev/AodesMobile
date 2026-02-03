@@ -20,7 +20,6 @@ class FragmentDetailCatalog : Fragment() {
         private const val ARG_TITLE = "item_title"
         private const val ARG_PRODUCTS = "item_products"
 
-
         fun newInstance(
             id: Int,
             title: String,

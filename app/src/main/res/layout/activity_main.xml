@@ -27,7 +27,7 @@
     <com.example.aodes.ui.main.components.BottomBarView
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="55dp"
         android:background="@color/background_toolbars" />
 
 </LinearLayout>
