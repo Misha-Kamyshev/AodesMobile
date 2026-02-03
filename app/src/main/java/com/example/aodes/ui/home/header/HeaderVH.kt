@@ -1,8 +1,5 @@
 package com.example.aodes.ui.home.header
 
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,9 +9,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.utils.buildColoredSpannable
+import com.google.android.material.button.MaterialButton
 
 class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
     private val textView: TextView = view.findViewById(R.id.titleHomeHeader)
+    private val catalogButton: MaterialButton = view.findViewById(R.id.catalogButton)
 
     companion object {
         fun from(parent: ViewGroup): HeaderVH {
@@ -24,7 +23,11 @@ class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
-    fun bind() {
+    fun bind(
+        onCatalogClick: () -> Unit,
+    ) {
+        catalogButton.setOnClickListener { onCatalogClick() }
+
         val text = ContextCompat.getString(itemView.context, R.string.header_title)
 
         val spannable = buildColoredSpannable(

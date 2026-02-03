@@ -15,10 +15,16 @@ import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
 
 class AdapterFragmentHome(items: List<SealedHomeFragment>) :
+class AdapterFragmentHome(
+    items: List<SealedHomeFragment>,
+    private val onCatalogClick: () -> Unit,
+) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val blocks: MutableList<SealedHomeFragment> = items.toMutableList()
+
     // TODO     private val recycledViewPool = RecyclerView.RecycledViewPool()
     // Все внутренние RecyclerView используют один пул ViewHolder’ов.
+
     companion object {
         private const val TYPE_HEADER: Int = 0
         private const val TYPE_CATEGORIES: Int = 1
@@ -59,6 +65,9 @@ class AdapterFragmentHome(items: List<SealedHomeFragment>) :
         val backgroundColor = ContextCompat.getColor(holder.itemView.context, R.color.background_light_gray)
         when (val block = blocks[position]) {
             is SealedHomeFragment.Header -> (holder as HeaderVH).bind()
+            is SealedHomeFragment.Header -> (holder as HeaderVH).bind(
+                onCatalogClick,
+            )
 
             is SealedHomeFragment.Categories -> {
                 val view = holder as CategoriesVH

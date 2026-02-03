@@ -119,6 +119,10 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
         binding.bottomBar.changeDetailFragment()
     }
 
+    override fun openCatalog() {
+        binding.bottomBar.select(BottomBarView.Item.CATALOG)
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString("ACTIVE_FRAGMENT", activeFragmentTag)

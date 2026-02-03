@@ -43,6 +43,12 @@ class FragmentHome : Fragment() {
 
     private fun setupRecycler() {
         adapter = AdapterFragmentHome(listOf(SealedHomeFragment.Header))
+        adapter = AdapterFragmentHome(
+            items = listOf(SealedHomeFragment.Header),
+            onCatalogClick = {
+                (activity as? FragmentNavigator)?.openCatalog()
+            },
+        )
         binding.recyclerHome.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@FragmentHome.adapter
