@@ -14,6 +14,7 @@ import com.google.android.material.button.MaterialButton
 class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
     private val textView: TextView = view.findViewById(R.id.titleHomeHeader)
     private val catalogButton: MaterialButton = view.findViewById(R.id.catalogButton)
+    private val dealerButton: MaterialButton = view.findViewById(R.id.dealerButton)
 
     companion object {
         fun from(parent: ViewGroup): HeaderVH {
@@ -25,8 +26,10 @@ class HeaderVH(view: View) : RecyclerView.ViewHolder(view) {
 
     fun bind(
         onCatalogClick: () -> Unit,
+        onDealerClick: () -> Unit
     ) {
         catalogButton.setOnClickListener { onCatalogClick() }
+        dealerButton.setOnClickListener { onDealerClick() }
 
         val text = ContextCompat.getString(itemView.context, R.string.header_title)
 

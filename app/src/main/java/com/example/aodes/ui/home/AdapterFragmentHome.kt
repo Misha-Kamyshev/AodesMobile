@@ -14,10 +14,10 @@ import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
 
-class AdapterFragmentHome(items: List<SealedHomeFragment>) :
 class AdapterFragmentHome(
     items: List<SealedHomeFragment>,
     private val onCatalogClick: () -> Unit,
+    private val onDealerClick: () -> Unit
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val blocks: MutableList<SealedHomeFragment> = items.toMutableList()
@@ -64,9 +64,9 @@ class AdapterFragmentHome(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val backgroundColor = ContextCompat.getColor(holder.itemView.context, R.color.background_light_gray)
         when (val block = blocks[position]) {
-            is SealedHomeFragment.Header -> (holder as HeaderVH).bind()
             is SealedHomeFragment.Header -> (holder as HeaderVH).bind(
                 onCatalogClick,
+                onDealerClick
             )
 
             is SealedHomeFragment.Categories -> {
@@ -81,9 +81,9 @@ class AdapterFragmentHome(
                 view.changeBackgroundColor(backgroundColor)
             }
 
-            is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(block.items)
             is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(
                 block.items,
+                onCatalogClick
             )
 
             is SealedHomeFragment.Dealers -> {
