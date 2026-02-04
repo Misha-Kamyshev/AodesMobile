@@ -13,6 +13,7 @@ import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.common.delegate.RecyclerIndicatorDelegate
 import com.example.aodes.ui.common.ext.setupDots
 import com.example.aodes.utils.buildColoredSpannable
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textview.MaterialTextView
 
@@ -23,6 +24,7 @@ class PopularModelVH(view: View) : RecyclerView.ViewHolder(view) {
     private val indicator: TabLayout = view.findViewById(R.id.indicatorHomePopular)
     private val snapHelper: PagerSnapHelper = PagerSnapHelper()
     private val textView: MaterialTextView = view.findViewById(R.id.staticTextPopular)
+    private val catalogButton: MaterialButton = view.findViewById(R.id.catalogButton)
 
     init {
         recycler.adapter = adapter
@@ -42,7 +44,11 @@ class PopularModelVH(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
-    fun bind(items: List<DataPopularRecyclerHome>) {
+    fun bind(
+        items: List<DataPopularRecyclerHome>,
+        onCatalogClick: () -> Unit
+    ) {
+        catalogButton.setOnClickListener { onCatalogClick() }
         adapter.submitList(items)
         indicator.setupDots(items.size)
         RecyclerIndicatorDelegate.attach(recycler, indicator)

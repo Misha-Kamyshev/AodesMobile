@@ -82,6 +82,9 @@ class AdapterFragmentHome(
             }
 
             is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(block.items)
+            is SealedHomeFragment.Popular -> (holder as PopularModelVH).bind(
+                block.items,
+            )
 
             is SealedHomeFragment.Dealers -> {
                 val view = holder as DealersVH
