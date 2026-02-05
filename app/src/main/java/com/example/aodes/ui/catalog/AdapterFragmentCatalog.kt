@@ -16,14 +16,9 @@ class AdapterFragmentCatalog(
 ) : RecyclerView.Adapter<AdapterFragmentCatalog.ViewHolder>() {
     private val data: MutableList<DataCatalogFragment> = mutableListOf()
 
-    inner class ViewHolder(view: View): RecyclerView.ViewHolder(view) {
+    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val iconMenu: ImageView = view.findViewById(R.id.iconViewCatalogMenu)
         val textCatalog: TextView = view.findViewById(R.id.textViewCatalogMenu)
-        init {
-            view.setOnClickListener {
-                onItemClick(data[adapterPosition])
-            }
-        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -36,6 +31,8 @@ class AdapterFragmentCatalog(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = data[position]
 
+        holder.itemView.setOnClickListener { onItemClick(item) }
+
         holder.textCatalog.text = item.name
         Glide.with(holder.iconMenu.context)
             .load(ApiConstants.BASE_URL + item.icon)
@@ -43,7 +40,7 @@ class AdapterFragmentCatalog(
     }
 
     override fun getItemCount(): Int = data.size
-    
+
     fun submitList(items: List<DataCatalogFragment>) {
         data.clear()
         data.addAll(items)

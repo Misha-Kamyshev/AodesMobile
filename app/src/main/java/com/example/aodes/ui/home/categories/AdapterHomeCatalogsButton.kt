@@ -22,7 +22,6 @@ class AdapterHomeCatalogsButton(
         val image: ImageView = view.findViewById(R.id.imageCatalogsButtonHome)
         val title: TextView = view.findViewById(R.id.titleCatalogsButtonHome)
         val description: TextView = view.findViewById(R.id.descriptionCatalogsButtonHome)
-        val layout: ConstraintLayout = view.findViewById(R.id.layoutCatalogButton)
     }
 
     fun submitList(newData: List<DataCatalogRecyclerHome>) {
@@ -43,7 +42,7 @@ class AdapterHomeCatalogsButton(
 
         holder.title.text = item.name
         holder.description.text = item.description
-        holder.layout.setOnClickListener { onDetailCatalogClick(item) }
+        holder.itemView.setOnClickListener { onDetailCatalogClick(item) }
 
         Glide.with(holder.image.context)
             .load(ApiConstants.BASE_URL + item.icon)
