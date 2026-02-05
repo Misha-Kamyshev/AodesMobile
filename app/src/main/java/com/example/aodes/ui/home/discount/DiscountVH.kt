@@ -1,4 +1,4 @@
-package com.example.aodes.ui.home.news
+package com.example.aodes.ui.home.discount
 
 import android.os.Handler
 import android.os.Looper
@@ -11,17 +11,17 @@ import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.model.DataDiscountRecyclerHome
 import com.example.aodes.ui.common.delegate.RecyclerIndicatorDelegate
 import com.example.aodes.ui.common.ext.setupDots
 import com.google.android.material.tabs.TabLayout
 
 
-class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
-    private val adapter: AdapterHomeNews = AdapterHomeNews()
-    private val layout: LinearLayout = view.findViewById(R.id.layoutBlockHomeNews)
-    private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomeNews)
-    private val indicator: TabLayout = view.findViewById(R.id.homeNewsIndicator)
+class DiscountVH(view: View) : RecyclerView.ViewHolder(view) {
+    private val adapter: AdapterHomeDiscount = AdapterHomeDiscount()
+    private val layout: LinearLayout = view.findViewById(R.id.layoutBlockHomeDiscount)
+    private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomeDiscount)
+    private val indicator: TabLayout = view.findViewById(R.id.homeDiscountIndicator)
     private val snapHelper: PagerSnapHelper = PagerSnapHelper()
     private val autoScrollDelay: Long = 5_000L
     private val handler: Handler = Handler(Looper.getMainLooper())
@@ -39,14 +39,14 @@ class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
     }
 
     companion object {
-        fun from(parent: ViewGroup): NewsVH {
+        fun from(parent: ViewGroup): DiscountVH {
             val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.block_home_news, parent, false)
-            return NewsVH(view)
+                .inflate(R.layout.block_home_discount, parent, false)
+            return DiscountVH(view)
         }
     }
 
-    fun bind(items: List<DataNewsRecyclerHome>) {
+    fun bind(items: List<DataDiscountRecyclerHome>) {
         adapter.submitList(items)
         indicator.setupDots(items.size)
         RecyclerIndicatorDelegate.attach(recycler, indicator)

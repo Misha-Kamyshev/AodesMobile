@@ -8,7 +8,7 @@
     android:background="@drawable/background_home_news">
 
     <ImageView
-        android:id="@+id/imageHomeNews"
+        android:id="@+id/imageHomeDiscount"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@drawable/rounded_top_shape"
@@ -22,7 +22,7 @@
 
 
     <TextView
-        android:id="@+id/titleHomeNews"
+        android:id="@+id/titleHomeDiscount"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
@@ -35,10 +35,10 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageHomeNews" />
+        app:layout_constraintTop_toBottomOf="@+id/imageHomeDiscount" />
 
     <TextView
-        android:id="@+id/descriptionHomeNews"
+        android:id="@+id/descriptionHomeDiscount"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
@@ -50,10 +50,10 @@
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/titleHomeNews" />
+        app:layout_constraintTop_toBottomOf="@+id/titleHomeDiscount" />
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonHomeNews"
+        android:id="@+id/buttonHomeDiscount"
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:layout_marginHorizontal="32dp"
@@ -65,7 +65,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/descriptionHomeNews" />
+        app:layout_constraintTop_toBottomOf="@+id/descriptionHomeDiscount" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

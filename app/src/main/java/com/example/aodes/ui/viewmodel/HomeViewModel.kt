@@ -33,7 +33,7 @@ class HomeViewModel : ViewModel() {
             val adapterList = mutableListOf<SealedHomeFragment>()
             adapterList.add(SealedHomeFragment.Header)
             catalogDeferred.await()?.let { adapterList.add(SealedHomeFragment.Categories(it)) }
-            newsDeferred.await()?.let { adapterList.add(SealedHomeFragment.News(it)) }
+            newsDeferred.await()?.let { adapterList.add(SealedHomeFragment.Discount(it)) }
             popularDeferred.await()?.let { adapterList.add(SealedHomeFragment.Popular(processingDate(it))) }
             adapterList.add(SealedHomeFragment.Dealers)
             videosDeferred.await()?.let { adapterList.add(SealedHomeFragment.Videos(it)) }

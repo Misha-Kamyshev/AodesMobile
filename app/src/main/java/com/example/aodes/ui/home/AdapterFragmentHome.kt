@@ -12,7 +12,7 @@ import com.example.aodes.ui.home.dealers.DealersVH
 import com.example.aodes.ui.home.events.EventsVH
 import com.example.aodes.ui.home.videos.VideosVH
 import com.example.aodes.ui.home.header.HeaderVH
-import com.example.aodes.ui.home.news.NewsVH
+import com.example.aodes.ui.home.discount.DiscountVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
 
 class AdapterFragmentHome(
@@ -30,7 +30,7 @@ class AdapterFragmentHome(
     companion object {
         private const val TYPE_HEADER: Int = 0
         private const val TYPE_CATEGORIES: Int = 1
-        private const val TYPE_NEWS: Int = 2
+        private const val TYPE_DISCOUNT: Int = 2
         private const val TYPE_POPULAR: Int = 3
         private const val TYPE_DEALERS: Int = 4
         private const val TYPE_VIDEOS: Int = 5
@@ -41,7 +41,7 @@ class AdapterFragmentHome(
     override fun getItemViewType(position: Int): Int = when (blocks[position]) {
         is SealedHomeFragment.Header -> TYPE_HEADER
         is SealedHomeFragment.Categories -> TYPE_CATEGORIES
-        is SealedHomeFragment.News -> TYPE_NEWS
+        is SealedHomeFragment.Discount -> TYPE_DISCOUNT
         is SealedHomeFragment.Popular -> TYPE_POPULAR
         is SealedHomeFragment.Dealers -> TYPE_DEALERS
         is SealedHomeFragment.Videos -> TYPE_VIDEOS
@@ -53,7 +53,7 @@ class AdapterFragmentHome(
         when (viewType) {
             TYPE_HEADER -> HeaderVH.from(parent)
             TYPE_CATEGORIES -> CategoriesVH.from(parent, onDetailCatalogClick)
-            TYPE_NEWS -> NewsVH.from(parent)
+            TYPE_DISCOUNT -> DiscountVH.from(parent)
             TYPE_POPULAR -> PopularModelVH.from(parent)
             TYPE_DEALERS -> DealersVH.from(parent)
             TYPE_VIDEOS -> VideosVH.from(parent)
@@ -77,8 +77,8 @@ class AdapterFragmentHome(
                 view.changeBackgroundColor(backgroundColor)
             }
 
-            is SealedHomeFragment.News -> {
-                val view = holder as NewsVH
+            is SealedHomeFragment.Discount -> {
+                val view = holder as DiscountVH
                 view.bind(block.items)
                 view.changeBackgroundColor(backgroundColor)
             }
@@ -107,7 +107,7 @@ class AdapterFragmentHome(
     }
 
     override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
-        if (holder is NewsVH) {
+        if (holder is DiscountVH) {
             holder.stopAutoScroll()
         }
         super.onViewRecycled(holder)

@@ -1,4 +1,4 @@
-package com.example.aodes.ui.home.news
+package com.example.aodes.ui.home.discount
 
 import android.view.LayoutInflater
 import android.view.View
@@ -10,20 +10,20 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.model.DataDiscountRecyclerHome
 import com.google.android.material.button.MaterialButton
 
-class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
-    private val data = mutableListOf<DataNewsRecyclerHome>()
+class AdapterHomeDiscount : RecyclerView.Adapter<AdapterHomeDiscount.ViewHolder>() {
+    private val data = mutableListOf<DataDiscountRecyclerHome>()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val image: ImageView = view.findViewById(R.id.imageHomeNews)
-        val title: TextView = view.findViewById(R.id.titleHomeNews)
-        val description: TextView = view.findViewById(R.id.descriptionHomeNews)
-        val button: MaterialButton = view.findViewById(R.id.buttonHomeNews)
+        val image: ImageView = view.findViewById(R.id.imageHomeDiscount)
+        val title: TextView = view.findViewById(R.id.titleHomeDiscount)
+        val description: TextView = view.findViewById(R.id.descriptionHomeDiscount)
+        val button: MaterialButton = view.findViewById(R.id.buttonHomeDiscount)
     }
 
-    fun submitList(newData: List<DataNewsRecyclerHome>) {
+    fun submitList(newData: List<DataDiscountRecyclerHome>) {
         data.clear()
         data.addAll(newData)
         notifyDataSetChanged()
@@ -32,7 +32,7 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
 
-        val view = inflater.inflate(R.layout.item_home_news, parent, false)
+        val view = inflater.inflate(R.layout.item_home_discount, parent, false)
         return ViewHolder(view)
     }
 

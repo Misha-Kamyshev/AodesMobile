@@ -16,7 +16,7 @@ fun TabLayout.setupDots(count: Int) {
                     marginEnd = 1.dp
                 }
                 background =
-                    ContextCompat.getDrawable(context, R.drawable.news_dot_selector)
+                    ContextCompat.getDrawable(context, R.drawable.indicator_dot_selector)
             }
         }
         addTab(tab)

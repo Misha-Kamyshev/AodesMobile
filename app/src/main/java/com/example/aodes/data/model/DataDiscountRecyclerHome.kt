@@ -2,7 +2,7 @@ package com.example.aodes.data.model
 
 import com.google.gson.annotations.SerializedName
 
-data class DataNewsRecyclerHome(
+data class DataDiscountRecyclerHome(
     val id: Int,
     val title: String,
     val buttonText: String?,
