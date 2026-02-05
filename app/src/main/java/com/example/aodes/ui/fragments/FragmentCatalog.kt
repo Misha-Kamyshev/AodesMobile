@@ -44,7 +44,7 @@ class FragmentCatalog : Fragment() {
     private fun setupRecycler() {
         adapter = AdapterFragmentCatalog { item ->
             (activity as? FragmentNavigator)?.openDetailFragment(
-                FragmentDetailCatalog.newInstance(item.id, item.name, item.products)
+                FragmentDetailCatalog.newInstance(item.id, item.name)
             )
         }
 

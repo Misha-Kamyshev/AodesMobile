@@ -5,31 +5,31 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.data.model.DataDetailCatalog
 import com.example.aodes.databinding.FragmentDetailCatalogBinding
 import com.example.aodes.ui.catalog.detail.AdapterDetailCatalog
+import com.example.aodes.ui.viewmodel.CatalogViewModel
 
 class FragmentDetailCatalog : Fragment() {
     private var _binding: FragmentDetailCatalogBinding? = null
     private val binding get() = _binding!!
     private lateinit var adapter: AdapterDetailCatalog
+    private val viewModel: CatalogViewModel by activityViewModels()
 
     companion object {
         private const val ARG_ID = "item_id"
         private const val ARG_TITLE = "item_title"
-        private const val ARG_PRODUCTS = "item_products"
 
         fun newInstance(
             id: Int,
-            title: String,
-            products: List<DataDetailCatalog>
+            title: String
         ): FragmentDetailCatalog {
             val fragment = FragmentDetailCatalog()
             val args = Bundle().apply {
                 putInt(ARG_ID, id)
                 putString(ARG_TITLE, title)
-                putSerializable(ARG_PRODUCTS, ArrayList(products))
             }
             fragment.arguments = args
             return fragment
@@ -42,6 +42,8 @@ class FragmentDetailCatalog : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentDetailCatalogBinding.inflate(inflater, container, false)
+
+        viewModel.loadData()
         return binding.root
     }
 
@@ -57,27 +59,15 @@ class FragmentDetailCatalog : Fragment() {
     }
 
     private fun setupAdapter() {
+        val catalog =  viewModel.catalogData.value
+            ?.firstOrNull { it.id == arguments?.getInt(ARG_ID) }
+
         adapter =
-            AdapterDetailCatalog(arguments?.getString(ARG_TITLE) ?: "Ошибка загрузки", getProducts())
+            AdapterDetailCatalog(arguments?.getString(ARG_TITLE) ?: "Ошибка загрузки", catalog?.products ?: emptyList())
 
         binding.recyclerCatalogSub.apply {
             adapter = this@FragmentDetailCatalog.adapter
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-        }
-    }
-
-    @Suppress("DEPRECATION")
-    private fun getProducts(): List<DataDetailCatalog> {
-        return if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            arguments
-                ?.getSerializable(ARG_PRODUCTS, ArrayList::class.java)
-                ?.filterIsInstance<DataDetailCatalog>()
-                ?: arrayListOf()
-        } else {
-            (arguments
-                ?.getSerializable(ARG_PRODUCTS) as? ArrayList<*>)
-                ?.filterIsInstance<DataDetailCatalog>()
-                ?: emptyList()
         }
     }
 }
