@@ -4,6 +4,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
+import com.example.aodes.data.model.DataCatalogRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
 import com.example.aodes.ui.home.contacts.ContactsVH
@@ -17,7 +18,8 @@ import com.example.aodes.ui.home.popularModel.PopularModelVH
 class AdapterFragmentHome(
     items: List<SealedHomeFragment>,
     private val onCatalogClick: () -> Unit,
-    private val onDealerClick: () -> Unit
+    private val onDealerClick: () -> Unit,
+    private val onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val blocks: MutableList<SealedHomeFragment> = items.toMutableList()
@@ -50,7 +52,7 @@ class AdapterFragmentHome(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
         when (viewType) {
             TYPE_HEADER -> HeaderVH.from(parent)
-            TYPE_CATEGORIES -> CategoriesVH.from(parent)
+            TYPE_CATEGORIES -> CategoriesVH.from(parent, onDetailCatalogClick)
             TYPE_NEWS -> NewsVH.from(parent)
             TYPE_POPULAR -> PopularModelVH.from(parent)
             TYPE_DEALERS -> DealersVH.from(parent)

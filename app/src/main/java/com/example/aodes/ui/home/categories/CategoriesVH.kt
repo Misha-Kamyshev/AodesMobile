@@ -8,8 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.DataCatalogRecyclerHome
 
-class CategoriesVH(view: View) : RecyclerView.ViewHolder(view) {
-    private val adapter: AdapterHomeCatalogsButton = AdapterHomeCatalogsButton()
+class CategoriesVH(
+    view: View,
+    onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
+    ) : RecyclerView.ViewHolder(view) {
+    private val adapter: AdapterHomeCatalogsButton = AdapterHomeCatalogsButton(onDetailCatalogClick)
     private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomeButtonsCatalog)
 
     init {
@@ -26,10 +29,13 @@ class CategoriesVH(view: View) : RecyclerView.ViewHolder(view) {
     }
 
     companion object {
-        fun from(parent: ViewGroup): CategoriesVH {
+        fun from(
+            parent: ViewGroup,
+            onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
+        ): CategoriesVH {
             val view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.block_home_catalogs_button, parent, false)
-            return CategoriesVH(view)
+            return CategoriesVH(view, onDetailCatalogClick)
         }
     }
 }

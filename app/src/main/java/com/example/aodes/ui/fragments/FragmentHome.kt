@@ -47,7 +47,12 @@ class FragmentHome : Fragment() {
             onCatalogClick = {
                 (activity as? FragmentNavigator)?.openCatalog()
             },
-            onDealerClick = {}
+            onDealerClick = {},
+            onDetailCatalogClick = { item ->
+                (activity as? FragmentNavigator)?.openDetailFragment(
+                    FragmentDetailCatalog.newInstance(item.id, item.name)
+                )
+            }
         )
         binding.recyclerHome.apply {
             layoutManager = LinearLayoutManager(requireContext())
