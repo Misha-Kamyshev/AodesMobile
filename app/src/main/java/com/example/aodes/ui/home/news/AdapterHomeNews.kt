@@ -18,10 +18,10 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
     private var itemWidth = 0
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val image: ImageView = view.findViewById(R.id.imageHomeNews)
-        val title: MaterialTextView = view.findViewById(R.id.titleHomeNews)
-        val description: MaterialTextView = view.findViewById(R.id.descriptionHomeNews)
-        val item: MaterialCardView = view.findViewById(R.id.itemHomeEvents)
+        val image: ImageView = view.findViewById(R.id.imageNews)
+        val title: MaterialTextView = view.findViewById(R.id.titleNews)
+        val description: MaterialTextView = view.findViewById(R.id.descriptionNews)
+        val item: MaterialCardView = view.findViewById(R.id.itemNews)
     }
 
     fun submitList(newData: List<DataNews>) {
@@ -33,7 +33,7 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
 
-        val view = inflater.inflate(R.layout.item_home_news, parent, false)
+        val view = inflater.inflate(R.layout.item_news, parent, false)
         return ViewHolder(view)
     }
 
