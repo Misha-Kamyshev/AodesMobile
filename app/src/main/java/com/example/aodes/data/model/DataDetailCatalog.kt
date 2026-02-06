@@ -21,7 +21,7 @@ data class DataDetailCatalog(
 
     @SerializedName("category_name")
     val categoryName: String
-) : java.io.Serializable {
+) {
     val discountDateRu: String?
         get() {
             return if (discountDate != null) DateUtils.format(discountDate) else null
