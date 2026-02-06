@@ -19,7 +19,7 @@ interface ApiService {
     suspend fun getPopular(): List<DataPopularRecyclerHome>
 
     @GET("/news/latest/5")
-    suspend fun getNews(): List<DataNews>
+    suspend fun getNewsLatest(): List<DataNews>
 
     @GET("/videos/")
     suspend fun getVideos(): List<DataVideosRecyclerHome>

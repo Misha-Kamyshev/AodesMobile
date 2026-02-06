@@ -28,7 +28,7 @@ class HomeViewModel : ViewModel() {
             val videosDeferred =
                 async { runCatching { ApiClient.apiService.getVideos() }.getOrNull() }
             val newsDeferred =
-                async { runCatching { ApiClient.apiService.getNews() }.getOrNull() }
+                async { runCatching { ApiClient.apiService.getNewsLatest() }.getOrNull() }
 
             val adapterList = mutableListOf<SealedHomeFragment>()
             adapterList.add(SealedHomeFragment.Header)
