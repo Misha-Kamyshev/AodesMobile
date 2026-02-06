@@ -2,7 +2,7 @@ package com.example.aodes.data.api
 
 import com.example.aodes.data.model.DataCatalogFragment
 import com.example.aodes.data.model.DataCatalogRecyclerHome
-import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.model.DataNews
 import com.example.aodes.data.model.DataDiscountRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.example.aodes.data.model.DataVideosRecyclerHome
@@ -19,7 +19,7 @@ interface ApiService {
     suspend fun getPopular(): List<DataPopularRecyclerHome>
 
     @GET("/news/latest/5")
-    suspend fun getNews(): List<DataNewsRecyclerHome>
+    suspend fun getNews(): List<DataNews>
 
     @GET("/videos/")
     suspend fun getVideos(): List<DataVideosRecyclerHome>

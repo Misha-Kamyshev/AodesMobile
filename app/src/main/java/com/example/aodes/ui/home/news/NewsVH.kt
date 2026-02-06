@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.model.DataNews
 import com.example.aodes.ui.common.delegate.RecyclerIndicatorDelegate
 import com.example.aodes.ui.common.ext.setupDots
 import com.google.android.material.tabs.TabLayout
@@ -39,7 +39,7 @@ class NewsVH(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
-    fun bind(items: List<DataNewsRecyclerHome>) {
+    fun bind(items: List<DataNews>) {
         adapter.submitList(items)
         indicator.setupDots(items.size)
         RecyclerIndicatorDelegate.attach(recycler, indicator)

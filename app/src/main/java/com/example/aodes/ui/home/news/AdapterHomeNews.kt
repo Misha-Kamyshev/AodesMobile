@@ -9,12 +9,12 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataNewsRecyclerHome
+import com.example.aodes.data.model.DataNews
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textview.MaterialTextView
 
 class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
-    private val data = mutableListOf<DataNewsRecyclerHome>()
+    private val data = mutableListOf<DataNews>()
     private var itemWidth = 0
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -24,7 +24,7 @@ class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
         val item: MaterialCardView = view.findViewById(R.id.itemHomeEvents)
     }
 
-    fun submitList(newData: List<DataNewsRecyclerHome>) {
+    fun submitList(newData: List<DataNews>) {
         data.clear()
         data.addAll(newData)
         notifyDataSetChanged()
