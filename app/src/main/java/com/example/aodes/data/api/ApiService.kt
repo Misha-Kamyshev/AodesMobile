@@ -2,7 +2,7 @@ package com.example.aodes.data.api
 
 import com.example.aodes.data.model.DataCatalogFragment
 import com.example.aodes.data.model.DataCatalogRecyclerHome
-import com.example.aodes.data.model.DataEventRecyclerHome
+import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.example.aodes.data.model.DataDiscountRecyclerHome
 import com.example.aodes.data.model.DataPopularRecyclerHome
 import com.example.aodes.data.model.DataVideosRecyclerHome
@@ -13,13 +13,13 @@ interface ApiService {
     suspend fun getCategories(): List<DataCatalogRecyclerHome>
 
     @GET("news/promotion/3")
-    suspend fun getNews(): List<DataDiscountRecyclerHome>
+    suspend fun getDiscount(): List<DataDiscountRecyclerHome>
 
     @GET("/catalog/promotion/5")
     suspend fun getPopular(): List<DataPopularRecyclerHome>
 
     @GET("/news/latest/5")
-    suspend fun getEvents(): List<DataEventRecyclerHome>
+    suspend fun getNews(): List<DataNewsRecyclerHome>
 
     @GET("/videos/")
     suspend fun getVideos(): List<DataVideosRecyclerHome>

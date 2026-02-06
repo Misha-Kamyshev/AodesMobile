@@ -1,4 +1,4 @@
-package com.example.aodes.ui.home.events
+package com.example.aodes.ui.home.news
 
 import android.view.LayoutInflater
 import android.view.View
@@ -9,22 +9,22 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataEventRecyclerHome
+import com.example.aodes.data.model.DataNewsRecyclerHome
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textview.MaterialTextView
 
-class AdapterHomeEvents : RecyclerView.Adapter<AdapterHomeEvents.ViewHolder>() {
-    private val data = mutableListOf<DataEventRecyclerHome>()
+class AdapterHomeNews : RecyclerView.Adapter<AdapterHomeNews.ViewHolder>() {
+    private val data = mutableListOf<DataNewsRecyclerHome>()
     private var itemWidth = 0
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val image: ImageView = view.findViewById(R.id.imageHomeEvents)
-        val title: MaterialTextView = view.findViewById(R.id.titleHomeEvents)
-        val description: MaterialTextView = view.findViewById(R.id.descriptionHomeEvents)
+        val image: ImageView = view.findViewById(R.id.imageHomeNews)
+        val title: MaterialTextView = view.findViewById(R.id.titleHomeNews)
+        val description: MaterialTextView = view.findViewById(R.id.descriptionHomeNews)
         val item: MaterialCardView = view.findViewById(R.id.itemHomeEvents)
     }
 
-    fun submitList(newData: List<DataEventRecyclerHome>) {
+    fun submitList(newData: List<DataNewsRecyclerHome>) {
         data.clear()
         data.addAll(newData)
         notifyDataSetChanged()
@@ -33,7 +33,7 @@ class AdapterHomeEvents : RecyclerView.Adapter<AdapterHomeEvents.ViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
 
-        val view = inflater.inflate(R.layout.item_home_events, parent, false)
+        val view = inflater.inflate(R.layout.item_home_news, parent, false)
         return ViewHolder(view)
     }
 

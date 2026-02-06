@@ -21,23 +21,23 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch {
             val catalogDeferred =
                 async { runCatching { ApiClient.apiService.getCategories() }.getOrNull() }
-            val newsDeferred =
-                async { runCatching { ApiClient.apiService.getNews() }.getOrNull() }
+            val discountDeferred =
+                async { runCatching { ApiClient.apiService.getDiscount() }.getOrNull() }
             val popularDeferred =
                 async { runCatching { ApiClient.apiService.getPopular() }.getOrNull() }
             val videosDeferred =
                 async { runCatching { ApiClient.apiService.getVideos() }.getOrNull() }
-            val eventsDeferred =
-                async { runCatching { ApiClient.apiService.getEvents() }.getOrNull() }
+            val newsDeferred =
+                async { runCatching { ApiClient.apiService.getNews() }.getOrNull() }
 
             val adapterList = mutableListOf<SealedHomeFragment>()
             adapterList.add(SealedHomeFragment.Header)
             catalogDeferred.await()?.let { adapterList.add(SealedHomeFragment.Categories(it)) }
-            newsDeferred.await()?.let { adapterList.add(SealedHomeFragment.Discount(it)) }
+            discountDeferred.await()?.let { adapterList.add(SealedHomeFragment.Discount(it)) }
             popularDeferred.await()?.let { adapterList.add(SealedHomeFragment.Popular(processingDate(it))) }
             adapterList.add(SealedHomeFragment.Dealers)
             videosDeferred.await()?.let { adapterList.add(SealedHomeFragment.Videos(it)) }
-            eventsDeferred.await()?.let { adapterList.add(SealedHomeFragment.Events(it)) }
+            newsDeferred.await()?.let { adapterList.add(SealedHomeFragment.News(it)) }
             adapterList.add(SealedHomeFragment.Contacts)
 
             _homeData.postValue(adapterList)

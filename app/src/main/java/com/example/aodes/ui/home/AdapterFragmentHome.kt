@@ -9,7 +9,7 @@ import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
 import com.example.aodes.ui.home.contacts.ContactsVH
 import com.example.aodes.ui.home.dealers.DealersVH
-import com.example.aodes.ui.home.events.EventsVH
+import com.example.aodes.ui.home.news.NewsVH
 import com.example.aodes.ui.home.videos.VideosVH
 import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.discount.DiscountVH
@@ -45,7 +45,7 @@ class AdapterFragmentHome(
         is SealedHomeFragment.Popular -> TYPE_POPULAR
         is SealedHomeFragment.Dealers -> TYPE_DEALERS
         is SealedHomeFragment.Videos -> TYPE_VIDEOS
-        is SealedHomeFragment.Events -> TYPE_EVENTS
+        is SealedHomeFragment.News -> TYPE_EVENTS
         is SealedHomeFragment.Contacts -> TYPE_CONTACTS
     }
 
@@ -57,7 +57,7 @@ class AdapterFragmentHome(
             TYPE_POPULAR -> PopularModelVH.from(parent)
             TYPE_DEALERS -> DealersVH.from(parent)
             TYPE_VIDEOS -> VideosVH.from(parent)
-            TYPE_EVENTS -> EventsVH.from(parent)
+            TYPE_EVENTS -> NewsVH.from(parent)
             TYPE_CONTACTS -> ContactsVH.from(parent)
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
@@ -96,8 +96,8 @@ class AdapterFragmentHome(
 
             is SealedHomeFragment.Videos -> (holder as VideosVH).bind(block.items)
 
-            is SealedHomeFragment.Events -> {
-                val view = holder as EventsVH
+            is SealedHomeFragment.News -> {
+                val view = holder as NewsVH
                 view.bind(block.items)
                 view.changeBackgroundColor(backgroundColor)
             }
