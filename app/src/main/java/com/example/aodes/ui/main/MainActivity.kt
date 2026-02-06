@@ -13,7 +13,7 @@ import com.example.aodes.ui.fragments.FragmentCatalog
 import com.example.aodes.ui.fragments.FragmentHome
 import com.example.aodes.ui.fragments.FragmentMenu
 import com.example.aodes.ui.fragments.FragmentNavigator
-import com.example.aodes.ui.fragments.FragmentSearch
+import com.example.aodes.ui.fragments.FragmentNews
 import com.example.aodes.ui.main.components.BottomBarView
 
 class MainActivity : AppCompatActivity(), FragmentNavigator {
@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
     private fun initRootFragments() {
         val fragmentTags = listOf(
             "HOME" to FragmentHome(),
-            "SEARCH" to FragmentSearch(),
+            "NEWS" to FragmentNews(),
             "CATALOG" to FragmentCatalog(),
             "CART" to FragmentCart(),
             "MENU" to FragmentMenu()
@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
     }
 
     private fun restoreRootFragments() {
-        listOf("HOME", "SEARCH", "CATALOG", "CART", "MENU").forEach { tag ->
+        listOf("HOME", "NEWS", "CATALOG", "CART", "MENU").forEach { tag ->
             supportFragmentManager.findFragmentByTag(tag)?.let {
                 rootFragments[tag] = it
             }

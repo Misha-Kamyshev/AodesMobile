@@ -12,10 +12,10 @@ class BottomBarView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : LinearLayout(context, attrs) {
-    enum class Item { HOME, SEARCH, CATALOG, MENU }
+    enum class Item { HOME, NEWS, CATALOG, MENU }
 
     private lateinit var navHome: ImageView
-    private lateinit var navSearch: ImageView
+    private lateinit var navNews: ImageView
     private lateinit var navCatalog: ImageView
     private lateinit var navMenu: ImageView
     lateinit var onItemSelected: ((Item) -> Unit)
@@ -30,12 +30,12 @@ class BottomBarView @JvmOverloads constructor(
         super.onFinishInflate()
 
         navHome = findViewById(R.id.nav_home)
-        navSearch = findViewById(R.id.nav_search)
+        navNews = findViewById(R.id.nav_news)
         navCatalog = findViewById(R.id.nav_catalog)
         navMenu = findViewById(R.id.nav_menu)
 
         navHome.setOnClickListener { select(Item.HOME) }
-        navSearch.setOnClickListener { select(Item.SEARCH) }
+        navNews.setOnClickListener { select(Item.NEWS) }
         navCatalog.setOnClickListener { select(Item.CATALOG) }
         navMenu.setOnClickListener { select(Item.MENU) }
     }
@@ -46,25 +46,25 @@ class BottomBarView @JvmOverloads constructor(
         currentItem = item
 
         navHome.isSelected = item == Item.HOME
-        navSearch.isSelected = item == Item.SEARCH
+        navNews.isSelected = item == Item.NEWS
         navCatalog.isSelected = item == Item.CATALOG
         navMenu.isSelected = item == Item.MENU
 
 
         animateItem(navHome, item == Item.HOME)
-        animateItem(navSearch, item == Item.SEARCH)
+        animateItem(navNews, item == Item.NEWS)
         animateItem(navCatalog, item == Item.CATALOG)
         animateItem(navMenu, item == Item.MENU)
     }
 
     fun changeDetailFragment() {
         navHome.isSelected = false
-        navSearch.isSelected = false
+        navNews.isSelected = false
         navCatalog.isSelected = false
         navMenu.isSelected = false
 
         animateItem(navHome, false)
-        animateItem(navSearch, false)
+        animateItem(navNews, false)
         animateItem(navCatalog, false)
         animateItem(navMenu, false)
     }
@@ -76,9 +76,9 @@ class BottomBarView @JvmOverloads constructor(
                 animateItem(navCatalog, true)
             }
 
-            Item.SEARCH -> {
-                navSearch.isSelected = true
-                animateItem(navSearch, true)
+            Item.NEWS -> {
+                navNews.isSelected = true
+                animateItem(navNews, true)
             }
 
             Item.HOME -> {
