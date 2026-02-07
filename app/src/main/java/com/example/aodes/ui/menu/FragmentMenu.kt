@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.menu
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.data.sealed.SealedMenuItem
 import com.example.aodes.databinding.FragmentMenuBinding
-import com.example.aodes.ui.menu.AdapterFragmentMenu
 
 class FragmentMenu : Fragment() {
     private var _binding: FragmentMenuBinding? = null

@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.catalog
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,7 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.databinding.FragmentCatalogBinding
-import com.example.aodes.ui.catalog.AdapterFragmentCatalog
+import com.example.aodes.ui.catalog.detail.FragmentDetailCatalog
+import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.viewmodel.CatalogViewModel
 
 class FragmentCatalog : Fragment() {
@@ -44,7 +45,7 @@ class FragmentCatalog : Fragment() {
     private fun setupRecycler() {
         adapter = AdapterFragmentCatalog { item ->
             (activity as? FragmentNavigator)?.openDetailFragment(
-                FragmentDetailCatalog.newInstance(item.id, item.name)
+                FragmentDetailCatalog.Companion.newInstance(item.id, item.name)
             )
         }
 

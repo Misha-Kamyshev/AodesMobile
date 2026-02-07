@@ -8,12 +8,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.aodes.databinding.ActivityMainBinding
-import com.example.aodes.ui.fragments.FragmentCart
-import com.example.aodes.ui.fragments.FragmentCatalog
-import com.example.aodes.ui.fragments.FragmentHome
-import com.example.aodes.ui.fragments.FragmentMenu
-import com.example.aodes.ui.fragments.FragmentNavigator
-import com.example.aodes.ui.fragments.FragmentNews
+import com.example.aodes.ui.catalog.FragmentCatalog
+import com.example.aodes.ui.home.FragmentHome
+import com.example.aodes.ui.menu.FragmentMenu
+import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.news.FragmentNews
 import com.example.aodes.ui.main.components.BottomBarView
 
 class MainActivity : AppCompatActivity(), FragmentNavigator {
@@ -51,7 +50,6 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
             "HOME" to FragmentHome(),
             "NEWS" to FragmentNews(),
             "CATALOG" to FragmentCatalog(),
-            "CART" to FragmentCart(),
             "MENU" to FragmentMenu()
         )
 
@@ -65,7 +63,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
     }
 
     private fun restoreRootFragments() {
-        listOf("HOME", "NEWS", "CATALOG", "CART", "MENU").forEach { tag ->
+        listOf("HOME", "NEWS", "CATALOG", "MENU").forEach { tag ->
             supportFragmentManager.findFragmentByTag(tag)?.let {
                 rootFragments[tag] = it
             }

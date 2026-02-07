@@ -1,15 +1,16 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.home
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.databinding.FragmentHomeBinding
-import com.example.aodes.ui.home.AdapterFragmentHome
+import com.example.aodes.ui.catalog.detail.FragmentDetailCatalog
+import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.viewmodel.HomeViewModel
 
 class FragmentHome : Fragment() {
@@ -50,7 +51,7 @@ class FragmentHome : Fragment() {
             onDealerClick = {},
             onDetailCatalogClick = { item ->
                 (activity as? FragmentNavigator)?.openDetailFragment(
-                    FragmentDetailCatalog.newInstance(item.id, item.name)
+                    FragmentDetailCatalog.Companion.newInstance(item.id, item.name)
                 )
             }
         )

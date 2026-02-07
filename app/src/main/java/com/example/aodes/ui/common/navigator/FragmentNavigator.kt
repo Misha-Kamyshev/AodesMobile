@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.common.navigator
 
 import androidx.fragment.app.Fragment
 

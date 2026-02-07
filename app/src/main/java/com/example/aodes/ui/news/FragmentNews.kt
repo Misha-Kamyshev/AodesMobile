@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.news
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.databinding.FragmentNewsBinding
-import com.example.aodes.ui.news.AdapterFragmentNews
 import com.example.aodes.ui.viewmodel.NewsViewModel
 
 class FragmentNews : Fragment() {

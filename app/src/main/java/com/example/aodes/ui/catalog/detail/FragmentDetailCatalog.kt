@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.catalog.detail
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,9 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.aodes.data.model.DataDetailCatalog
 import com.example.aodes.databinding.FragmentDetailCatalogBinding
-import com.example.aodes.ui.catalog.detail.AdapterDetailCatalog
 import com.example.aodes.ui.viewmodel.CatalogViewModel
 
 class FragmentDetailCatalog : Fragment() {
