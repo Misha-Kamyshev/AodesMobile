@@ -5,4 +5,11 @@
     <string name="menu_catalog">Каталог</string>
     <string name="menu_menu">Меню</string>
 
+    <string name="menu_about_company">О компании</string>
+    <string name="menu_dealers">Дилеры</string>
+    <string name="menu_parts">Запчасти</string>
+    <string name="menu_contacts">Контакты</string>
+    <string name="menu_maintenance_tips">Советы по ТО</string>
+    <string name="menu_warranty">Гарантии</string>
+    <string name="menu_policy">Политика</string>
 </resources>

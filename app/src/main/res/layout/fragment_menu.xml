@@ -5,11 +5,9 @@
     android:layout_height="match_parent"
     tools:context=".ui.fragments.FragmentMenu">
 
-    <TextView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerMenu"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="@string/fragmentMenu"
-        android:textSize="70sp"/>
+        android:layout_height="match_parent"/>
 
 </FrameLayout>
