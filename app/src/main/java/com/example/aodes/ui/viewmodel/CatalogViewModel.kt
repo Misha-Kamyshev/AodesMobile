@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
-import com.example.aodes.data.model.DataCatalogFragment
+import com.example.aodes.data.model.catalog.DataCatalogFragment
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 

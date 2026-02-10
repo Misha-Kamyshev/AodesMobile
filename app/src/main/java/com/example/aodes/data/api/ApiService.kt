@@ -1,11 +1,11 @@
 package com.example.aodes.data.api
 
-import com.example.aodes.data.model.DataCatalogFragment
-import com.example.aodes.data.model.DataCatalogRecyclerHome
-import com.example.aodes.data.model.DataNews
-import com.example.aodes.data.model.DataDiscountRecyclerHome
-import com.example.aodes.data.model.DataPopularRecyclerHome
-import com.example.aodes.data.model.DataVideosRecyclerHome
+import com.example.aodes.data.model.catalog.DataCatalogFragment
+import com.example.aodes.data.model.home.DataCatalogRecyclerHome
+import com.example.aodes.data.model.news.DataNews
+import com.example.aodes.data.model.home.DataDiscountRecyclerHome
+import com.example.aodes.data.model.home.DataPopularRecyclerHome
+import com.example.aodes.data.model.home.DataVideosRecyclerHome
 import retrofit2.http.GET
 
 interface ApiService {

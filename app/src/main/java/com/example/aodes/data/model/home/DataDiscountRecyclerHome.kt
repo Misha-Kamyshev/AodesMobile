@@ -1,4 +1,4 @@
-package com.example.aodes.data.model
+package com.example.aodes.data.model.home
 
 import com.google.gson.annotations.SerializedName
 

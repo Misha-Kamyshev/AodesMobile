@@ -10,7 +10,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataVideosRecyclerHome
+import com.example.aodes.data.model.home.DataVideosRecyclerHome
 
 class AdapterHomeVideos : RecyclerView.Adapter<AdapterHomeVideos.ViewHolder>() {
     private val data = mutableListOf<DataVideosRecyclerHome>()

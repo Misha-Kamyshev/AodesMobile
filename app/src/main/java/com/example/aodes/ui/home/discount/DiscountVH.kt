@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataDiscountRecyclerHome
+import com.example.aodes.data.model.home.DataDiscountRecyclerHome
 import com.example.aodes.ui.common.delegate.RecyclerIndicatorDelegate
 import com.example.aodes.ui.common.ext.setupDots
 import com.google.android.material.tabs.TabLayout

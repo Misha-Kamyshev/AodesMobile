@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataCatalogFragment
+import com.example.aodes.data.model.catalog.DataCatalogFragment
 
 class AdapterFragmentCatalog(
     private val onItemClick: (DataCatalogFragment) -> Unit

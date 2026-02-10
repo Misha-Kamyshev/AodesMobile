@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
-import com.example.aodes.data.model.DataPopularRecyclerHome
+import com.example.aodes.data.model.home.DataPopularRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch

@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
-import com.example.aodes.data.model.DataNews
+import com.example.aodes.data.model.news.DataNews
 import kotlinx.coroutines.launch
 
 class NewsViewModel : ViewModel() {

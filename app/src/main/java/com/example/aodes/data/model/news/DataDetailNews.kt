@@ -1,4 +1,4 @@
-package com.example.aodes.data.model
+package com.example.aodes.data.model.news
 
 data class DataDetailNews(
     val position: Int,

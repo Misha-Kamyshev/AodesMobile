@@ -10,7 +10,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataDiscountRecyclerHome
+import com.example.aodes.data.model.home.DataDiscountRecyclerHome
 import com.google.android.material.button.MaterialButton
 
 class AdapterHomeDiscount : RecyclerView.Adapter<AdapterHomeDiscount.ViewHolder>() {

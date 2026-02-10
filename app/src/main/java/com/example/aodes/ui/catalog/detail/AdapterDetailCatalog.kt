@@ -7,7 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataDetailCatalog
+import com.example.aodes.data.model.catalog.DataDetailCatalog
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.catalog.detail.products.AdapterDetailCatalogProducts
 import com.example.aodes.ui.common.delegate.GridSpacingItemDecoration

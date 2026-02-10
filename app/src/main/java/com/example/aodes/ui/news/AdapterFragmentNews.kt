@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataNews
+import com.example.aodes.data.model.news.DataNews
 
 class AdapterFragmentNews : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val data: MutableList<DataNews> = mutableListOf()

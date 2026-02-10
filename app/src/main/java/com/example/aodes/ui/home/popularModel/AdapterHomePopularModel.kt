@@ -10,7 +10,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataPopularRecyclerHome
+import com.example.aodes.data.model.home.DataPopularRecyclerHome
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textview.MaterialTextView
 

@@ -1,19 +1,20 @@
-package com.example.aodes.data.model
+package com.example.aodes.data.model.home
 
 import com.example.aodes.utils.DateUtils
 import com.google.gson.annotations.SerializedName
 
-data class DataDetailCatalog(
+data class DataPopularRecyclerHome(
     val id: Int,
     val name: String,
     val image: String,
-    val price: Int?,
+    val price: Int,
 
     @SerializedName("old_price")
     val oldPrice: Int?,
 
     @SerializedName("discount_date")
     val discountDate: String?,
+
     val stock: Boolean,
 
     @SerializedName("special_price")

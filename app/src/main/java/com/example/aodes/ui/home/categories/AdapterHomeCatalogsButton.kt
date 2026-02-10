@@ -5,13 +5,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.DataCatalogRecyclerHome
+import com.example.aodes.data.model.home.DataCatalogRecyclerHome
 
 class AdapterHomeCatalogsButton(
     private val onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit

@@ -1,4 +1,6 @@
-package com.example.aodes.data.model
+package com.example.aodes.data.model.catalog
+
+import com.example.aodes.data.model.catalog.DataDetailCatalog
 
 data class DataCatalogFragment(
     val id: Int,

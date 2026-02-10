@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.DataCatalogRecyclerHome
+import com.example.aodes.data.model.home.DataCatalogRecyclerHome
 
 class CategoriesVH(
     view: View,
