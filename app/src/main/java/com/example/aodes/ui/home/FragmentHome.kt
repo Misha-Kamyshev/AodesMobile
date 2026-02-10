@@ -51,7 +51,7 @@ class FragmentHome : Fragment() {
             onDealerClick = {},
             onDetailCatalogClick = { item ->
                 (activity as? FragmentNavigator)?.openDetailFragment(
-                    FragmentDetailCatalog.Companion.newInstance(item.id, item.name)
+                    FragmentDetailCatalog.newInstance(item.id, item.name)
                 )
             }
         )
