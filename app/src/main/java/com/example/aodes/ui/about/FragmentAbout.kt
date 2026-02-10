@@ -5,11 +5,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.aodes.data.sealed.SealedAboutFragment
 import com.example.aodes.databinding.FragmentAboutBinding
 
 class FragmentAbout : Fragment() {
     private var _binding: FragmentAboutBinding? = null
     private val binding get() = _binding!!
+    private lateinit var adapter: AdapterFragmentAbout
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -22,5 +25,10 @@ class FragmentAbout : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
