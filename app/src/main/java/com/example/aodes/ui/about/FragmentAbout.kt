@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.about
 
 import android.os.Bundle
 import android.view.LayoutInflater
