@@ -25,10 +25,20 @@ class FragmentAbout : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupRecycler()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private fun setupRecycler() {
+        adapter = AdapterFragmentAbout(mutableListOf())
+
+        binding.recyclerAbout.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = this@FragmentAbout.adapter
+        }
     }
 }
