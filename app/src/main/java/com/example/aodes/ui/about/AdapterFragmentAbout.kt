@@ -5,6 +5,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.data.sealed.SealedAboutFragment
 import com.example.aodes.ui.about.brand_history.BrandHistoryVH
 import com.example.aodes.ui.about.header.HeaderVH
+import com.example.aodes.ui.about.production.ProductionVH
 
 class AdapterFragmentAbout(
     private val blocks: MutableList<SealedAboutFragment>
@@ -38,6 +39,7 @@ class AdapterFragmentAbout(
         when (viewType) {
             TYPE_HEADER -> HeaderVH.from(parent)
             TYPE_BRAND_HISTORY -> BrandHistoryVH.from(parent)
+            TYPE_PRODUCTION -> ProductionVH.from(parent)
 
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }

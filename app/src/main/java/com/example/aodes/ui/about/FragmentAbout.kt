@@ -38,6 +38,7 @@ class FragmentAbout : Fragment() {
             mutableListOf(
                 SealedAboutFragment.Header,
                 SealedAboutFragment.BrandHistory,
+                SealedAboutFragment.Production,
             )
         )
 
