@@ -39,6 +39,7 @@ class FragmentAbout : Fragment() {
                 SealedAboutFragment.Header,
                 SealedAboutFragment.BrandHistory,
                 SealedAboutFragment.Production,
+                SealedAboutFragment.AodesRussia
             )
         )
 

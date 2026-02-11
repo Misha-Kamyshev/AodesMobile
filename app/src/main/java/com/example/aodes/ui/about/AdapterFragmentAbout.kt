@@ -3,6 +3,7 @@ package com.example.aodes.ui.about
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.data.sealed.SealedAboutFragment
+import com.example.aodes.ui.about.aodes_russia.AodesRussiaVH
 import com.example.aodes.ui.about.brand_history.BrandHistoryVH
 import com.example.aodes.ui.about.header.HeaderVH
 import com.example.aodes.ui.about.production.ProductionVH
@@ -40,6 +41,7 @@ class AdapterFragmentAbout(
             TYPE_HEADER -> HeaderVH.from(parent)
             TYPE_BRAND_HISTORY -> BrandHistoryVH.from(parent)
             TYPE_PRODUCTION -> ProductionVH.from(parent)
+            TYPE_AODES_RUSSIA -> AodesRussiaVH.from(parent)
 
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
@@ -52,7 +54,7 @@ class AdapterFragmentAbout(
             is SealedAboutFragment.Header -> (holder as HeaderVH).bind()
             is SealedAboutFragment.BrandHistory -> (holder as BrandHistoryVH).bind()
             is SealedAboutFragment.Production -> Unit
-            is SealedAboutFragment.AodesRussia -> Unit
+            is SealedAboutFragment.AodesRussia -> (holder as AodesRussiaVH).bind()
             is SealedAboutFragment.MarketLeader -> Unit
             is SealedAboutFragment.MissionValues -> Unit
             is SealedAboutFragment.ProductAdvantages -> Unit
