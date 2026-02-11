@@ -35,6 +35,11 @@ class FragmentAbout : Fragment() {
 
     private fun setupRecycler() {
         adapter = AdapterFragmentAbout(mutableListOf())
+        adapter = AdapterFragmentAbout(
+            mutableListOf(
+                SealedAboutFragment.Header,
+            )
+        )
 
         binding.recyclerAbout.apply {
             layoutManager = LinearLayoutManager(requireContext())
