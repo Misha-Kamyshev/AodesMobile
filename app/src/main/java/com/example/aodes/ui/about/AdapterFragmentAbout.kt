@@ -6,10 +6,12 @@ import com.example.aodes.data.sealed.SealedAboutFragment
 import com.example.aodes.ui.about.aodes_russia.AodesRussiaVH
 import com.example.aodes.ui.about.brand_history.BrandHistoryVH
 import com.example.aodes.ui.about.header.HeaderVH
+import com.example.aodes.ui.about.market_leader.MarketLeaderVH
 import com.example.aodes.ui.about.production.ProductionVH
 
 class AdapterFragmentAbout(
-    private val blocks: MutableList<SealedAboutFragment>
+    private val blocks: MutableList<SealedAboutFragment>,
+    private val onCatalogClick: () -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     companion object {
         private const val TYPE_HEADER: Int = 0
@@ -42,6 +44,7 @@ class AdapterFragmentAbout(
             TYPE_BRAND_HISTORY -> BrandHistoryVH.from(parent)
             TYPE_PRODUCTION -> ProductionVH.from(parent)
             TYPE_AODES_RUSSIA -> AodesRussiaVH.from(parent)
+            TYPE_MARKET_LEADER -> MarketLeaderVH.from(parent)
 
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
@@ -55,7 +58,7 @@ class AdapterFragmentAbout(
             is SealedAboutFragment.BrandHistory -> (holder as BrandHistoryVH).bind()
             is SealedAboutFragment.Production -> Unit
             is SealedAboutFragment.AodesRussia -> (holder as AodesRussiaVH).bind()
-            is SealedAboutFragment.MarketLeader -> Unit
+            is SealedAboutFragment.MarketLeader -> (holder as MarketLeaderVH).bind { onCatalogClick }
             is SealedAboutFragment.MissionValues -> Unit
             is SealedAboutFragment.ProductAdvantages -> Unit
             is SealedAboutFragment.DealerNetwork -> Unit

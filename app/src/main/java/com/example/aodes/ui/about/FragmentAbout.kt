@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.aodes.data.sealed.SealedAboutFragment
 import com.example.aodes.databinding.FragmentAboutBinding
+import com.example.aodes.ui.common.navigator.FragmentNavigator
 
 class FragmentAbout : Fragment() {
     private var _binding: FragmentAboutBinding? = null
@@ -39,8 +40,10 @@ class FragmentAbout : Fragment() {
                 SealedAboutFragment.Header,
                 SealedAboutFragment.BrandHistory,
                 SealedAboutFragment.Production,
-                SealedAboutFragment.AodesRussia
-            )
+                SealedAboutFragment.AodesRussia,
+                SealedAboutFragment.MarketLeader
+            ),
+            onCatalogClick = {(activity as? FragmentNavigator)?.openCatalog()}
         )
 
         binding.recyclerAbout.apply {
