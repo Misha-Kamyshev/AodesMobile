@@ -41,7 +41,8 @@ class FragmentAbout : Fragment() {
                 SealedAboutFragment.BrandHistory,
                 SealedAboutFragment.Production,
                 SealedAboutFragment.AodesRussia,
-                SealedAboutFragment.MarketLeader
+                SealedAboutFragment.MarketLeader,
+                SealedAboutFragment.MissionValues
             ),
             onCatalogClick = {(activity as? FragmentNavigator)?.openCatalog()}
         )

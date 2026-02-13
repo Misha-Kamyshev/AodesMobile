@@ -7,6 +7,7 @@ import com.example.aodes.ui.about.aodes_russia.AodesRussiaVH
 import com.example.aodes.ui.about.brand_history.BrandHistoryVH
 import com.example.aodes.ui.about.header.HeaderVH
 import com.example.aodes.ui.about.market_leader.MarketLeaderVH
+import com.example.aodes.ui.about.mission_values.MissionValuesVH
 import com.example.aodes.ui.about.production.ProductionVH
 
 class AdapterFragmentAbout(
@@ -45,6 +46,7 @@ class AdapterFragmentAbout(
             TYPE_PRODUCTION -> ProductionVH.from(parent)
             TYPE_AODES_RUSSIA -> AodesRussiaVH.from(parent)
             TYPE_MARKET_LEADER -> MarketLeaderVH.from(parent)
+            TYPE_MISSION_VALUES -> MissionValuesVH.from(parent)
 
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }
@@ -59,7 +61,7 @@ class AdapterFragmentAbout(
             is SealedAboutFragment.Production -> Unit
             is SealedAboutFragment.AodesRussia -> (holder as AodesRussiaVH).bind()
             is SealedAboutFragment.MarketLeader -> (holder as MarketLeaderVH).bind { onCatalogClick }
-            is SealedAboutFragment.MissionValues -> Unit
+            is SealedAboutFragment.MissionValues -> (holder as MissionValuesVH).bind()
             is SealedAboutFragment.ProductAdvantages -> Unit
             is SealedAboutFragment.DealerNetwork -> Unit
         }
