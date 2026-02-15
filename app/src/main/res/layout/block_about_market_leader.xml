@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="700dp">
 
-    <VideoView
+    <TextureView
         android:id="@+id/videoAboutMarketLeader"
         android:layout_width="match_parent"
         android:layout_height="0dp"

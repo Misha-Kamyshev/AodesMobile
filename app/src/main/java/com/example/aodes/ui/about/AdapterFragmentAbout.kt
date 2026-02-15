@@ -67,5 +67,12 @@ class AdapterFragmentAbout(
         }
     }
 
+    override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+        if (holder is MarketLeaderVH) {
+            holder.releasePlayer()
+        }
+        super.onViewRecycled(holder)
+    }
+
     override fun getItemCount(): Int = blocks.size
 }
