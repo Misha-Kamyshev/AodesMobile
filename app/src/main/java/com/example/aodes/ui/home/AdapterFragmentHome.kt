@@ -107,6 +107,9 @@ class AdapterFragmentHome(
     }
 
     override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+        if (holder is HeaderVH) {
+            holder.releasePlayer()
+        }
         if (holder is DiscountVH) {
             holder.stopAutoScroll()
         }
