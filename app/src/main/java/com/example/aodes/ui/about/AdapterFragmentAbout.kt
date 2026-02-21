@@ -8,11 +8,15 @@ import com.example.aodes.ui.about.brand_history.BrandHistoryVH
 import com.example.aodes.ui.about.header.HeaderVH
 import com.example.aodes.ui.about.market_leader.MarketLeaderVH
 import com.example.aodes.ui.about.mission_values.MissionValuesVH
+import com.example.aodes.ui.about.product_advantages.ProductAdvantagesVH
 import com.example.aodes.ui.about.production.ProductionVH
 
 class AdapterFragmentAbout(
     private val blocks: MutableList<SealedAboutFragment>,
-    private val onCatalogClick: () -> Unit
+    private val onCatalogClick: () -> Unit,
+    private val onBuyClick: () -> Unit,
+    private val onServiceClick: () -> Unit,
+    private val onDealerClick: () -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     companion object {
         private const val TYPE_HEADER: Int = 0
@@ -47,6 +51,7 @@ class AdapterFragmentAbout(
             TYPE_AODES_RUSSIA -> AodesRussiaVH.from(parent)
             TYPE_MARKET_LEADER -> MarketLeaderVH.from(parent)
             TYPE_MISSION_VALUES -> MissionValuesVH.from(parent)
+            TYPE_PRODUCT_ADVANTAGES -> ProductAdvantagesVH.from(parent, onBuyClick, onServiceClick, onDealerClick)
 
             else -> throw IllegalArgumentException("Unknown viewType $viewType")
         }

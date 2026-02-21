@@ -42,9 +42,13 @@ class FragmentAbout : Fragment() {
                 SealedAboutFragment.Production,
                 SealedAboutFragment.AodesRussia,
                 SealedAboutFragment.MarketLeader,
-                SealedAboutFragment.MissionValues
+                SealedAboutFragment.MissionValues,
+                SealedAboutFragment.ProductAdvantages
             ),
-            onCatalogClick = {(activity as? FragmentNavigator)?.openCatalog()}
+            onCatalogClick = { (activity as? FragmentNavigator)?.openCatalog() },
+            onBuyClick = { (activity as? FragmentNavigator) },
+            onServiceClick = { (activity as? FragmentNavigator) },
+            onDealerClick = { (activity as? FragmentNavigator) }
         )
 
         binding.recyclerAbout.apply {
