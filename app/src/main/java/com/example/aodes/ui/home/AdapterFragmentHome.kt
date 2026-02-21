@@ -5,6 +5,8 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.home.DataCatalogRecyclerHome
+import com.example.aodes.data.sealed.InterfaceHomeFragment
+import com.example.aodes.data.sealed.SealedGeneralViewModel
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
 import com.example.aodes.ui.home.contacts.ContactsVH
@@ -16,16 +18,16 @@ import com.example.aodes.ui.home.discount.DiscountVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH
 
 class AdapterFragmentHome(
-    items: List<SealedHomeFragment>,
+    private val blocks: MutableList<InterfaceHomeFragment>,
     private val onCatalogClick: () -> Unit,
     private val onDealerClick: () -> Unit,
     private val onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    private val blocks: MutableList<SealedHomeFragment> = items.toMutableList()
 
-    // TODO     private val recycledViewPool = RecyclerView.RecycledViewPool()
+    // TODO private val recycledViewPool = RecyclerView.RecycledViewPool()
     // Все внутренние RecyclerView используют один пул ViewHolder’ов.
+    // TODO Переделать на LiveData
 
     companion object {
         private const val TYPE_HEADER: Int = 0
@@ -43,11 +45,12 @@ class AdapterFragmentHome(
         is SealedHomeFragment.Categories -> TYPE_CATEGORIES
         is SealedHomeFragment.Discount -> TYPE_DISCOUNT
         is SealedHomeFragment.Popular -> TYPE_POPULAR
-        is SealedHomeFragment.Dealers -> TYPE_DEALERS
-        is SealedHomeFragment.Videos -> TYPE_VIDEOS
-        is SealedHomeFragment.News -> TYPE_EVENTS
-        is SealedHomeFragment.Contacts -> TYPE_CONTACTS
+        is SealedGeneralViewModel.Dealers -> TYPE_DEALERS
+        is SealedGeneralViewModel.Videos -> TYPE_VIDEOS
+        is SealedGeneralViewModel.News -> TYPE_EVENTS
+        is SealedGeneralViewModel.Contacts -> TYPE_CONTACTS
     }
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
         when (viewType) {
@@ -64,7 +67,9 @@ class AdapterFragmentHome(
 
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        val backgroundColor = ContextCompat.getColor(holder.itemView.context, R.color.background_light_gray)
+        val backgroundColor =
+            ContextCompat.getColor(holder.itemView.context, R.color.background_light_gray)
+
         when (val block = blocks[position]) {
             is SealedHomeFragment.Header -> (holder as HeaderVH).bind(
                 onCatalogClick,
@@ -88,21 +93,21 @@ class AdapterFragmentHome(
                 onCatalogClick
             )
 
-            is SealedHomeFragment.Dealers -> {
+            is SealedGeneralViewModel.Dealers -> {
                 val view = holder as DealersVH
                 view.bind()
                 view.changeBackgroundColor(backgroundColor)
             }
 
-            is SealedHomeFragment.Videos -> (holder as VideosVH).bind(block.items)
+            is SealedGeneralViewModel.Videos -> (holder as VideosVH).bind(block.items)
 
-            is SealedHomeFragment.News -> {
+            is SealedGeneralViewModel.News -> {
                 val view = holder as NewsVH
                 view.bind(block.items)
                 view.changeBackgroundColor(backgroundColor)
             }
 
-            is SealedHomeFragment.Contacts -> Unit
+            is SealedGeneralViewModel.Contacts -> Unit
         }
     }
 
@@ -118,7 +123,9 @@ class AdapterFragmentHome(
 
     override fun getItemCount(): Int = blocks.size
 
-    fun submitList(items: List<SealedHomeFragment>) {
+    fun submitList(
+        items: List<InterfaceHomeFragment>,
+    ) {
         blocks.clear()
         blocks.addAll(items)
         notifyDataSetChanged()
