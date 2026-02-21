@@ -1,4 +1,4 @@
-package com.example.aodes.ui.home.videos
+package com.example.aodes.ui.common.components.videos
 
 import android.view.LayoutInflater
 import android.view.View

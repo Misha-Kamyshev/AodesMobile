@@ -8,9 +8,9 @@ import com.example.aodes.data.model.home.DataCatalogRecyclerHome
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.home.categories.CategoriesVH
 import com.example.aodes.ui.home.contacts.ContactsVH
-import com.example.aodes.ui.home.dealers.DealersVH
-import com.example.aodes.ui.home.news.NewsVH
-import com.example.aodes.ui.home.videos.VideosVH
+import com.example.aodes.ui.common.components.dealers.DealersVH
+import com.example.aodes.ui.common.components.news.NewsVH
+import com.example.aodes.ui.common.components.videos.VideosVH
 import com.example.aodes.ui.home.header.HeaderVH
 import com.example.aodes.ui.home.discount.DiscountVH
 import com.example.aodes.ui.home.popularModel.PopularModelVH

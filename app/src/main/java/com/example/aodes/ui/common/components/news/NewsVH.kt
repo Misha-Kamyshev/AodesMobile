@@ -1,4 +1,4 @@
-package com.example.aodes.ui.home.news
+package com.example.aodes.ui.common.components.news
 
 import android.view.LayoutInflater
 import android.view.View

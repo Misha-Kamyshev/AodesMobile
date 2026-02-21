@@ -1,4 +1,4 @@
-package com.example.aodes.ui.home.dealers
+package com.example.aodes.ui.common.components.dealers
 
 import android.text.Spannable
 import android.text.SpannableString
