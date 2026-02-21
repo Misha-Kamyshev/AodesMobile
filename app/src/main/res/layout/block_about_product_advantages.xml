@@ -19,6 +19,7 @@
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="400dp"
+            android:contentDescription="@string/bg_about_product_advantages"
             android:scaleType="centerCrop"
             android:src="@drawable/bg_about_product_advantages_buy" />
 
@@ -42,7 +43,7 @@
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Иконка корзины"
+                    android:contentDescription="@string/icon_cart"
                     android:src="@drawable/ic_shopping_cart"
                     app:tint="@android:color/white" />
 
@@ -53,7 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Покупка"
+                android:text="@string/about_product_advantages_title_buy"
                 android:textColor="@android:color/white"
                 android:textSize="30sp"
                 android:textStyle="bold"
@@ -64,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Компания ООО «МДВ Групп» является официальным дистрибьютором техники AODES в России. Квадроциклы и мотовездеходы AODES представлены в более чем 60 дилерских центрах от Санкт-Петербурга до Сахалина."
+                android:text="@string/about_product_advantages_description_buy"
                 android:textColor="@color/second_text"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -78,14 +79,14 @@
                 android:backgroundTint="@color/gray"
                 app:cardCornerRadius="20dp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:strokeWidth="0dp">
 
                 <ImageView
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Иконка перехода"
+                    android:contentDescription="@string/icon_next"
                     android:src="@drawable/ic_href"
                     app:tint="@android:color/white" />
 
@@ -107,6 +108,7 @@
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="400dp"
+            android:contentDescription="@string/bg_about_product_advantages"
             android:scaleType="centerCrop"
             android:src="@drawable/bg_about_product_advantages_service" />
 
@@ -130,8 +132,8 @@
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Иконка корзины"
-                    android:src="@drawable/ic_shopping_cart"
+                    android:contentDescription="@string/icon_service"
+                    android:src="@drawable/ic_setting"
                     app:tint="@android:color/white" />
 
             </com.google.android.material.card.MaterialCardView>
@@ -141,7 +143,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Сервис и гарантия"
+                android:text="@string/about_product_advantages_title_service"
                 android:textColor="@android:color/white"
                 android:textSize="30sp"
                 android:textStyle="bold"
@@ -152,7 +154,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Наша дилерская сеть продает и обслуживает квадроциклы PATHCROSS, мотовездеходы SPORTCROSS, а также утилитарные мотовездеходы DESERTCROSS и WORKCROSS."
+                android:text="@string/about_product_advantages_description_service"
                 android:textColor="@color/second_text"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -173,7 +175,7 @@
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Иконка перехода"
+                    android:contentDescription="@string/icon_next"
                     android:src="@drawable/ic_href"
                     app:tint="@android:color/white" />
 
@@ -194,6 +196,7 @@
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="400dp"
+            android:contentDescription="@string/bg_about_product_advantages"
             android:scaleType="centerCrop"
             android:src="@drawable/bg_about_product_advantages_dealer" />
 
@@ -217,8 +220,8 @@
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Иконка корзины"
-                    android:src="@drawable/ic_shopping_cart"
+                    android:contentDescription="@string/icon_dealer"
+                    android:src="@drawable/ic_users"
                     app:tint="@android:color/white" />
 
             </com.google.android.material.card.MaterialCardView>
@@ -228,7 +231,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Стать дилером"
+                android:text="@string/about_product_advantages_title_dealer"
                 android:textColor="@android:color/white"
                 android:textSize="30sp"
                 android:textStyle="bold"
@@ -239,7 +242,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Одна из наших ключевых миссий — развивать стабильную и конкурентноспособную дилерскую сеть. Узнайте подробнее о всех возможностях и перспективах развития дилерской сети AODES."
+                android:text="@string/about_product_advantages_description_dealer"
                 android:textColor="@color/second_text"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -260,7 +263,7 @@
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Иконка перехода"
+                    android:contentDescription="@string/icon_next"
                     android:src="@drawable/ic_href"
                     app:tint="@android:color/white" />
 

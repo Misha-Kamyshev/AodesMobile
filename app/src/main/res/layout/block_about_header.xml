@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:textColor="@android:color/white"
         android:layout_marginBottom="50dp"
-        android:text="@string/about_text1_header"
+        android:text="@string/about_description_header"
         android:textSize="16sp"
         android:layout_marginHorizontal="16dp"
         app:layout_constraintBottom_toBottomOf="@id/backgroundAboutHeader"

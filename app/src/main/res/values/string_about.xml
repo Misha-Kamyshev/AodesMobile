@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_title_header">История бренда AODES</string>
-    <string name="about_text1_header">Вдохновленный мировым опытом, с 30-ти летней историей производства продукции для активного отдыха, бренд AODES представляет собой мультикультурный феномен инноваций и качества.</string>
+    <string name="about_description_header">Вдохновленный мировым опытом, с 30-ти летней историей производства продукции для активного отдыха, бренд AODES представляет собой мультикультурный феномен инноваций и качества.</string>
 
     <string name="about_brand_description">AODES — это аббревиатура All-Terrain Outdoor Equipments. Бренд сочетает в себе многолетний опыт разработок с современными технологиями и безупречным качеством. Каждый продукт AODES спроектирован и собран с особой тщательностью, чтобы обеспечить клиентам незабываемые впечатления от активного отдыха на протяжении долгих лет.</string>
     <string name="about_brand_image_text">Техника AODES представлена в более чем 100 странах и регионов по всему миру</string>
@@ -21,4 +21,11 @@
     <string name="about_mission_values_text_1">Миссия компании — создавать и совершенствовать товары для активного отдыха, делая их качественными и универсальными. Благодаря ценностям профессионализма, сплоченности и лидерства, компания уверенно движется к своей цели.</string>
     <string name="about_mission_values_text_2">Виденье MDV Group — это возможность бесконечных путешествий. И для этого, модельный ряд AODES MDV уже готов к преодолению любых вызовов бездорожья.</string>
     <string name="about_mission_values_image_description">Выбирайте проверенную временем технику и в путь, друзья!</string>
+
+    <string name="about_product_advantages_title_buy">Покупка</string>
+    <string name="about_product_advantages_title_service">Сервис и гарантия</string>
+    <string name="about_product_advantages_title_dealer">Стать дилером</string>
+    <string name="about_product_advantages_description_buy">Компания ООО «МДВ Групп» является официальным дистрибьютором техники AODES в России. Квадроциклы и мотовездеходы AODES представлены в более чем 60 дилерских центрах от Санкт-Петербурга до Сахалина.</string>
+    <string name="about_product_advantages_description_service">Наша дилерская сеть продает и обслуживает квадроциклы PATHCROSS, мотовездеходы SPORTCROSS, а также утилитарные мотовездеходы DESERTCROSS и WORKCROSS.</string>
+    <string name="about_product_advantages_description_dealer">Одна из наших ключевых миссий — развивать стабильную и конкурентноспособную дилерскую сеть. Узнайте подробнее о всех возможностях и перспективах развития дилерской сети AODES.</string>
 </resources>
