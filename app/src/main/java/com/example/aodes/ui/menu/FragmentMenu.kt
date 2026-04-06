@@ -48,6 +48,11 @@ class FragmentMenu : Fragment() {
         setupRecycler()
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     private fun setupRecycler() {
         adapter = AdapterFragmentMenu(menuItem) { item ->
             when (item) {
