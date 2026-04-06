@@ -1,6 +1,7 @@
 package com.example.aodes.ui.catalog
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -45,7 +46,7 @@ class FragmentCatalog : Fragment() {
     private fun setupRecycler() {
         adapter = AdapterFragmentCatalog { item ->
             (activity as? FragmentNavigator)?.openDetailFragment(
-                FragmentDetailCatalog.Companion.newInstance(item.id, item.name)
+                FragmentDetailCatalog.newInstance(item.id, item.name)
             )
         }
 

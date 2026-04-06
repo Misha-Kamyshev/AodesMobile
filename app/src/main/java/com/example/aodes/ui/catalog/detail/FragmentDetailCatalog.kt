@@ -40,14 +40,11 @@ class FragmentDetailCatalog : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentDetailCatalogBinding.inflate(inflater, container, false)
-
-        viewModel.loadData()
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         setupAdapter()
     }
 
@@ -57,11 +54,14 @@ class FragmentDetailCatalog : Fragment() {
     }
 
     private fun setupAdapter() {
-        val catalog =  viewModel.catalogData.value
+        val catalog = viewModel.catalogData.value
             ?.firstOrNull { it.id == arguments?.getInt(ARG_ID) }
 
         adapter =
-            AdapterDetailCatalog(arguments?.getString(ARG_TITLE) ?: "Ошибка загрузки", catalog?.products ?: emptyList())
+            AdapterDetailCatalog(
+                arguments?.getString(ARG_TITLE) ?: "Ошибка загрузки",
+                catalog?.products ?: emptyList()
+            )
 
         binding.recyclerCatalogSub.apply {
             adapter = this@FragmentDetailCatalog.adapter
