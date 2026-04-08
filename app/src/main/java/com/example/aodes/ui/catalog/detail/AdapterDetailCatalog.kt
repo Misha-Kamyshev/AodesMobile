@@ -24,6 +24,20 @@ class AdapterDetailCatalog(
 
     class ItemsViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val recycler: RecyclerView = view.findViewById(R.id.recyclerDetailCatalogProduct)
+        private lateinit var productsAdapter: AdapterDetailCatalogProducts
+
+        fun bind(items: List<DataDetailCatalog>) {
+            if (!::productsAdapter.isInitialized) {
+                productsAdapter = AdapterDetailCatalogProducts(items)
+                recycler.adapter = productsAdapter
+                recycler.layoutManager = GridLayoutManager(itemView.context, 2)
+                recycler.addItemDecoration(
+                    GridSpacingItemDecoration(2, 4.dpToPx(itemView.context), false)
+                )
+            } else {
+                productsAdapter.submitList()
+            }
+        }
     }
 
     companion object {
@@ -53,11 +67,7 @@ class AdapterDetailCatalog(
             }
 
             is ItemsViewHolder -> {
-                holder.recycler.apply {
-                    adapter = AdapterDetailCatalogProducts(data)
-                    layoutManager = GridLayoutManager(context, 2)
-                    addItemDecoration(GridSpacingItemDecoration(2, 4.dpToPx(context), false))
-                }
+                holder.bind(data)
             }
         }
     }

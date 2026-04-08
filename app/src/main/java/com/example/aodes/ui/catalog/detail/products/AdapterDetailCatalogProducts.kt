@@ -79,4 +79,8 @@ class AdapterDetailCatalogProducts(
     }
 
     override fun getItemCount(): Int = data.size
+
+    fun submitList() {
+        notifyDataSetChanged()
+    }
 }

@@ -14,6 +14,21 @@ class AdapterFragmentNews : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     class HeaderVH(view: View) : RecyclerView.ViewHolder(view)
     class ItemsVH(view: View) : RecyclerView.ViewHolder(view) {
         val recycler: RecyclerView = view.findViewById(R.id.recyclerNewsItem)
+        private lateinit var newsAdapter: AdapterNewsItem
+
+        fun bind(items: List<DataNews>) {
+            if (!::newsAdapter.isInitialized) {
+                newsAdapter = AdapterNewsItem(items)
+                recycler.adapter = newsAdapter
+                recycler.layoutManager = LinearLayoutManager(
+                    itemView.context,
+                    LinearLayoutManager.VERTICAL,
+                    false
+                )
+            } else {
+                newsAdapter.submitList()
+            }
+        }
     }
 
     companion object {
@@ -38,14 +53,7 @@ class AdapterFragmentNews : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is ItemsVH) {
-            holder.recycler.apply {
-                adapter = AdapterNewsItem(data)
-                layoutManager = LinearLayoutManager(
-                    holder.itemView.context,
-                    LinearLayoutManager.VERTICAL,
-                    false
-                )
-            }
+            holder.bind(data)
         }
     }
 

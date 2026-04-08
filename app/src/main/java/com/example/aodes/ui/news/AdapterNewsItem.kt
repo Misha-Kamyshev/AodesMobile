@@ -46,4 +46,8 @@ class AdapterNewsItem(
     }
 
     override fun getItemCount(): Int = data.size
+
+    fun submitList() {
+        notifyDataSetChanged()
+    }
 }
