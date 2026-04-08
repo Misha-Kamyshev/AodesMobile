@@ -9,7 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.aodes.databinding.ActivityMainBinding
-import com.example.aodes.ui.catalog.FragmentCatalog
+import com.example.aodes.ui.category.FragmentCategory
 import com.example.aodes.ui.home.FragmentHome
 import com.example.aodes.ui.menu.FragmentMenu
 import com.example.aodes.ui.common.navigator.FragmentNavigator
@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
             when (item) {
                 BottomBarView.Item.HOME -> openMainFragment("HOME", FragmentHome())
                 BottomBarView.Item.NEWS -> openMainFragment("NEWS", FragmentNews())
-                BottomBarView.Item.CATALOG -> openMainFragment("CATALOG", FragmentCatalog())
+                BottomBarView.Item.CATALOG -> openMainFragment("CATEGORY", FragmentCategory())
                 BottomBarView.Item.MENU -> openMainFragment("MENU", FragmentMenu())
             }
         }
@@ -94,7 +94,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
         when (tag) {
             "HOME" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.HOME)
             "NEWS" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.NEWS)
-            "CATALOG" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.CATALOG)
+            "CATEGORY" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.CATALOG)
             "MENU" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.MENU)
         }
     }
@@ -193,7 +193,7 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
     }
 
     override fun openCatalog() {
-        openMainFragment("CATALOG", FragmentCatalog())
+        openMainFragment("CATEGORY", FragmentCategory())
     }
 
     private fun setupBackHandling() {
@@ -208,6 +208,6 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
     }
 
     companion object {
-        private val ROOT_TAGS = setOf("HOME", "NEWS", "CATALOG", "MENU")
+        private val ROOT_TAGS = setOf("HOME", "NEWS", "CATEGORY", "MENU")
     }
 }

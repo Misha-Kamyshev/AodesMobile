@@ -3,7 +3,7 @@ package com.example.aodes.data.model.catalog
 import com.example.aodes.utils.DateUtils
 import com.google.gson.annotations.SerializedName
 
-data class DataDetailCatalog(
+data class DataCatalog(
     val id: Int,
     val name: String,
     val image: String,

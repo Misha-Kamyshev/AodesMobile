@@ -1,4 +1,4 @@
-package com.example.aodes.ui.catalog.detail
+package com.example.aodes.ui.catalog
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,16 +7,16 @@ import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.catalog.DataDetailCatalog
 import com.example.aodes.data.model.DataSpanConfig
-import com.example.aodes.ui.catalog.detail.products.AdapterDetailCatalogProducts
+import com.example.aodes.data.model.catalog.DataCatalog
+import com.example.aodes.ui.catalog.products.AdapterCatalogProducts
 import com.example.aodes.ui.common.delegate.GridSpacingItemDecoration
 import com.example.aodes.ui.common.ext.dpToPx
 import com.example.aodes.utils.buildColoredSpannable
 
-class AdapterDetailCatalog(
+class AdapterCatalog(
     private val headerTitle: String,
-    private val data: List<DataDetailCatalog>
+    private val data: List<DataCatalog>
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val title: TextView = view.findViewById(R.id.nameCatalogSub)
@@ -24,11 +24,11 @@ class AdapterDetailCatalog(
 
     class ItemsViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val recycler: RecyclerView = view.findViewById(R.id.recyclerDetailCatalogProduct)
-        private lateinit var productsAdapter: AdapterDetailCatalogProducts
+        private lateinit var productsAdapter: AdapterCatalogProducts
 
-        fun bind(items: List<DataDetailCatalog>) {
+        fun bind(items: List<DataCatalog>) {
             if (!::productsAdapter.isInitialized) {
-                productsAdapter = AdapterDetailCatalogProducts(items)
+                productsAdapter = AdapterCatalogProducts(items)
                 recycler.adapter = productsAdapter
                 recycler.layoutManager = GridLayoutManager(itemView.context, 2)
                 recycler.addItemDecoration(
@@ -52,10 +52,10 @@ class AdapterDetailCatalog(
         val inflater = LayoutInflater.from(parent.context)
 
         return if (viewType == TYPE_HEADER) {
-            val view = inflater.inflate(R.layout.block_detail_catalog_header, parent, false)
+            val view = inflater.inflate(R.layout.block_catalog_header, parent, false)
             HeaderViewHolder(view)
         } else {
-            val view = inflater.inflate(R.layout.block_detail_catalog_product, parent, false)
+            val view = inflater.inflate(R.layout.block_catalog_product, parent, false)
             ItemsViewHolder(view)
         }
     }
@@ -77,7 +77,7 @@ class AdapterDetailCatalog(
     fun editText(holder: RecyclerView.ViewHolder) {
         if (holder is HeaderViewHolder) {
             val text = holder.title.context.getString(
-                R.string.header_title_detail_catalog,
+                R.string.header_title_catalog,
                 headerTitle
             )
 

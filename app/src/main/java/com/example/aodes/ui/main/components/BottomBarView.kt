@@ -53,10 +53,6 @@ class BottomBarView @JvmOverloads constructor(
         renderSelection(null)
     }
 
-    fun backFromDetail(item: Item) {
-        renderSelection(item)
-    }
-
     private fun renderSelection(item: Item?) {
         currentItem = item
 

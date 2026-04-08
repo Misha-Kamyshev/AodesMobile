@@ -1,4 +1,4 @@
-package com.example.aodes.ui.catalog
+package com.example.aodes.ui.category
 
 import android.view.LayoutInflater
 import android.view.View
@@ -9,12 +9,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.catalog.DataCatalogFragment
+import com.example.aodes.data.model.catalog.DataCategoryFragment
 
-class AdapterFragmentCatalog(
-    private val onItemClick: (DataCatalogFragment) -> Unit
-) : RecyclerView.Adapter<AdapterFragmentCatalog.ViewHolder>() {
-    private val data: MutableList<DataCatalogFragment> = mutableListOf()
+class AdapterFragmentCategory(
+    private val onItemClick: (DataCategoryFragment) -> Unit
+) : RecyclerView.Adapter<AdapterFragmentCategory.ViewHolder>() {
+    private val data: MutableList<DataCategoryFragment> = mutableListOf()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val iconMenu: ImageView = view.findViewById(R.id.iconViewCatalogMenu)
@@ -24,7 +24,7 @@ class AdapterFragmentCatalog(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
 
-        val view = inflater.inflate(R.layout.item_catalog_menu, parent, false)
+        val view = inflater.inflate(R.layout.item_category_menu, parent, false)
         return ViewHolder(view)
     }
 
@@ -41,7 +41,7 @@ class AdapterFragmentCatalog(
 
     override fun getItemCount(): Int = data.size
 
-    fun submitList(items: List<DataCatalogFragment>) {
+    fun submitList(items: List<DataCategoryFragment>) {
         data.clear()
         data.addAll(items)
         notifyDataSetChanged()

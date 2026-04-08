@@ -1,6 +1,6 @@
 package com.example.aodes.data.api
 
-import com.example.aodes.data.model.catalog.DataCatalogFragment
+import com.example.aodes.data.model.catalog.DataCategoryFragment
 import com.example.aodes.data.model.home.DataCatalogRecyclerHome
 import com.example.aodes.data.model.news.DataNews
 import com.example.aodes.data.model.home.DataDiscountRecyclerHome
@@ -28,5 +28,5 @@ interface ApiService {
     suspend fun getVideos(): List<DataVideosRecyclerHome>
 
     @GET("catalog/")
-    suspend fun getCatalog(): List<DataCatalogFragment>
+    suspend fun getCatalog(): List<DataCategoryFragment>
 }

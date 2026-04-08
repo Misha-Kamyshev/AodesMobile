@@ -11,7 +11,7 @@ import com.example.aodes.data.sealed.InterfaceHomeFragment
 import com.example.aodes.data.sealed.SealedGeneralViewModel
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.databinding.FragmentHomeBinding
-import com.example.aodes.ui.catalog.detail.FragmentDetailCatalog
+import com.example.aodes.ui.catalog.FragmentCatalog
 import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.viewmodel.GeneralViewModel
 import com.example.aodes.ui.viewmodel.HomeViewModel
@@ -70,7 +70,7 @@ class FragmentHome : Fragment() {
             onDealerClick = {},
             onDetailCatalogClick = { item ->
                 (activity as? FragmentNavigator)?.openDetailFragment(
-                    FragmentDetailCatalog.newInstance(item.id, item.name)
+                    FragmentCatalog.newInstance(item.id, item.name)
                 )
             }
         )

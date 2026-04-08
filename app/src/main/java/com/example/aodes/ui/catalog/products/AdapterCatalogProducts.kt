@@ -1,4 +1,4 @@
-package com.example.aodes.ui.catalog.detail.products
+package com.example.aodes.ui.catalog.products
 
 import android.graphics.Paint
 import android.view.LayoutInflater
@@ -11,12 +11,12 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.catalog.DataDetailCatalog
+import com.example.aodes.data.model.catalog.DataCatalog
 import com.google.android.material.textview.MaterialTextView
 
-class AdapterDetailCatalogProducts(
-    private val data: List<DataDetailCatalog>
-) : RecyclerView.Adapter<AdapterDetailCatalogProducts.ViewHolder>() {
+class AdapterCatalogProducts(
+    private val data: List<DataCatalog>
+) : RecyclerView.Adapter<AdapterCatalogProducts.ViewHolder>() {
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val imageProduct: ImageView = view.findViewById(R.id.imageProduct)
         val titleProduct: TextView = view.findViewById(R.id.titleProduct)
@@ -29,7 +29,7 @@ class AdapterDetailCatalogProducts(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
 
-        val view = inflater.inflate(R.layout.item_detail_catalog_products, parent, false)
+        val view = inflater.inflate(R.layout.item_catalog_products, parent, false)
         return ViewHolder(view)
     }
 

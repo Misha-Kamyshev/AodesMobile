@@ -3,11 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.catalog.detail.FragmentDetailCatalog"
-    android:background="@color/background_light_gray">
+    tools:context=".ui.category.FragmentCategory">
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerCatalogSub"
+        android:id="@+id/recyclerViewCatalogMenu"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 

@@ -5,24 +5,24 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
-import com.example.aodes.data.model.catalog.DataCatalogFragment
+import com.example.aodes.data.model.catalog.DataCategoryFragment
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
-class CatalogViewModel : ViewModel() {
-    private val _catalogData = MutableLiveData<List<DataCatalogFragment>>()
-    val catalogData: LiveData<List<DataCatalogFragment>> = _catalogData
+class CategoryViewModel : ViewModel() {
+    private val _categoryData = MutableLiveData<List<DataCategoryFragment>>()
+    val categoryData: LiveData<List<DataCategoryFragment>> = _categoryData
 
     fun loadData() {
-        if (_catalogData.value != null) return
+        if (_categoryData.value != null) return
         viewModelScope.launch {
-            val catalogList = runCatching { ApiClient.apiService.getCatalog() }.getOrNull()
+            val categoryList = runCatching { ApiClient.apiService.getCatalog() }.getOrNull()
 
-            catalogList?.let { _catalogData.postValue(processingDate(it)) }
+            categoryList?.let { _categoryData.postValue(processingDate(it)) }
         }
     }
 
-    fun processingDate(data: List<DataCatalogFragment>): List<DataCatalogFragment> {
+    fun processingDate(data: List<DataCategoryFragment>): List<DataCategoryFragment> {
         val today = LocalDate.now()
 
         return data.map { category ->
