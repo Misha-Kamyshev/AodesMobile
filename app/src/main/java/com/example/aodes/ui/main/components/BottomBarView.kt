@@ -42,7 +42,22 @@ class BottomBarView @JvmOverloads constructor(
 
     fun select(item: Item) {
         onItemSelected.invoke(item)
+        renderSelection(item)
+    }
 
+    fun setSelectedItem(item: Item) {
+        renderSelection(item)
+    }
+
+    fun changeDetailFragment() {
+        renderSelection(null)
+    }
+
+    fun backFromDetail(item: Item) {
+        renderSelection(item)
+    }
+
+    private fun renderSelection(item: Item?) {
         currentItem = item
 
         navHome.isSelected = item == Item.HOME
@@ -50,47 +65,10 @@ class BottomBarView @JvmOverloads constructor(
         navCatalog.isSelected = item == Item.CATALOG
         navMenu.isSelected = item == Item.MENU
 
-
         animateItem(navHome, item == Item.HOME)
         animateItem(navNews, item == Item.NEWS)
         animateItem(navCatalog, item == Item.CATALOG)
         animateItem(navMenu, item == Item.MENU)
-    }
-
-    fun changeDetailFragment() {
-        navHome.isSelected = false
-        navNews.isSelected = false
-        navCatalog.isSelected = false
-        navMenu.isSelected = false
-
-        animateItem(navHome, false)
-        animateItem(navNews, false)
-        animateItem(navCatalog, false)
-        animateItem(navMenu, false)
-    }
-
-    fun backFromDetail(item: Item) {
-        when (item) {
-            Item.CATALOG -> {
-                navCatalog.isSelected = true
-                animateItem(navCatalog, true)
-            }
-
-            Item.NEWS -> {
-                navNews.isSelected = true
-                animateItem(navNews, true)
-            }
-
-            Item.HOME -> {
-                navHome.isSelected = true
-                animateItem(navHome, true)
-            }
-
-            Item.MENU -> {
-                navMenu.isSelected = true
-                animateItem(navMenu, true)
-            }
-        }
     }
 
     private fun animateItem(view: View, selected: Boolean) {

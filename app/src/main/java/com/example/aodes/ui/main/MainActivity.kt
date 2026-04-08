@@ -3,6 +3,7 @@ package com.example.aodes.ui.main
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -14,11 +15,11 @@ import com.example.aodes.ui.menu.FragmentMenu
 import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.news.FragmentNews
 import com.example.aodes.ui.main.components.BottomBarView
+import com.example.aodes.ui.viewmodel.NavigationViewModel
 
 class MainActivity : AppCompatActivity(), FragmentNavigator {
     private lateinit var binding: ActivityMainBinding
-    private val rootFragments = mutableMapOf<String, Fragment>()
-    private var activeFragmentTag: String = "HOME"
+    private val navigationViewModel: NavigationViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,115 +35,179 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
         }
 
         initBottomBar()
-        setupBackHandling()
 
         if (savedInstanceState == null) {
-            initRootFragments()
-            binding.bottomBar.select(BottomBarView.Item.HOME)
+            openMainFragment("HOME", FragmentHome())
         } else {
-            restoreRootFragments()
-            activeFragmentTag = savedInstanceState.getString("ACTIVE_FRAGMENT") ?: "HOME"
+            restoreStacks()
         }
+
+        setupBackHandling()
     }
 
-    private fun initRootFragments() {
-        val fragmentTags = listOf(
-            "HOME" to FragmentHome(),
-            "NEWS" to FragmentNews(),
-            "CATALOG" to FragmentCatalog(),
-            "MENU" to FragmentMenu()
-        )
+    private fun restoreStacks() {
+        val fragments = supportFragmentManager.fragments
 
-        fragmentTags.forEach { (tag, fragment) ->
-            rootFragments[tag] = fragment
-            supportFragmentManager.beginTransaction()
-                .add(binding.fragmentContainer.id, fragment, tag)
-                .apply { if (tag != "HOME") hide(fragment) }
-                .commit()
-        }
-    }
+        navigationViewModel.mainStack.clear()
+        navigationViewModel.detailStack.clear()
 
-    private fun restoreRootFragments() {
-        listOf("HOME", "NEWS", "CATALOG", "MENU").forEach { tag ->
-            supportFragmentManager.findFragmentByTag(tag)?.let {
-                rootFragments[tag] = it
+        fragments.forEach { fragment ->
+            val tag = fragment.tag ?: return@forEach
+            when {
+                tag.startsWith("DETAIL_") -> navigationViewModel.detailStack.add(fragment)
+                tag in ROOT_TAGS -> navigationViewModel.mainStack.add(tag)
             }
+        }
+
+        val transaction = supportFragmentManager.beginTransaction()
+        fragments.forEach { fragment ->
+            if (!fragment.isHidden) {
+                transaction.hide(fragment)
+            }
+        }
+
+        val topFragment = navigationViewModel.detailStack.lastOrNull()
+            ?: navigationViewModel.mainStack.lastOrNull()?.let(supportFragmentManager::findFragmentByTag)
+
+        topFragment?.let(transaction::show)
+        transaction.commitNow()
+
+        if (navigationViewModel.detailStack.isEmpty()) {
+            syncBottomBarSelection()
+        } else {
+            binding.bottomBar.changeDetailFragment()
         }
     }
 
     private fun initBottomBar() {
         binding.bottomBar.onItemSelected = { item ->
-            val tag = item.name
-            showRootFragment(tag)
-        }
-    }
-
-    private fun showRootFragment(tag: String) {
-        removeAllDetailFragments()
-
-        val oldFragment = rootFragments[activeFragmentTag] ?: return
-        val newFragment = rootFragments[tag] ?: return
-
-        val ft = supportFragmentManager.beginTransaction()
-
-        if (activeFragmentTag != tag) {
-            ft.hide(oldFragment)
-        }
-
-        ft.show(newFragment)
-            .commit()
-
-        activeFragmentTag = tag
-    }
-
-
-    private fun removeAllDetailFragments() {
-        val fm = supportFragmentManager
-        for (fragment in fm.fragments) {
-            if (fragment.tag?.startsWith("DETAIL_") == true) {
-                fm.beginTransaction().remove(fragment).commitNow()
+            when (item) {
+                BottomBarView.Item.HOME -> openMainFragment("HOME", FragmentHome())
+                BottomBarView.Item.NEWS -> openMainFragment("NEWS", FragmentNews())
+                BottomBarView.Item.CATALOG -> openMainFragment("CATALOG", FragmentCatalog())
+                BottomBarView.Item.MENU -> openMainFragment("MENU", FragmentMenu())
             }
         }
     }
 
+    private fun syncBottomBarSelection(tag: String? = navigationViewModel.mainStack.lastOrNull()) {
+        when (tag) {
+            "HOME" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.HOME)
+            "NEWS" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.NEWS)
+            "CATALOG" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.CATALOG)
+            "MENU" -> binding.bottomBar.setSelectedItem(BottomBarView.Item.MENU)
+        }
+    }
+
+    private fun handleBack(): Boolean {
+        if (navigationViewModel.detailStack.isNotEmpty()) {
+            val fragment =
+                navigationViewModel.detailStack.removeAt(navigationViewModel.detailStack.lastIndex)
+            supportFragmentManager.beginTransaction()
+                .remove(fragment)
+                .commitNow()
+
+            val previousFragment = navigationViewModel.detailStack.lastOrNull()
+                ?: navigationViewModel.mainStack.lastOrNull()?.let(supportFragmentManager::findFragmentByTag)
+
+            previousFragment?.let {
+                supportFragmentManager.beginTransaction()
+                    .show(it)
+                    .commitNow()
+            }
+
+            if (navigationViewModel.detailStack.isEmpty()) {
+                syncBottomBarSelection()
+            } else {
+                binding.bottomBar.changeDetailFragment()
+            }
+            return true
+        }
+
+        if (navigationViewModel.mainStack.size > 1) {
+            val currentTag =
+                navigationViewModel.mainStack.removeAt(navigationViewModel.mainStack.lastIndex)
+            val previousTag = navigationViewModel.mainStack.last()
+
+            val transaction = supportFragmentManager.beginTransaction()
+            supportFragmentManager.findFragmentByTag(currentTag)?.let(transaction::hide)
+            supportFragmentManager.findFragmentByTag(previousTag)?.let(transaction::show)
+            transaction.commitNow()
+
+            syncBottomBarSelection(previousTag)
+            return true
+        }
+
+        return false
+    }
+
+    private fun clearDetailStack() {
+        if (navigationViewModel.detailStack.isEmpty()) return
+
+        val transaction = supportFragmentManager.beginTransaction()
+        navigationViewModel.detailStack.forEach(transaction::remove)
+        transaction.commitNow()
+
+        navigationViewModel.detailStack.clear()
+    }
+
+    private fun openMainFragment(tag: String, fragment: Fragment) {
+        clearDetailStack()
+
+        val transaction = supportFragmentManager.beginTransaction()
+
+        navigationViewModel.mainStack.lastOrNull()?.let { currentTag ->
+            supportFragmentManager.findFragmentByTag(currentTag)?.let(transaction::hide)
+        }
+
+        val existing = supportFragmentManager.findFragmentByTag(tag)
+        if (existing != null) {
+            transaction.show(existing)
+        } else {
+            transaction.add(binding.fragmentContainer.id, fragment, tag)
+        }
+
+        transaction.commitNow()
+
+        navigationViewModel.mainStack.remove(tag)
+        navigationViewModel.mainStack.add(tag)
+
+        syncBottomBarSelection(tag)
+    }
+
     override fun openDetailFragment(fragment: Fragment) {
-        val uniqueTag = "DETAIL_${System.currentTimeMillis()}"
+        val transaction = supportFragmentManager.beginTransaction()
 
-        supportFragmentManager.beginTransaction()
-            .hide(rootFragments[activeFragmentTag]!!)
-            .add(binding.fragmentContainer.id, fragment, uniqueTag)
-            .addToBackStack(uniqueTag)
-            .commit()
+        supportFragmentManager.fragments
+            .firstOrNull { it.isVisible }
+            ?.let(transaction::hide)
 
+        transaction.add(
+            binding.fragmentContainer.id,
+            fragment,
+            "DETAIL_${navigationViewModel.detailStack.size}"
+        ).commitNow()
+
+        navigationViewModel.detailStack.add(fragment)
         binding.bottomBar.changeDetailFragment()
     }
 
     override fun openCatalog() {
-        binding.bottomBar.select(BottomBarView.Item.CATALOG)
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putString("ACTIVE_FRAGMENT", activeFragmentTag)
+        openMainFragment("CATALOG", FragmentCatalog())
     }
 
     private fun setupBackHandling() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                val fm = supportFragmentManager
-                if (fm.backStackEntryCount > 0) {
-                    fm.popBackStack()
-
-                    rootFragments[activeFragmentTag]?.let { root ->
-                        fm.beginTransaction().show(root).commitNow()
-                    }
-
-                    binding.bottomBar.backFromDetail(BottomBarView.Item.valueOf(activeFragmentTag))
-                } else {
+                if (!handleBack()) {
                     isEnabled = false
                     onBackPressedDispatcher.onBackPressed()
                 }
             }
         })
+    }
+
+    companion object {
+        private val ROOT_TAGS = setOf("HOME", "NEWS", "CATALOG", "MENU")
     }
 }
