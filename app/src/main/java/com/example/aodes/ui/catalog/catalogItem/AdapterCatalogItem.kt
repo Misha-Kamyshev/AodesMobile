@@ -1,4 +1,4 @@
-package com.example.aodes.ui.catalog.products
+package com.example.aodes.ui.catalog.catalogItem
 
 import android.graphics.Paint
 import android.view.LayoutInflater
@@ -14,9 +14,9 @@ import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.catalog.DataCatalog
 import com.google.android.material.textview.MaterialTextView
 
-class AdapterCatalogProducts(
+class AdapterCatalogItem(
     private val data: List<DataCatalog>
-) : RecyclerView.Adapter<AdapterCatalogProducts.ViewHolder>() {
+) : RecyclerView.Adapter<AdapterCatalogItem.ViewHolder>() {
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val imageProduct: ImageView = view.findViewById(R.id.imageProduct)
         val titleProduct: TextView = view.findViewById(R.id.titleProduct)

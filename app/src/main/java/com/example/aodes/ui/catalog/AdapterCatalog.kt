@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.catalog.DataCatalog
-import com.example.aodes.ui.catalog.products.AdapterCatalogProducts
+import com.example.aodes.ui.catalog.catalogItem.AdapterCatalogItem
 import com.example.aodes.ui.common.delegate.GridSpacingItemDecoration
 import com.example.aodes.ui.common.ext.dpToPx
 import com.example.aodes.utils.buildColoredSpannable
@@ -24,11 +24,11 @@ class AdapterCatalog(
 
     class ItemsViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val recycler: RecyclerView = view.findViewById(R.id.recyclerDetailCatalogProduct)
-        private lateinit var productsAdapter: AdapterCatalogProducts
+        private lateinit var productsAdapter: AdapterCatalogItem
 
         fun bind(items: List<DataCatalog>) {
             if (!::productsAdapter.isInitialized) {
-                productsAdapter = AdapterCatalogProducts(items)
+                productsAdapter = AdapterCatalogItem(items)
                 recycler.adapter = productsAdapter
                 recycler.layoutManager = GridLayoutManager(itemView.context, 2)
                 recycler.addItemDecoration(
