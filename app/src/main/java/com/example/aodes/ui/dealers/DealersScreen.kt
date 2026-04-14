@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
@@ -65,17 +67,17 @@ fun DealersScreen(data: List<DataDealersRegion>) {
             }
         }
         data.forEach { region ->
-            item(key = "region_${region.id}") {
+            item(key = "region_${region.regionId}") {
                 Text(
                     modifier = Modifier.padding(start = 10.dp, top = 20.dp),
-                    text = region.name,
+                    text = region.regionName,
                     fontWeight = FontWeight.Bold,
                     fontSize = 25.sp
                 )
             }
             items(
                 items = region.dealers,
-                key = { dealer -> dealer.id }
+                key = { dealer -> dealer.dealerId }
             ) { dealer ->
                 DealerCard(dealer)
             }
@@ -105,7 +107,7 @@ private fun DealerCard(dealer: DataDealers) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(text = dealer.name, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                Text(text = dealer.dealerName, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                 Image(
                     painter = painterResource(R.drawable.favicon_aodes),
                     contentDescription = null,
@@ -127,19 +129,21 @@ private fun DealerCard(dealer: DataDealers) {
                         .height(20.dp)
                         .padding(end = 10.dp)
                 )
-                Text(text = dealer.phone, fontSize = 15.sp)
+                Text(text = dealer.dealerPhone, fontSize = 15.sp)
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_mail),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .height(20.dp)
-                        .padding(end = 10.dp)
-                )
-                Text(text = dealer.email, fontSize = 15.sp)
+            if (dealer.dealerEmail != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_mail),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .height(20.dp)
+                            .padding(end = 10.dp)
+                    )
+                    Text(text = dealer.dealerEmail, fontSize = 15.sp)
+                }
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically
@@ -151,19 +155,21 @@ private fun DealerCard(dealer: DataDealers) {
                         .height(20.dp)
                         .padding(end = 10.dp)
                 )
-                Text(text = dealer.address, fontSize = 15.sp)
+                Text(text = dealer.dealerAddress, fontSize = 15.sp)
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_internet),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .height(20.dp)
-                        .padding(end = 10.dp)
-                )
-                Text(text = dealer.link, color = Red, fontSize = 15.sp)
+            if (dealer.dealerLink != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_internet),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .height(20.dp)
+                            .padding(end = 10.dp)
+                    )
+                    Text(text = dealer.dealerLink, color = Red, fontSize = 15.sp)
+                }
             }
         }
     }
