@@ -4,26 +4,27 @@ import com.example.aodes.utils.DateUtils
 import com.google.gson.annotations.SerializedName
 
 data class DataCatalog(
-    val id: Int,
-    val name: String,
-    val image: String,
-    val price: Int?,
-
-    @SerializedName("old_price")
-    val oldPrice: Int?,
-
-    @SerializedName("discount_date")
-    val discountDate: String?,
-    val stock: Boolean,
-
-    @SerializedName("special_price")
-    val specialPrice: Boolean,
-
+    @SerializedName("product_id")
+    val productId: Int,
+    @SerializedName("product_name")
+    val productName: String,
+    @SerializedName("product_image")
+    val productImage: String,
+    @SerializedName("product_price")
+    val productPrice: Int?,
+    @SerializedName("old_product_price")
+    val oldProductPrice: Int?,
+    @SerializedName("product_discount_date")
+    val productDiscountDate: String?,
+    @SerializedName("product_stock")
+    val productStock: Boolean,
+    @SerializedName("product_special_price")
+    val productSpecialPrice: Boolean,
     @SerializedName("category_name")
     val categoryName: String
 ) {
     val discountDateRu: String?
         get() {
-            return if (discountDate != null) DateUtils.format(discountDate) else null
+            return if (productDiscountDate != null) DateUtils.format(productDiscountDate) else null
         }
 }
