@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.aodes.R
-import com.example.aodes.data.api.ApiConstants
 import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.ui.theme.BlackLight
 import com.example.aodes.ui.theme.DisableIndicatorLight
@@ -39,6 +38,8 @@ import com.example.aodes.ui.theme.Yellow
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import coil.request.ImageRequest
+import com.example.aodes.BuildConfig
+import com.example.aodes.ui.common.components.header.HeaderBlock
 
 @Composable
 fun CatalogScreen(title: String, data: List<DataCatalog>) {
@@ -47,7 +48,7 @@ fun CatalogScreen(title: String, data: List<DataCatalog>) {
         modifier = Modifier.fillMaxSize(),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            HeaderBlock(title)
+            HeaderBlock(title, painterResource(R.drawable.bg_banner_catalog))
         }
         itemsIndexed(data) { index, product ->
             val modifier = when (index % 2) {
@@ -56,29 +57,6 @@ fun CatalogScreen(title: String, data: List<DataCatalog>) {
             }
             ItemBlock(product, modifier)
         }
-    }
-}
-
-@Composable
-private fun HeaderBlock(title: String) {
-    Box {
-        Image(
-            painter = painterResource(R.drawable.bg_banner_catalog),
-            contentDescription = stringResource(R.string.image_background),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(350.dp)
-        )
-        Text(
-            modifier = Modifier
-                .padding(10.dp, 50.dp)
-                .align(Alignment.BottomStart),
-            text = title,
-            color = Red,
-            fontWeight = FontWeight.Bold,
-            fontSize = 30.sp
-        )
     }
 }
 
@@ -129,7 +107,7 @@ private fun ItemBlock(item: DataCatalog, modifier: Modifier) {
 
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
-                    .data(ApiConstants.BASE_URL + item.productImage)
+                    .data(BuildConfig.BASE_URL + item.productImage)
                     .crossfade(false)
                     .build(),
                 contentDescription = stringResource(R.string.image_product),

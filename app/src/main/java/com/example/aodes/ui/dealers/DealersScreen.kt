@@ -1,7 +1,6 @@
 package com.example.aodes.ui.dealers
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,55 +49,40 @@ import com.example.aodes.ui.theme.LightGray
 import com.example.aodes.ui.theme.Red
 import com.example.aodes.ui.theme.WhiteLight
 import androidx.core.net.toUri
+import com.example.aodes.ui.common.components.header.HeaderBlock
 
 @Composable
 fun DealersScreen(data: List<DataDealersRegion>) {
     val searchState = rememberTextFieldState()
     val query = searchState.text.toString()
 
-    val filteredData = remember (data, query) {
+    val filteredData = remember(data, query) {
         data.filterByQuery(query)
     }
 
-//    val listState = rememberLazyListState()
-//    val focusManager = LocalFocusManager.current
-
-//    LaunchedEffect(listState, focusManager) {
-//        snapshotFlow { listState.isScrollInProgress }
-//            .distinctUntilChanged()
-//            .collect { isScrolling ->
-//                if (isScrolling) focusManager.clearFocus()
-//            }
-//    }
-
     LazyColumn(
-//        state = listState,
         modifier = Modifier
             .fillMaxSize()
             .background(LightGray)
             .imePadding()
     ) {
         item(key = "header") {
-            HeaderAndSearch(
+            HeaderBlock("Список дилеров", painterResource(R.drawable.bg_banner_dealers))
+
+            Search(
                 query = query,
                 searchState = searchState
             )
         }
 
-        filteredData.forEach { region ->
-            item(key = "region_${region.regionId}") {
-                Text(
-                    modifier = Modifier.padding(start = 10.dp, top = 20.dp, end = 10.dp),
-                    text = region.regionName,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 23.sp
-                )
-            }
-
-            items(
-                items = region.dealers,
-                key = { dealer -> dealer.dealerId }
-            ) { dealer ->
+        items(filteredData) { region ->
+            Text(
+                modifier = Modifier.padding(start = 10.dp, top = 20.dp, end = 10.dp),
+                text = region.regionName,
+                fontWeight = FontWeight.Bold,
+                fontSize = 23.sp
+            )
+            region.dealers.forEach { dealer ->
                 DealerCard(dealer)
             }
         }
@@ -106,31 +90,10 @@ fun DealersScreen(data: List<DataDealersRegion>) {
 }
 
 @Composable
-private fun HeaderAndSearch(
+private fun Search(
     query: String,
     searchState: TextFieldState
 ) {
-    Box {
-        Image(
-            painter = painterResource(R.drawable.bg_banner_dealers),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(350.dp)
-        )
-
-        Text(
-            modifier = Modifier
-                .padding(start = 10.dp, bottom = 50.dp)
-                .align(Alignment.BottomStart),
-            text = "Список дилеров".uppercase(),
-            color = Red,
-            fontWeight = FontWeight.Bold,
-            fontSize = 30.sp
-        )
-    }
-
     BasicTextField(
         state = searchState,
         modifier = Modifier

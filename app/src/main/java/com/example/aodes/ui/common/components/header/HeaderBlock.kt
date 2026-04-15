@@ -19,7 +19,7 @@ import com.example.aodes.R
 import com.example.aodes.ui.theme.Red
 
 @Composable
-fun HeaderBlock(title: String, painter: Painter, modifier: Modifier) {
+fun HeaderBlock(title: String, painter: Painter, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
         Image(
             painter = painter,
