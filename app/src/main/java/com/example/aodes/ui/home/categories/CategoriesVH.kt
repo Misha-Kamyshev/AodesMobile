@@ -6,11 +6,11 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.home.DataCatalogRecyclerHome
+import com.example.aodes.data.model.catalog.DataCategoryFragment
 
 class CategoriesVH(
     view: View,
-    onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
+    onDetailCatalogClick: (DataCategoryFragment) -> Unit
     ) : RecyclerView.ViewHolder(view) {
     private val adapter: AdapterHomeCatalogsButton = AdapterHomeCatalogsButton(onDetailCatalogClick)
     private val recycler: RecyclerView = view.findViewById(R.id.recyclerHomeButtonsCatalog)
@@ -20,7 +20,7 @@ class CategoriesVH(
         recycler.layoutManager = LinearLayoutManager(recycler.context)
     }
 
-    fun bind(items: List<DataCatalogRecyclerHome>) {
+    fun bind(items: List<DataCategoryFragment>) {
         adapter.submitList(items)
     }
 
@@ -31,7 +31,7 @@ class CategoriesVH(
     companion object {
         fun from(
             parent: ViewGroup,
-            onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
+            onDetailCatalogClick: (DataCategoryFragment) -> Unit
         ): CategoriesVH {
             val view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.block_home_catalogs_button, parent, false)

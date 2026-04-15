@@ -4,7 +4,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
-import com.example.aodes.data.model.home.DataCatalogRecyclerHome
+import com.example.aodes.data.model.catalog.DataCategoryFragment
 import com.example.aodes.data.sealed.InterfaceHomeFragment
 import com.example.aodes.data.sealed.SealedGeneralViewModel
 import com.example.aodes.data.sealed.SealedHomeFragment
@@ -21,7 +21,7 @@ class AdapterFragmentHome(
     private val blocks: MutableList<InterfaceHomeFragment>,
     private val onCatalogClick: () -> Unit,
     private val onDealerClick: () -> Unit,
-    private val onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
+    private val onDetailCatalogClick: (DataCategoryFragment) -> Unit
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 

@@ -10,12 +10,12 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.home.DataCatalogRecyclerHome
+import com.example.aodes.data.model.catalog.DataCategoryFragment
 
 class AdapterHomeCatalogsButton(
-    private val onDetailCatalogClick: (DataCatalogRecyclerHome) -> Unit
+    private val onDetailCatalogClick: (DataCategoryFragment) -> Unit
 ) : RecyclerView.Adapter<AdapterHomeCatalogsButton.ViewHolder>() {
-    private val data = mutableListOf<DataCatalogRecyclerHome>()
+    private val data = mutableListOf<DataCategoryFragment>()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val image: ImageView = view.findViewById(R.id.imageCatalogsButtonHome)
@@ -23,7 +23,7 @@ class AdapterHomeCatalogsButton(
         val description: TextView = view.findViewById(R.id.descriptionCatalogsButtonHome)
     }
 
-    fun submitList(newData: List<DataCatalogRecyclerHome>) {
+    fun submitList(newData: List<DataCategoryFragment>) {
         data.clear()
         data.addAll(newData)
         notifyDataSetChanged()
