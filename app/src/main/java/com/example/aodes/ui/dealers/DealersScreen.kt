@@ -49,6 +49,7 @@ import com.example.aodes.ui.theme.GrayLight
 import com.example.aodes.ui.theme.LightGray
 import com.example.aodes.ui.theme.Red
 import com.example.aodes.ui.theme.WhiteLight
+import androidx.core.net.toUri
 
 @Composable
 fun DealersScreen(data: List<DataDealersRegion>) {
@@ -268,7 +269,7 @@ private fun DealerCard(dealer: DataDealers) {
                             context.startActivity(
                                 Intent(
                                     Intent.ACTION_VIEW,
-                                    Uri.parse("http://${dealer.dealerLink}")
+                                    "http://${dealer.dealerLink}".toUri()
                                 )
                             )
                         }
