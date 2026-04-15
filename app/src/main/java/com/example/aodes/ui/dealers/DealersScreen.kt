@@ -20,24 +20,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -51,100 +49,41 @@ import com.example.aodes.ui.theme.GrayLight
 import com.example.aodes.ui.theme.LightGray
 import com.example.aodes.ui.theme.Red
 import com.example.aodes.ui.theme.WhiteLight
-import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
 fun DealersScreen(data: List<DataDealersRegion>) {
     val searchState = rememberTextFieldState()
     val query = searchState.text.toString()
-    val filteredData = data.filterByQuery(query)
 
-    val listState = rememberLazyListState()
-    val focusManager = LocalFocusManager.current
-
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.isScrollInProgress }
-            .distinctUntilChanged()
-            .collect { isScrolling ->
-                if (isScrolling) {
-                    focusManager.clearFocus()
-                }
-            }
+    val filteredData = remember (data, query) {
+        data.filterByQuery(query)
     }
 
+//    val listState = rememberLazyListState()
+//    val focusManager = LocalFocusManager.current
+
+//    LaunchedEffect(listState, focusManager) {
+//        snapshotFlow { listState.isScrollInProgress }
+//            .distinctUntilChanged()
+//            .collect { isScrolling ->
+//                if (isScrolling) focusManager.clearFocus()
+//            }
+//    }
+
     LazyColumn(
-        state = listState,
+//        state = listState,
         modifier = Modifier
             .fillMaxSize()
             .background(LightGray)
             .imePadding()
     ) {
         item(key = "header") {
-            Box {
-                Image(
-                    painter = painterResource(R.drawable.bg_banner_dealers),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(350.dp)
-                )
-
-                Text(
-                    modifier = Modifier
-                        .padding(start = 10.dp, bottom = 50.dp)
-                        .align(Alignment.BottomStart),
-                    text = "Список дилеров".uppercase(),
-                    color = Red,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 30.sp
-                )
-            }
-            BasicTextField(
-                state = searchState,
-                modifier = Modifier
-                    .padding(10.dp)
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .border(1.dp, BlackLight, RoundedCornerShape(16.dp))
-                    .background(WhiteLight)
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                lineLimits = TextFieldLineLimits.SingleLine,
-                textStyle = TextStyle(
-                    color = BlackLight,
-                    fontSize = 16.sp
-                ),
-                decorator = { innerTextField ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_search),
-                            contentDescription = null,
-                            modifier = Modifier.size(24.dp)
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                            if (query.isEmpty()) {
-                                Text("Поиск", color = GrayLight, fontSize = 16.sp)
-                            }
-                            innerTextField()
-                        }
-                        if (!query.isEmpty()) {
-                            Spacer(Modifier.width(8.dp))
-                            Icon(
-                                painter = painterResource(R.drawable.ic_close),
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(24.dp)
-                                    .clickable { searchState.edit { replace(0, length, "") } }
-                            )
-                        }
-                    }
-                }
+            HeaderAndSearch(
+                query = query,
+                searchState = searchState
             )
         }
+
         filteredData.forEach { region ->
             item(key = "region_${region.regionId}") {
                 Text(
@@ -154,6 +93,7 @@ fun DealersScreen(data: List<DataDealersRegion>) {
                     fontSize = 23.sp
                 )
             }
+
             items(
                 items = region.dealers,
                 key = { dealer -> dealer.dealerId }
@@ -162,6 +102,78 @@ fun DealersScreen(data: List<DataDealersRegion>) {
             }
         }
     }
+}
+
+@Composable
+private fun HeaderAndSearch(
+    query: String,
+    searchState: TextFieldState
+) {
+    Box {
+        Image(
+            painter = painterResource(R.drawable.bg_banner_dealers),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(350.dp)
+        )
+
+        Text(
+            modifier = Modifier
+                .padding(start = 10.dp, bottom = 50.dp)
+                .align(Alignment.BottomStart),
+            text = "Список дилеров".uppercase(),
+            color = Red,
+            fontWeight = FontWeight.Bold,
+            fontSize = 30.sp
+        )
+    }
+
+    BasicTextField(
+        state = searchState,
+        modifier = Modifier
+            .padding(10.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .border(1.dp, BlackLight, RoundedCornerShape(16.dp))
+            .background(WhiteLight)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        lineLimits = TextFieldLineLimits.SingleLine,
+        textStyle = TextStyle(
+            color = BlackLight,
+            fontSize = 16.sp
+        ),
+        decorator = { innerTextField ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_search),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (query.isEmpty()) {
+                        Text("Поиск", color = GrayLight, fontSize = 16.sp)
+                    }
+                    innerTextField()
+                }
+                if (query.isNotEmpty()) {
+                    Spacer(Modifier.width(8.dp))
+                    Icon(
+                        painter = painterResource(R.drawable.ic_close),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(24.dp)
+                            .clickable { searchState.edit { replace(0, length, "") } }
+                    )
+                }
+            }
+        }
+    )
 }
 
 @Composable
