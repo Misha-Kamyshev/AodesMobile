@@ -19,7 +19,7 @@ android {
         buildConfigField(
             "String",
             "BASE_URL",
-            "\"http://192.168.1.111:8000/\""
+            "\"http://94.125.52.153:9697/\""
         )
     }
 
