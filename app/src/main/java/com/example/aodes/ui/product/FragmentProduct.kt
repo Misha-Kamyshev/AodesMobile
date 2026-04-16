@@ -4,9 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import com.example.aodes.ui.theme.AodesTheme
 
 class FragmentProduct : Fragment() {
     companion object {
@@ -28,8 +29,9 @@ class FragmentProduct : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                MaterialTheme {
+                AodesTheme {
                     ProductScreen()
                 }
             }

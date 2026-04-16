@@ -5,12 +5,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.runtime.getValue
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.CatalogViewModel
 
 class FragmentCatalog : Fragment() {
@@ -46,7 +46,7 @@ class FragmentCatalog : Fragment() {
             setContent {
                 val data by viewModel.catalogData.observeAsState(emptyList())
 
-                MaterialTheme {
+                AodesTheme {
                     CatalogScreen(arguments?.getString(ARG_TITLE)!!, data)
                 }
             }

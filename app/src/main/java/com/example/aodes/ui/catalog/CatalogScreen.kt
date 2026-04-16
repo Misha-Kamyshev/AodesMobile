@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,10 +31,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.aodes.R
 import com.example.aodes.data.model.catalog.DataCatalog
-import com.example.aodes.ui.theme.BlackLight
-import com.example.aodes.ui.theme.DisableIndicatorLight
 import com.example.aodes.ui.theme.Red
-import com.example.aodes.ui.theme.WhiteLight
 import com.example.aodes.ui.theme.Yellow
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
@@ -66,8 +64,8 @@ private fun ItemBlock(item: DataCatalog, modifier: Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .height(342.dp),
-        border = BorderStroke(1.dp, DisableIndicatorLight),
-        colors = CardDefaults.cardColors(containerColor = WhiteLight),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         shape = RoundedCornerShape(12.dp)
     ) {
         ConstraintLayout(
@@ -92,14 +90,14 @@ private fun ItemBlock(item: DataCatalog, modifier: Modifier) {
                 shape = RoundedCornerShape(17.dp),
                 border = BorderStroke(1.dp, Red),
                 colors = CardDefaults.cardColors(
-                    containerColor = WhiteLight,
-                    contentColor = BlackLight
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface
                 )
             ) {
                 Text(
                     text = item.categoryName,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    color = BlackLight,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -137,7 +135,7 @@ private fun ItemBlock(item: DataCatalog, modifier: Modifier) {
                     }
                     .fillMaxWidth()
                     .padding(horizontal = 10.dp),
-                color = BlackLight,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
@@ -168,7 +166,7 @@ private fun ItemBlock(item: DataCatalog, modifier: Modifier) {
                         end.linkTo(parent.end, margin = 8.dp)
                         bottom.linkTo(parent.bottom, margin = 35.dp)
                     },
-                    color = BlackLight
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 

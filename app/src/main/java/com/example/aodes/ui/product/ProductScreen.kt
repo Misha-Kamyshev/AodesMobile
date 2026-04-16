@@ -31,13 +31,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.bumptech.glide.Glide
 import com.example.aodes.R
-import com.example.aodes.ui.theme.BlackLight
-import com.example.aodes.ui.theme.DarkBlue
-import com.example.aodes.ui.theme.GrayLight
-import com.example.aodes.ui.theme.LightGray
 import com.example.aodes.ui.theme.Red
 import com.example.aodes.ui.theme.Transparent
-import com.example.aodes.ui.theme.WhiteLight
+import com.example.aodes.ui.theme.AodesTheme
+import com.example.aodes.ui.theme.AodesThemeExtras
 
 @Composable
 fun ProductScreen() {
@@ -46,12 +43,12 @@ fun ProductScreen() {
     Box(
         Modifier
             .fillMaxSize()
-            .background(LightGray)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
             .verticalScroll(scrollState)
     ) {
         Box(
             Modifier
-                .background(DarkBlue)
+                .background(AodesThemeExtras.extraColors.heroBackground)
                 .fillMaxWidth()
                 .height(500.dp)
         ) {}
@@ -61,7 +58,7 @@ fun ProductScreen() {
                 .fillMaxWidth()
                 .height(1000.dp),
             colors = CardDefaults.cardColors(
-                containerColor = LightGray
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
             )
         ) {
             Column(Modifier.fillMaxSize()) {
@@ -92,7 +89,7 @@ fun ProductScreen() {
                         .padding(10.dp)
                         .fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = WhiteLight
+                        containerColor = MaterialTheme.colorScheme.surface
                     )
                 ) {
                     Column(
@@ -106,7 +103,7 @@ fun ProductScreen() {
                         Text(
                             text = "Квадроцикл",
                             fontSize = 25.sp,
-                            color = BlackLight,
+                            color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Bold
                         )
                         Row(
@@ -118,13 +115,13 @@ fun ProductScreen() {
                             Text(
                                 text = "Цена",
                                 fontSize = 12.sp,
-                                color = GrayLight,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = "450 000 P",
                                 fontWeight = FontWeight.Bold,
-                                color = BlackLight,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 16.sp
                             )
                         }
@@ -151,9 +148,9 @@ fun ProductScreen() {
                                 onClick = {},
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = Transparent,
-                                    contentColor = BlackLight
+                                    contentColor = MaterialTheme.colorScheme.onSurface
                                 ),
-                                border = BorderStroke(1.dp, GrayLight)
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                             ) { Text(text = "Сравнить") }
                             Button(
                                 modifier = Modifier
@@ -162,9 +159,9 @@ fun ProductScreen() {
                                 onClick = {},
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = Transparent,
-                                    contentColor = BlackLight
+                                    contentColor = MaterialTheme.colorScheme.onSurface
                                 ),
-                                border = BorderStroke(1.dp, GrayLight)
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                             ) {
                                 Icon(
                                     modifier = Modifier
@@ -186,7 +183,7 @@ fun ProductScreen() {
 @Preview(showBackground = true)
 @Composable
 private fun PreviewProductScreen() {
-    MaterialTheme {
+    AodesTheme {
         ProductScreen()
     }
 }

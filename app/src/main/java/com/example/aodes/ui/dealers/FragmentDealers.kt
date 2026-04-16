@@ -5,12 +5,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.runtime.getValue
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.DealersViewModel
 
 class FragmentDealers : Fragment() {
@@ -28,7 +28,7 @@ class FragmentDealers : Fragment() {
             setContent {
                 val data by viewModel.dealersData.observeAsState(emptyList())
 
-                MaterialTheme {
+                AodesTheme {
                     DealersScreen(data)
                 }
             }

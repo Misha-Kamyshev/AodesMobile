@@ -27,6 +27,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -43,11 +44,8 @@ import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.dealers.DataDealers
 import com.example.aodes.data.model.dealers.DataDealersRegion
-import com.example.aodes.ui.theme.BlackLight
-import com.example.aodes.ui.theme.GrayLight
-import com.example.aodes.ui.theme.LightGray
 import com.example.aodes.ui.theme.Red
-import com.example.aodes.ui.theme.WhiteLight
+import com.example.aodes.ui.theme.AodesThemeExtras
 import androidx.core.net.toUri
 import com.example.aodes.ui.common.components.header.HeaderBlock
 
@@ -63,7 +61,7 @@ fun DealersScreen(data: List<DataDealersRegion>) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(LightGray)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
             .imePadding()
     ) {
         item(key = "header") {
@@ -100,12 +98,12 @@ private fun Search(
             .padding(10.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .border(1.dp, BlackLight, RoundedCornerShape(16.dp))
-            .background(WhiteLight)
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
+            .background(AodesThemeExtras.extraColors.searchFieldBackground)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = TextStyle(
-            color = BlackLight,
+            color = MaterialTheme.colorScheme.onSurface,
             fontSize = 16.sp
         ),
         decorator = { innerTextField ->
@@ -121,7 +119,7 @@ private fun Search(
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) {
-                        Text("Поиск", color = GrayLight, fontSize = 16.sp)
+                        Text("Поиск", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp)
                     }
                     innerTextField()
                 }
@@ -148,8 +146,8 @@ private fun DealerCard(dealer: DataDealers) {
             .padding(start = 10.dp, end = 10.dp, top = 20.dp)
             .fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = WhiteLight,
-            contentColor = BlackLight
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
         )
     ) {
         Column(

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,8 +16,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.data.sealed.SealedMenuItem
-import com.example.aodes.ui.theme.BlackLight
-import com.example.aodes.ui.theme.GrayLight
 
 @Composable
 fun MenuScreen(items: List<SealedMenuItem>, onClick: (SealedMenuItem) -> Unit) {
@@ -30,11 +29,11 @@ fun MenuScreen(items: List<SealedMenuItem>, onClick: (SealedMenuItem) -> Unit) {
                     .padding(20.dp, 15.dp),
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
-                color = BlackLight
+                color = MaterialTheme.colorScheme.onSurface
             )
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = 15.dp),
-                color = GrayLight,
+                color = MaterialTheme.colorScheme.outline,
                 thickness = 1.dp
             )
         }

@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
@@ -18,6 +17,7 @@ import com.example.aodes.ui.fragments.FragmentPolicy
 import com.example.aodes.ui.fragments.FragmentWarranty
 import com.example.aodes.ui.fragments.FragmentsMaintenanceTips
 import com.example.aodes.ui.news.FragmentNews
+import com.example.aodes.ui.theme.AodesTheme
 
 class FragmentMenu : Fragment() {
     private val menuItem: List<SealedMenuItem> = listOf(
@@ -39,7 +39,7 @@ class FragmentMenu : Fragment() {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                MaterialTheme {
+                AodesTheme {
                     MenuScreen(menuItem, ::openMenuItem)
                 }
             }

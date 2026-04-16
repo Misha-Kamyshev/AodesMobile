@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.compose.runtime.getValue
+import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.NewsViewModel
 
 class FragmentNews : Fragment() {
@@ -27,7 +28,9 @@ class FragmentNews : Fragment() {
             setContent {
                 val items by viewModel.newsData.observeAsState(emptyList())
 
-                NewsScreen(items)
+                AodesTheme {
+                    NewsScreen(items)
+                }
             }
         }
     }

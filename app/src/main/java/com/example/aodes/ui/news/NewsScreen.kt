@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -30,9 +31,6 @@ import coil.request.ImageRequest
 import com.example.aodes.BuildConfig
 import com.example.aodes.R
 import com.example.aodes.data.model.news.DataNews
-import com.example.aodes.ui.theme.BlackLight
-import com.example.aodes.ui.theme.DisableIndicatorLight
-import com.example.aodes.ui.theme.GrayLight
 
 @Composable
 fun NewsScreen(items: List<DataNews>) {
@@ -58,7 +56,7 @@ fun ItemNews(item: DataNews) {
             .heightIn(min = 400.dp)
             .padding(start = 4.dp, end = 4.dp, bottom = 5.dp),
         shape = RoundedCornerShape(20.dp),
-        border = BorderStroke(1.dp, DisableIndicatorLight),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         colors = CardDefaults.cardColors(
             containerColor = Color.Transparent
         )
@@ -80,13 +78,13 @@ fun ItemNews(item: DataNews) {
                 text = item.title,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = BlackLight,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(top = 10.dp)
             )
             Text(
                 text = item.previewText,
                 fontSize = 14.sp,
-                color = GrayLight,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 10.dp)
             )
         }
