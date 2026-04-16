@@ -1,8 +1,6 @@
 package com.example.aodes.ui.catalog
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,7 +15,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -37,7 +34,7 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import coil.request.ImageRequest
 import com.example.aodes.BuildConfig
-import com.example.aodes.ui.common.components.header.HeaderBlock
+import com.example.aodes.ui.common.components.composable.HeaderBlock
 
 @Composable
 fun CatalogScreen(title: String, data: List<DataCatalog>) {

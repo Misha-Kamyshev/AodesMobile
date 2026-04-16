@@ -3,7 +3,6 @@ package com.example.aodes.ui.dealers
 import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,9 +44,8 @@ import com.example.aodes.R
 import com.example.aodes.data.model.dealers.DataDealers
 import com.example.aodes.data.model.dealers.DataDealersRegion
 import com.example.aodes.ui.theme.Red
-import com.example.aodes.ui.theme.AodesThemeExtras
 import androidx.core.net.toUri
-import com.example.aodes.ui.common.components.header.HeaderBlock
+import com.example.aodes.ui.common.components.composable.HeaderBlock
 
 @Composable
 fun DealersScreen(data: List<DataDealersRegion>) {
@@ -98,12 +96,11 @@ private fun Search(
             .padding(10.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
-            .background(AodesThemeExtras.extraColors.searchFieldBackground)
+            .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = TextStyle(
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onBackground,
             fontSize = 16.sp
         ),
         decorator = { innerTextField ->

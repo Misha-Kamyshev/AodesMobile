@@ -3,7 +3,7 @@ package com.example.aodes.ui.news
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
-import com.example.aodes.ui.common.components.header.HeaderBlock
+import com.example.aodes.ui.common.components.composable.HeaderBlock
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
