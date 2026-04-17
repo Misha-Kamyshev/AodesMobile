@@ -3,7 +3,6 @@ package com.example.aodes.data.sealed
 import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.data.model.catalog.DataCategoryFragment
 import com.example.aodes.data.model.home.DataDiscount
-import com.example.aodes.data.model.home.DataPopular
 import com.example.aodes.data.model.home.DataVideosRecyclerHome
 import com.example.aodes.data.model.news.DataNews
 
