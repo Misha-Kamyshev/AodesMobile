@@ -4,23 +4,50 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.ui.home.categories.CategoriesSection
+import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
+import com.example.aodes.ui.home.popularModel.PopularSection
 import com.example.aodes.ui.theme.AodesTheme
+import com.example.aodes.ui.viewmodel.HomeViewModel
 
-class FragmentHome: Fragment() {
+class FragmentHome : Fragment() {
+    private val viewModel: HomeViewModel by activityViewModels()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        viewModel.loadData()
         return ComposeView(requireContext()).apply {
+
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
+                val data by viewModel.homeData.observeAsState(emptyList())
+
                 AodesTheme {
-                    HeaderHomeScreen()
+                    LazyColumn() {
+                        items(data) { block ->
+                            when (block) {
+                                is SealedHomeFragment.Header -> HeaderHomeScreen()
+                                is SealedHomeFragment.Categories -> CategoriesSection(block.items)
+                                is SealedHomeFragment.Discount -> DiscountSection(block.items)
+                                is SealedHomeFragment.Popular -> PopularSection(block.items)
+                                else -> Box {}
+                            }
+                        }
+                    }
                 }
             }
         }
