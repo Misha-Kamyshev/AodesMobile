@@ -6,8 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
 import com.example.aodes.data.model.catalog.DataCatalog
+import com.example.aodes.utils.processingDate
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 
 class CatalogViewModel : ViewModel() {
     private val _catalogData = MutableLiveData<List<DataCatalog>>()
@@ -22,27 +22,6 @@ class CatalogViewModel : ViewModel() {
             val categoryList = runCatching { ApiClient.apiService.getCatalog(categoryId) }.getOrNull()
 
             categoryList?.let { _catalogData.postValue(processingDate(it)) }
-        }
-    }
-
-    fun processingDate(data: List<DataCatalog>): List<DataCatalog> {
-        val today = LocalDate.now()
-
-        return data.map { product ->
-            val expired = product.productDiscountDate
-                ?.let { LocalDate.parse(it).isBefore(today) }
-                ?: true
-
-            if (expired) {
-                product.copy(
-                    oldProductPrice = null,
-                    productDiscountDate = null,
-                    productStock = false,
-                    productSpecialPrice = false
-                )
-            } else {
-                product
-            }
         }
     }
 }
