@@ -5,16 +5,16 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
-import com.example.aodes.data.sealed.SealedGeneralViewModel
+import com.example.aodes.data.sealed.SealedAboutFragment
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
-class GeneralViewModel : ViewModel() {
-    private val _generalData = MutableLiveData<List<SealedGeneralViewModel>>()
-    val generalData: LiveData<List<SealedGeneralViewModel>> = _generalData
+class AboutViewModel : ViewModel() {
+    private val _aboutData = MutableLiveData<List<SealedAboutFragment>>()
+    val aboutData: LiveData<List<SealedAboutFragment>> = _aboutData
 
     fun loadData() {
-        if (_generalData.value != null) return
+        if (_aboutData.value != null) return
 
         viewModelScope.launch {
             val videosDeferred =
@@ -22,12 +22,12 @@ class GeneralViewModel : ViewModel() {
             val newsDeferred =
                 async { runCatching { ApiClient.apiService.getNewsLatest() }.getOrNull() }
 
-            val adapterList = mutableListOf<SealedGeneralViewModel>()
+            val adapterList = mutableListOf<SealedAboutFragment>()
 
-            videosDeferred.await()?.let { adapterList.add(SealedGeneralViewModel.Videos(it)) }
-            newsDeferred.await()?.let { adapterList.add(SealedGeneralViewModel.News(it)) }
+            videosDeferred.await()?.let { adapterList.add(SealedAboutFragment.Videos(it)) }
+            newsDeferred.await()?.let { adapterList.add(SealedAboutFragment.News(it)) }
 
-            _generalData.postValue(adapterList)
+            _aboutData.postValue(adapterList)
         }
     }
 }
