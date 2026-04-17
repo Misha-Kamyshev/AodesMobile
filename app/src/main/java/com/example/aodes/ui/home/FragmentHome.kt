@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.ui.common.components.composable.DealerSection
 import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
@@ -37,13 +38,14 @@ class FragmentHome : Fragment() {
                 val data by viewModel.homeData.observeAsState(emptyList())
 
                 AodesTheme {
-                    LazyColumn() {
+                    LazyColumn {
                         items(data) { block ->
                             when (block) {
                                 is SealedHomeFragment.Header -> HeaderHomeScreen()
                                 is SealedHomeFragment.Categories -> CategoriesSection(block.items)
                                 is SealedHomeFragment.Discount -> DiscountSection(block.items)
                                 is SealedHomeFragment.Popular -> PopularSection(block.items)
+                                is SealedHomeFragment.Dealers -> DealerSection()
                                 else -> Box {}
                             }
                         }
