@@ -15,6 +15,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.data.sealed.SealedHomeFragment
 import com.example.aodes.ui.common.components.composable.DealerSection
+import com.example.aodes.ui.common.components.composable.NewsSection
+import com.example.aodes.ui.common.components.composable.VideoSection
 import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
@@ -46,6 +48,8 @@ class FragmentHome : Fragment() {
                                 is SealedHomeFragment.Discount -> DiscountSection(block.items)
                                 is SealedHomeFragment.Popular -> PopularSection(block.items)
                                 is SealedHomeFragment.Dealers -> DealerSection()
+                                is SealedHomeFragment.Videos -> VideoSection(block.items)
+                                is SealedHomeFragment.News -> NewsSection(block.items)
                                 else -> Box {}
                             }
                         }
