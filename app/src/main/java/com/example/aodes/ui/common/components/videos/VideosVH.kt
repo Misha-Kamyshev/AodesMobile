@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
-import com.example.aodes.data.model.home.DataVideosRecyclerHome
+import com.example.aodes.data.model.home.DataVideos
 import com.example.aodes.ui.common.delegate.RecyclerIndicatorDelegate
 import com.example.aodes.ui.common.ext.setupDots
 import com.example.aodes.utils.buildColoredSpannable
@@ -42,7 +42,7 @@ class VideosVH(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
-    fun bind(items: List<DataVideosRecyclerHome>) {
+    fun bind(items: List<DataVideos>) {
         adapter.submitList(items)
         indicator.setupDots(items.size)
         RecyclerIndicatorDelegate.attach(recycler, indicator)

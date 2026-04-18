@@ -10,10 +10,10 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.aodes.R
 import com.example.aodes.data.api.ApiConstants
-import com.example.aodes.data.model.home.DataVideosRecyclerHome
+import com.example.aodes.data.model.home.DataVideos
 
 class AdapterHomeVideos : RecyclerView.Adapter<AdapterHomeVideos.ViewHolder>() {
-    private val data = mutableListOf<DataVideosRecyclerHome>()
+    private val data = mutableListOf<DataVideos>()
 
     private var itemWidth = 0
 
@@ -22,7 +22,7 @@ class AdapterHomeVideos : RecyclerView.Adapter<AdapterHomeVideos.ViewHolder>() {
         val item: ConstraintLayout = view.findViewById(R.id.itemHomeVideos)
     }
 
-    fun submitList(newData: List<DataVideosRecyclerHome>) {
+    fun submitList(newData: List<DataVideos>) {
         data.clear()
         data.addAll(newData)
         notifyDataSetChanged()

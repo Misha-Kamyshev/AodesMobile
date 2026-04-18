@@ -5,7 +5,7 @@ import com.example.aodes.data.model.catalog.DataCategoryFragment
 import com.example.aodes.data.model.dealers.DataDealersRegion
 import com.example.aodes.data.model.news.DataNews
 import com.example.aodes.data.model.home.DataDiscount
-import com.example.aodes.data.model.home.DataVideosRecyclerHome
+import com.example.aodes.data.model.home.DataVideos
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -26,7 +26,7 @@ interface ApiService {
     suspend fun getNewsLatest(): List<DataNews>
 
     @GET("videos/")
-    suspend fun getVideos(): List<DataVideosRecyclerHome>
+    suspend fun getVideos(): List<DataVideos>
 
     @GET("catalog/")
     suspend fun getCatalog(
