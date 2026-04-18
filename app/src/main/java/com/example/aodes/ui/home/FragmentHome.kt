@@ -4,16 +4,18 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.ui.common.components.composable.ContactsSection
 import com.example.aodes.ui.common.components.composable.DealerSection
 import com.example.aodes.ui.common.components.composable.NewsSection
 import com.example.aodes.ui.common.components.composable.VideoSection
@@ -40,8 +42,10 @@ class FragmentHome : Fragment() {
                 val data by viewModel.homeData.observeAsState(emptyList())
 
                 AodesTheme {
-                    LazyColumn {
-                        items(data) { block ->
+                    Column(
+                        modifier = Modifier.verticalScroll(rememberScrollState())
+                    ) {
+                        data.forEach { block ->
                             when (block) {
                                 is SealedHomeFragment.Header -> HeaderHomeScreen()
                                 is SealedHomeFragment.Categories -> CategoriesSection(block.items)
@@ -50,7 +54,7 @@ class FragmentHome : Fragment() {
                                 is SealedHomeFragment.Dealers -> DealerSection()
                                 is SealedHomeFragment.Videos -> VideoSection(block.items)
                                 is SealedHomeFragment.News -> NewsSection(block.items)
-                                else -> Box {}
+                                is SealedHomeFragment.Contacts -> ContactsSection()
                             }
                         }
                     }
