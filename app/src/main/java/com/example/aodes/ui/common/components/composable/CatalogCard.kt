@@ -30,11 +30,11 @@ import com.example.aodes.ui.theme.Red
 import com.example.aodes.ui.theme.Yellow
 
 @Composable
-fun CatalogCard(item: DataCatalog, modifier: Modifier = Modifier) {
+fun CatalogCard(item: DataCatalog, modifier: Modifier = Modifier, isCatalog: Boolean = true) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .height(342.dp),
+            .height(if (isCatalog) 342.dp else 510.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         shape = RoundedCornerShape(12.dp)
@@ -82,7 +82,7 @@ fun CatalogCard(item: DataCatalog, modifier: Modifier = Modifier) {
                 contentDescription = stringResource(R.string.image_product),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(170.dp)
+                    .height(if (isCatalog) 170.dp else 338.dp)
                     .constrainAs(imageProduct) {
                         top.linkTo(parent.top, margin = 28.dp)
                         start.linkTo(parent.start, margin = 8.dp)

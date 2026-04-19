@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -52,7 +53,7 @@ fun ContactsSection() {
                 containerColor = MaterialTheme.colorScheme.primary
             )
         ) {
-            Row(modifier = Modifier.fillMaxWidth(),
+            Row(modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp),
                 horizontalArrangement = Arrangement.Center) {
                 Box(
                     modifier = Modifier
@@ -129,8 +130,11 @@ fun ContactsSection() {
                 .padding(top = 20.dp),
             textAlign = TextAlign.Center,
             text = stringResource(R.string.policy),
-            fontSize = 12.sp,
-            color = LightGrayText
+            style = TextStyle(
+                fontSize = 12.sp,
+                color = LightGrayText,
+                lineHeight = 15.sp
+            )
         )
         Text(
             modifier = Modifier

@@ -18,7 +18,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
@@ -28,21 +27,15 @@ import com.example.aodes.utils.buildAnnotatedString
 
 @Composable
 fun HeaderHomeScreen() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-    ) {
+    Box (modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         VideoPlayerView(
             Modifier
-                .fillMaxWidth()
                 .height(700.dp)
         )
         BoxTextView()
     }
 }
 
-@Preview(showBackground = true)
 @Composable
 private fun BoxTextView() {
     val text = stringResource(R.string.header_title)

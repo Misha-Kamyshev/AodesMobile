@@ -1,6 +1,8 @@
 package com.example.aodes.ui.home.categories
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,8 +35,15 @@ import com.example.aodes.ui.theme.SecondText
 
 @Composable
 fun CategoriesSection(items: List<DataCategoryFragment>) {
-    items.forEach { item ->
-        CardCategories(item)
+    Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(
+            modifier = Modifier
+                .padding(vertical = 30.dp)
+        ) {
+            items.forEach { item ->
+                CardCategories(item)
+            }
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 package com.example.aodes.ui.common.components.composable
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,10 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -27,9 +26,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
@@ -37,77 +36,82 @@ import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.ui.theme.DarkBlue
 import com.example.aodes.utils.buildAnnotatedString
 
-@Preview(showBackground = true)
 @Composable
 fun DealerSection() {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 50.dp)
-    ) {
-        Text(
-            text = "Дилерская сеть AODES:",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 10.dp)
-        )
-        Text(
-            text = buildAnnotatedString(
-                fullText = "Более 80 диллерских центров MDV",
-                spans = listOf(
-                    DataSpanConfigCompose(
-                        start = 0,
-                        end = "Более 80".length,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-            ),
-            fontSize = 34.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 5.dp)
-        )
-        Text(
-            text = "AODES — 86 дилеров в 52 городах",
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 20.dp)
-        )
-        Text(
-            text = "Абакан(1), Архангельск(2), Барнаул(3), Белово(1), Бийск(1), Великий Новгород(1), Владивосток(1), Вологда(3), Екатеринбург(5), Иркутск(2), Калининград(1), Кемерово(2), Комсомольск-на-Амуре(1), Котлас(1), Красное поле(1), Красноярск(3), Магадан(2), Магнитогорск(1), Мурманск(1), Нарьян-Мар(1), Нижневартовск(1), Нижний Тагил(1), Новокузнецк(2), Новосибирск(6), Новый Уренгой(1), Ноябрьск(1), Омск(1), Омский район(1), Онега(1), Петрозаводск(1), Петропавловск-Камчатский(2), Плесецк(1), Псковская область(1), Салехард(1), Санкт-Петербург(4), Северодвинск(3), Сургут(3), Сыктывкар(1), Тихвин(1), Тобольск(1), Томск(1), Тюмень(3), Улан-Удэ(3), Хабаровск(1), Ханты-Мансийск(1), Челябинск(2), Череповец(2), Чита(1), Южно-Сахалинск(1), Якутск(1), г. Горно-Алтайск(1), с. Калинино(1).",
-            fontSize = 13.sp
-        )
-        Button(
-            {},
-            modifier = Modifier.padding(top = 15.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
+    Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 50.dp)
         ) {
             Text(
-                text = "Найти дилера",
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold
+                text = "Дилерская сеть AODES:",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 10.dp)
             )
+            Text(
+                text = buildAnnotatedString(
+                    fullText = "Более 80 диллерских центров MDV",
+                    spans = listOf(
+                        DataSpanConfigCompose(
+                            start = 0,
+                            end = "Более 80".length,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    )
+                ),
+                modifier = Modifier.padding(bottom = 5.dp),
+                style = TextStyle(
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 42.sp
+                )
+            )
+            Text(
+                text = "AODES — 86 дилеров в 52 городах",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 20.dp)
+            )
+            Text(
+                text = "Абакан(1), Архангельск(2), Барнаул(3), Белово(1), Бийск(1), Великий Новгород(1), Владивосток(1), Вологда(3), Екатеринбург(5), Иркутск(2), Калининград(1), Кемерово(2), Комсомольск-на-Амуре(1), Котлас(1), Красное поле(1), Красноярск(3), Магадан(2), Магнитогорск(1), Мурманск(1), Нарьян-Мар(1), Нижневартовск(1), Нижний Тагил(1), Новокузнецк(2), Новосибирск(6), Новый Уренгой(1), Ноябрьск(1), Омск(1), Омский район(1), Онега(1), Петрозаводск(1), Петропавловск-Камчатский(2), Плесецк(1), Псковская область(1), Салехард(1), Санкт-Петербург(4), Северодвинск(3), Сургут(3), Сыктывкар(1), Тихвин(1), Тобольск(1), Томск(1), Тюмень(3), Улан-Удэ(3), Хабаровск(1), Ханты-Мансийск(1), Челябинск(2), Череповец(2), Чита(1), Южно-Сахалинск(1), Якутск(1), г. Горно-Алтайск(1), с. Калинино(1).",
+                style = TextStyle(
+                    fontSize = 13.sp,
+                    lineHeight = 15.sp
+                )
+            )
+            Button(
+                {},
+                modifier = Modifier.padding(top = 15.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
+            ) {
+                Text(
+                    text = "Найти дилера",
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Image(
+                painter = painterResource(R.drawable.map),
+                contentDescription = stringResource(R.string.image_map),
+                contentScale = ContentScale.Fit
+            )
+            DealerCard { }
         }
-        Image(
-            painter = painterResource(R.drawable.map),
-            contentDescription = stringResource(R.string.image_map),
-            contentScale = ContentScale.Fit
-        )
-        DealerCard { }
     }
 }
 
 @Composable
 private fun DealerCard(
-    modifier: Modifier = Modifier,
     onBecomeDealerClick: () -> Unit = {}
 ) {
     Box(
-        modifier = modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         contentAlignment = Alignment.TopCenter
     ) {
         Card(
@@ -134,7 +138,7 @@ private fun DealerCard(
                         .padding(
                             start = 16.dp,
                             end = 16.dp,
-                            top = 80.dp,
+                            top = 70.dp,
                             bottom = 40.dp
                         ),
                     horizontalAlignment = Alignment.CenterHorizontally
