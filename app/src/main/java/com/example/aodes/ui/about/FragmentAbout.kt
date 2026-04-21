@@ -4,84 +4,69 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.aodes.data.sealed.InterfaceAboutFragment
 import com.example.aodes.data.sealed.SealedAboutFragment
-import com.example.aodes.data.sealed.SealedGeneralViewModel
-import com.example.aodes.databinding.FragmentAboutBinding
+import com.example.aodes.ui.about.aodes_russia.AodesRussiaSection
+import com.example.aodes.ui.about.brand_history.BrandHistorySection
+import com.example.aodes.ui.about.header.HeaderAboutSection
+import com.example.aodes.ui.about.market_leader.MarketLeaderSection
+import com.example.aodes.ui.about.mission_values.MissionValuesSection
+import com.example.aodes.ui.about.product_advantages.ProductAdvantagesSection
+import com.example.aodes.ui.about.production.ProductionSection
+import com.example.aodes.ui.common.components.composable.ContactsSection
+import com.example.aodes.ui.common.components.composable.DealerSection
+import com.example.aodes.ui.common.components.composable.NewsSection
+import com.example.aodes.ui.common.components.composable.VideoSection
 import com.example.aodes.ui.common.navigator.FragmentNavigator
-import com.example.aodes.ui.viewmodel.GeneralViewModel
+import com.example.aodes.ui.theme.AodesTheme
+import com.example.aodes.ui.viewmodel.AboutViewModel
 
 class FragmentAbout : Fragment() {
-    private var _binding: FragmentAboutBinding? = null
-    private val binding get() = _binding!!
-    private lateinit var adapter: AdapterFragmentAbout
-    private val generalViewModel: GeneralViewModel by activityViewModels()
-    private var aboutItems: List<InterfaceAboutFragment> = emptyList()
-    private var generalItems: List<InterfaceAboutFragment> = emptyList()
+    private val viewModel: AboutViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentAboutBinding.inflate(inflater, container, false)
+        viewModel.loadData()
 
-        aboutItems = listOf(
-            SealedAboutFragment.Header,
-            SealedAboutFragment.BrandHistory,
-            SealedAboutFragment.Production,
-            SealedAboutFragment.AodesRussia,
-            SealedAboutFragment.MarketLeader,
-            SealedAboutFragment.MissionValues,
-            SealedAboutFragment.ProductAdvantages
-        )
+        return ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent {
+                val data by viewModel.aboutData.observeAsState(emptyList())
 
-        return binding.root
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        setupRecycler()
-        generalViewModel.loadData()
-
-        generalViewModel.generalData.observe(viewLifecycleOwner) { list ->
-            generalItems = list
-            updateList()
+                AodesTheme {
+                    Column(
+                        modifier = Modifier.verticalScroll(rememberScrollState())
+                    ) {
+                        data.forEach { block ->
+                            when (block) {
+                                is SealedAboutFragment.Header -> HeaderAboutSection()
+                                is SealedAboutFragment.BrandHistory -> BrandHistorySection()
+                                is SealedAboutFragment.Production -> ProductionSection()
+                                is SealedAboutFragment.AodesRussia -> AodesRussiaSection()
+                                is SealedAboutFragment.MarketLeader -> MarketLeaderSection { (activity as? FragmentNavigator)?.openCatalog() }
+                                is SealedAboutFragment.MissionValues -> MissionValuesSection()
+                                is SealedAboutFragment.ProductAdvantages -> ProductAdvantagesSection()
+                                is SealedAboutFragment.Dealers -> DealerSection()
+                                is SealedAboutFragment.Videos -> VideoSection(block.items)
+                                is SealedAboutFragment.News -> NewsSection(block.items)
+                                is SealedAboutFragment.Contacts -> ContactsSection()
+                            }
+                        }
+                    }
+                }
+            }
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
-    }
-
-    private fun setupRecycler() {
-        adapter = AdapterFragmentAbout(
-            blocks = aboutItems.toMutableList(),
-            onCatalogClick = { (activity as? FragmentNavigator)?.openCatalog() },
-            onBuyClick = { (activity as? FragmentNavigator) },
-            onServiceClick = { (activity as? FragmentNavigator) },
-            onDealerClick = { (activity as? FragmentNavigator) }
-        )
-
-        binding.recyclerAbout.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            adapter = this@FragmentAbout.adapter
-        }
-    }
-
-    private fun updateList() {
-        val merged: MutableList<InterfaceAboutFragment> = mutableListOf()
-
-        merged.addAll(aboutItems)
-        merged.add(SealedGeneralViewModel.Dealers)
-        merged.addAll(generalItems)
-        merged.add(SealedGeneralViewModel.Contacts)
-
-        adapter.submitData(merged)
     }
 }

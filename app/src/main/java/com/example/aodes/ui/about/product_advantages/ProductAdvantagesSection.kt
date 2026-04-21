@@ -1,0 +1,140 @@
+package com.example.aodes.ui.about.product_advantages
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.aodes.R
+import com.example.aodes.ui.theme.SecondText
+
+private data class DataProductAdvantages(
+    val backgroundImage: Painter,
+    val icon: Painter,
+    val title: String,
+    val description: String
+)
+
+
+@Composable
+fun ProductAdvantagesSection() {
+    val data: List<DataProductAdvantages> = listOf(
+        DataProductAdvantages(
+            painterResource(R.drawable.bg_about_product_advantages_buy),
+            painterResource(R.drawable.ic_shopping_cart),
+            stringResource(R.string.about_product_advantages_title_buy),
+            stringResource(R.string.about_product_advantages_description_buy)
+        ),
+        DataProductAdvantages(
+            painterResource(R.drawable.bg_about_product_advantages_service),
+            painterResource(R.drawable.ic_setting),
+            stringResource(R.string.about_product_advantages_title_service),
+            stringResource(R.string.about_product_advantages_description_service)
+        ),
+        DataProductAdvantages(
+            painterResource(R.drawable.bg_about_product_advantages_dealer),
+            painterResource(R.drawable.ic_users),
+            stringResource(R.string.about_product_advantages_title_dealer),
+            stringResource(R.string.about_product_advantages_description_dealer)
+        )
+    )
+
+    Column {
+        data.forEach { item ->
+            CardAdvantagesSection(item)
+        }
+    }
+}
+
+@Composable
+private fun CardAdvantagesSection(item: DataProductAdvantages) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 20.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .height(400.dp)
+                .clip(RoundedCornerShape(20.dp))
+        ) {
+            Image(
+                painter = item.backgroundImage,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(30.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(60.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(MaterialTheme.colorScheme.primary)
+                        .align(Alignment.End)
+                ) {
+                    Icon(
+                        painter = item.icon,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(30.dp),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+                Text(
+                    text = item.title,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    fontSize = 30.sp,
+                    modifier = Modifier.padding(top = 20.dp),
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = item.description,
+                    modifier = Modifier.padding(top = 20.dp),
+                    color = SecondText,
+                    fontSize = 16.sp
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                Box(
+                    modifier = Modifier
+                        .size(60.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(MaterialTheme.colorScheme.onSurfaceVariant)
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_href),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(30.dp),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+            }
+        }
+    }
+}
