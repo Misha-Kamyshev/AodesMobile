@@ -17,7 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.ui.common.components.composable.VideoPlayerView
+import com.example.aodes.ui.common.components.VideoPlayerView
 
 @Composable
 fun MarketLeaderSection(onClickCatalog: () -> Unit) {

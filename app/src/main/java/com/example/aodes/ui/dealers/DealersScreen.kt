@@ -45,7 +45,7 @@ import com.example.aodes.data.model.dealers.DataDealers
 import com.example.aodes.data.model.dealers.DataDealersRegion
 import com.example.aodes.ui.theme.Red
 import androidx.core.net.toUri
-import com.example.aodes.ui.common.components.composable.HeaderBlock
+import com.example.aodes.ui.common.components.HeaderBlock
 
 @Composable
 fun DealersScreen(data: List<DataDealersRegion>) {

@@ -45,7 +45,7 @@ import coil.request.ImageRequest
 import com.example.aodes.BuildConfig
 import com.example.aodes.R
 import com.example.aodes.data.model.home.DataDiscount
-import com.example.aodes.ui.common.components.composable.DotsIndicator
+import com.example.aodes.ui.common.components.DotsIndicator
 import kotlinx.coroutines.launch
 
 @Composable

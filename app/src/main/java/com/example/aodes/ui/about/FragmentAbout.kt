@@ -22,10 +22,10 @@ import com.example.aodes.ui.about.market_leader.MarketLeaderSection
 import com.example.aodes.ui.about.mission_values.MissionValuesSection
 import com.example.aodes.ui.about.product_advantages.ProductAdvantagesSection
 import com.example.aodes.ui.about.production.ProductionSection
-import com.example.aodes.ui.common.components.composable.ContactsSection
-import com.example.aodes.ui.common.components.composable.DealerSection
-import com.example.aodes.ui.common.components.composable.NewsSection
-import com.example.aodes.ui.common.components.composable.VideoSection
+import com.example.aodes.ui.common.components.ContactsSection
+import com.example.aodes.ui.common.components.DealerSection
+import com.example.aodes.ui.common.components.NewsSection
+import com.example.aodes.ui.common.components.VideoSection
 import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.AboutViewModel

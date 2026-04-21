@@ -1,4 +1,4 @@
-package com.example.aodes.ui.common.components.composable
+package com.example.aodes.ui.common.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column

@@ -1,6 +1,6 @@
 package com.example.aodes.ui.news
 
-import com.example.aodes.ui.common.components.composable.HeaderBlock
+import com.example.aodes.ui.common.components.HeaderBlock
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,7 +11,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.aodes.R
 import com.example.aodes.data.model.news.DataNews
-import com.example.aodes.ui.common.components.composable.NewsCard
+import com.example.aodes.ui.common.components.NewsCard
 
 @Composable
 fun NewsScreen(items: List<DataNews>) {

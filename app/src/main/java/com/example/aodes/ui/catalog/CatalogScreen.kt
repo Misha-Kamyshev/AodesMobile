@@ -12,8 +12,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.aodes.R
 import com.example.aodes.data.model.catalog.DataCatalog
-import com.example.aodes.ui.common.components.composable.CatalogCard
-import com.example.aodes.ui.common.components.composable.HeaderBlock
+import com.example.aodes.ui.common.components.CatalogCard
+import com.example.aodes.ui.common.components.HeaderBlock
 
 @Composable
 fun CatalogScreen(title: String, data: List<DataCatalog>) {

@@ -1,4 +1,4 @@
-package com.example.aodes.ui.common.components.composable
+package com.example.aodes.ui.common.components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable

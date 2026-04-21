@@ -15,10 +15,10 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.data.sealed.SealedHomeFragment
-import com.example.aodes.ui.common.components.composable.ContactsSection
-import com.example.aodes.ui.common.components.composable.DealerSection
-import com.example.aodes.ui.common.components.composable.NewsSection
-import com.example.aodes.ui.common.components.composable.VideoSection
+import com.example.aodes.ui.common.components.ContactsSection
+import com.example.aodes.ui.common.components.DealerSection
+import com.example.aodes.ui.common.components.NewsSection
+import com.example.aodes.ui.common.components.VideoSection
 import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen

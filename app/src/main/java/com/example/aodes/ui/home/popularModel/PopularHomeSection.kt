@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.data.model.catalog.DataCatalog
-import com.example.aodes.ui.common.components.composable.CatalogCard
-import com.example.aodes.ui.common.components.composable.DotsIndicator
+import com.example.aodes.ui.common.components.CatalogCard
+import com.example.aodes.ui.common.components.DotsIndicator
 import com.example.aodes.utils.buildAnnotatedString
 import kotlinx.coroutines.launch
 
