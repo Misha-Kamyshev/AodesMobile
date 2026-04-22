@@ -3,8 +3,10 @@ package com.example.aodes.ui.parts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -12,11 +14,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +47,7 @@ import com.example.aodes.data.model.parts.DataPart
 import com.example.aodes.ui.common.components.HeaderBlock
 import com.example.aodes.ui.viewmodel.PartsViewModel
 import com.example.aodes.utils.buildAnnotatedString
+import kotlinx.coroutines.launch
 
 @Composable
 fun PartsScreen(viewModel: PartsViewModel) {
@@ -50,13 +57,25 @@ fun PartsScreen(viewModel: PartsViewModel) {
     val query = searchState.text.toString()
 
     val parts by viewModel.partsData.observeAsState(emptyList())
-    val listState = rememberLazyListState()
+    val searchParts by viewModel.searchData.observeAsState(emptyList())
+    val currentList = if (query.isBlank()) parts else searchParts
 
-    LaunchedEffect(Unit) {
-        viewModel.loadFirstPage()
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(query) {
+        kotlinx.coroutines.delay(400)
+        listState.scrollToItem(0)
+
+        if (query.isBlank()) {
+            viewModel.clearSearch()
+            viewModel.loadFirstPage()
+        } else {
+            viewModel.startSearch(query)
+        }
     }
 
-    LaunchedEffect(listState, parts.size) {
+    LaunchedEffect(listState, currentList.size) {
         snapshotFlow {
             val layoutInfo = listState.layoutInfo
             val totalItemsCount = layoutInfo.totalItemsCount
@@ -65,47 +84,76 @@ fun PartsScreen(viewModel: PartsViewModel) {
             lastVisibleItemIndex >= totalItemsCount - 10
         }.collect { shouldLoadMore ->
             if (shouldLoadMore) {
-                viewModel.loadNextPage()
+                if (query.isNotBlank()) {
+                    viewModel.loadNextSearchPage()
+                } else {
+                    viewModel.loadNextPage()
+                }
             }
         }
     }
 
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)
-    ) {
-        item {
-            HeaderBlock(
-                buildAnnotatedString(
-                    fullText = fullText,
-                    spans = listOf(
-                        DataSpanConfigCompose(
-                            start = fullText.indexOf("AODES"),
-                            end = fullText.length,
-                            color = MaterialTheme.colorScheme.primary
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            item {
+                HeaderBlock(
+                    buildAnnotatedString(
+                        fullText = fullText,
+                        spans = listOf(
+                            DataSpanConfigCompose(
+                                start = fullText.indexOf("AODES"),
+                                end = fullText.length,
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         )
-                    )
-                ),
-                painterResource(R.drawable.bg_banner_parts)
-            )
-        }
-        item {
-            SearchParts(query, searchState)
-        }
-        item {
-            HeaderCardParts()
-        }
+                    ),
+                    painterResource(R.drawable.bg_banner_parts)
+                )
+            }
+            item {
+                SearchParts(query, searchState)
+            }
+            item {
+                HeaderCardParts()
+            }
 
-        itemsIndexed(
-            items = parts,
-            key = { _, item -> item.articlePart }
-        ) { index, item ->
-            CardParts(
-                item = item,
-                backgroundColor =
-                    if (index % 2 == 0) MaterialTheme.colorScheme.surfaceVariant
-                    else MaterialTheme.colorScheme.background,
-                isLast = index == parts.lastIndex
+            itemsIndexed(
+                items = currentList,
+                key = { _, item -> item.idPart }
+            ) { index, item ->
+                CardParts(
+                    item = item,
+                    backgroundColor =
+                        if (index % 2 == 0) MaterialTheme.colorScheme.surfaceVariant
+                        else MaterialTheme.colorScheme.background,
+                    isLast = index == currentList.lastIndex
+                )
+            }
+        }
+        Button(
+            onClick = {
+                scope.launch {
+                    listState.animateScrollToItem(0)
+                }
+            },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 30.dp, bottom = 30.dp)
+                .size(50.dp),
+            contentPadding = PaddingValues(0.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            ),
+            shape = CircleShape
+        ) {
+            Icon(
+                modifier = Modifier.fillMaxSize(),
+                painter = painterResource(R.drawable.ic_href),
+                contentDescription = null
             )
         }
     }

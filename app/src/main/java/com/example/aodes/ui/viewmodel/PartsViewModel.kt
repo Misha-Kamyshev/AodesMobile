@@ -13,9 +13,17 @@ class PartsViewModel : ViewModel() {
     private val _partsData = MutableLiveData<List<DataPart>>(emptyList())
     val partsData: LiveData<List<DataPart>> = _partsData
 
+    private val _searchData = MutableLiveData<List<DataPart>>(emptyList())
+    val searchData: LiveData<List<DataPart>> = _searchData
+
     private var isLoading = false
     private var isNextData = true
     private var nextCursor: DataLastPart? = null
+
+    private var searchIsLoading = false
+    private var searchIsNextData = true
+    private var searchNextCursor: DataLastPart? = null
+    private var currentSearchQuery: String? = null
 
     fun loadFirstPage() {
         if (_partsData.value?.isNotEmpty() == true) return
@@ -46,5 +54,51 @@ class PartsViewModel : ViewModel() {
 
             isLoading = false
         }
+    }
+
+    fun startSearch(query: String) {
+        if (currentSearchQuery == query && _searchData.value?.isNotEmpty() == true) return
+
+        currentSearchQuery = query
+        searchNextCursor = null
+        searchIsNextData = true
+        _searchData.value = emptyList()
+
+        loadNextSearchPage()
+    }
+
+    fun loadNextSearchPage() {
+        if (currentSearchQuery.isNullOrEmpty()) return
+        if (searchIsLoading || !searchIsNextData) return
+
+        viewModelScope.launch {
+            searchIsLoading = true
+
+            val partsList = runCatching {
+                ApiClient.apiParts.getPartsSearch(
+                    limit = 100,
+                    lastId = searchNextCursor?.idPart,
+                    lastName = searchNextCursor?.namePart,
+                    query = currentSearchQuery!!
+                )
+            }.getOrNull()
+
+            partsList?.let {
+                val currentItems = _searchData.value.orEmpty()
+                _searchData.value = currentItems + it.items
+
+                searchNextCursor = it.lastPart
+                searchIsNextData = it.isNextData
+            }
+
+            searchIsLoading = false
+        }
+    }
+
+    fun clearSearch() {
+        currentSearchQuery = ""
+        _searchData.value = emptyList()
+        searchNextCursor = null
+        searchIsNextData = true
     }
 }
