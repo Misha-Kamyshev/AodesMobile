@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -19,7 +20,7 @@ import com.example.aodes.R
 import com.example.aodes.ui.theme.Red
 
 @Composable
-fun HeaderBlock(title: String, painter: Painter, modifier: Modifier = Modifier) {
+fun HeaderBlock(title: AnnotatedString, painter: Painter, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
         Image(
             painter = painter,
@@ -33,7 +34,7 @@ fun HeaderBlock(title: String, painter: Painter, modifier: Modifier = Modifier) 
             modifier = Modifier
                 .padding(10.dp, 50.dp)
                 .align(Alignment.BottomStart),
-            text = title.uppercase(),
+            text = title,
             color = Red,
             fontWeight = FontWeight.Bold,
             fontSize = 30.sp
