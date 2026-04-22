@@ -18,5 +18,6 @@ object ApiClient {
     val apiCatalog: CatalogApi = retrofit.create(CatalogApi::class.java)
     val apiDealer: DealerApi = retrofit.create(DealerApi::class.java)
     val apiNews: NewsApi = retrofit.create(NewsApi::class.java)
+    val apiParts: PartsApi = retrofit.create(PartsApi::class.java)
     val apiVideo: VideoApi = retrofit.create(VideoApi::class.java)
 }
