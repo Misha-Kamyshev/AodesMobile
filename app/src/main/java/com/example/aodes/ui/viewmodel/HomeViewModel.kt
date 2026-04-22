@@ -19,15 +19,15 @@ class HomeViewModel : ViewModel() {
 
         viewModelScope.launch {
             val categoryDeferred =
-                async { runCatching { ApiClient.apiService.getCategories() }.getOrNull() }
+                async { runCatching { ApiClient.apiCatalog.getCategories() }.getOrNull() }
             val discountDeferred =
-                async { runCatching { ApiClient.apiService.getDiscount() }.getOrNull() }
+                async { runCatching { ApiClient.apiNews.getDiscount() }.getOrNull() }
             val popularDeferred =
-                async { runCatching { ApiClient.apiService.getPopular() }.getOrNull() }
+                async { runCatching { ApiClient.apiCatalog.getPopular() }.getOrNull() }
             val videosDeferred =
-                async { runCatching { ApiClient.apiService.getVideos() }.getOrNull() }
+                async { runCatching { ApiClient.apiVideo.getVideos() }.getOrNull() }
             val newsDeferred =
-                async { runCatching { ApiClient.apiService.getNewsLatest() }.getOrNull() }
+                async { runCatching { ApiClient.apiNews.getNewsLatest() }.getOrNull() }
 
             val adapterList = mutableListOf<SealedHomeFragment>()
             adapterList.add(SealedHomeFragment.Header)

@@ -15,7 +15,7 @@ class CategoryViewModel : ViewModel() {
     fun loadData() {
         if (_categoryData.value != null) return
         viewModelScope.launch {
-            val categoryList = runCatching { ApiClient.apiService.getCategories() }.getOrNull()
+            val categoryList = runCatching { ApiClient.apiCatalog.getCategories() }.getOrNull()
 
             categoryList?.let { _categoryData.postValue(it) }
         }

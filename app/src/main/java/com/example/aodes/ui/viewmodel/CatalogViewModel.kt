@@ -19,7 +19,7 @@ class CatalogViewModel : ViewModel() {
         this.categoryId = categoryId
 
         viewModelScope.launch {
-            val categoryList = runCatching { ApiClient.apiService.getCatalog(categoryId) }.getOrNull()
+            val categoryList = runCatching { ApiClient.apiCatalog.getCatalog(categoryId) }.getOrNull()
 
             categoryList?.let { _catalogData.postValue(processingDate(it)) }
         }

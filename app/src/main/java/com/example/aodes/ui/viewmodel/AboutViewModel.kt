@@ -18,9 +18,9 @@ class AboutViewModel : ViewModel() {
 
         viewModelScope.launch {
             val videosDeferred =
-                async { runCatching { ApiClient.apiService.getVideos() }.getOrNull() }
+                async { runCatching { ApiClient.apiVideo.getVideos() }.getOrNull() }
             val newsDeferred =
-                async { runCatching { ApiClient.apiService.getNewsLatest() }.getOrNull() }
+                async { runCatching { ApiClient.apiNews.getNewsLatest() }.getOrNull() }
 
             val adapterList = mutableListOf<SealedAboutFragment>()
 

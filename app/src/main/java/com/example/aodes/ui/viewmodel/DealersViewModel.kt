@@ -16,7 +16,7 @@ class DealersViewModel : ViewModel() {
         if (_dealersData.value != null) return
 
         viewModelScope.launch {
-            val dealersList = runCatching { ApiClient.apiService.getDealers() }.getOrNull()
+            val dealersList = runCatching { ApiClient.apiDealer.getDealers() }.getOrNull()
 
             dealersList?.let { _dealersData.postValue(it) }
         }

@@ -16,7 +16,7 @@ class NewsViewModel : ViewModel() {
         if (_newsData.value != null) return
 
         viewModelScope.launch {
-             val newsList = runCatching { ApiClient.apiService.getNews() }.getOrNull()
+             val newsList = runCatching { ApiClient.apiNews.getNews() }.getOrNull()
 
             newsList?.let { _newsData.postValue(it) }
         }
