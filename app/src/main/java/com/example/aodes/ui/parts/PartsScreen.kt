@@ -128,7 +128,7 @@ fun PartsScreen(viewModel: PartsViewModel) {
                     item = item,
                     backgroundColor =
                         if (index % 2 == 0) MaterialTheme.colorScheme.surfaceVariant
-                        else MaterialTheme.colorScheme.background,
+                        else MaterialTheme.colorScheme.surface,
                     isLast = index == currentList.lastIndex
                 )
             }
@@ -151,8 +151,8 @@ fun PartsScreen(viewModel: PartsViewModel) {
             shape = CircleShape
         ) {
             Icon(
-                modifier = Modifier.fillMaxSize(),
-                painter = painterResource(R.drawable.ic_href),
+                modifier = Modifier.size(30.dp),
+                painter = painterResource(R.drawable.ic_arrow_up),
                 contentDescription = null
             )
         }
@@ -170,7 +170,7 @@ private fun SearchParts(
             .padding(10.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.background)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = TextStyle(
@@ -185,7 +185,8 @@ private fun SearchParts(
                 Icon(
                     painter = painterResource(R.drawable.ic_search),
                     contentDescription = null,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -220,7 +221,7 @@ private fun HeaderCardParts() {
             .padding(horizontal = 8.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
-            .background(MaterialTheme.colorScheme.background)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 10.dp, vertical = 5.dp)
     ) {
         Text(
@@ -258,14 +259,16 @@ private fun CardParts(item: DataPart, backgroundColor: Color, isLast: Boolean) {
                 .padding(end = 5.dp)
                 .weight(2f)
                 .align(Alignment.CenterVertically),
-            text = item.namePart
+            text = item.namePart,
+            color = MaterialTheme.colorScheme.onBackground
         )
         Text(
             modifier = Modifier
                 .weight(1f)
                 .align(Alignment.CenterVertically),
             text = item.articlePart,
-            textAlign = TextAlign.End
+            textAlign = TextAlign.End,
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 }

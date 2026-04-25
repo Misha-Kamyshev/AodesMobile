@@ -77,7 +77,8 @@ fun DealersScreen(data: List<DataDealersRegion>) {
                 modifier = Modifier.padding(start = 10.dp, top = 20.dp, end = 10.dp),
                 text = region.regionName,
                 fontWeight = FontWeight.Bold,
-                fontSize = 23.sp
+                fontSize = 23.sp,
+                color = MaterialTheme.colorScheme.onBackground
             )
             region.dealers.forEach { dealer ->
                 DealerCard(dealer)
@@ -97,7 +98,7 @@ private fun Search(
             .padding(10.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.background)
+            .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         lineLimits = TextFieldLineLimits.SingleLine,
         textStyle = TextStyle(
@@ -112,7 +113,8 @@ private fun Search(
                 Icon(
                     painter = painterResource(R.drawable.ic_search),
                     contentDescription = null,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
