@@ -33,6 +33,7 @@ fun ProductionSection() {
             Text(
                 text = stringResource(R.string.about_production_title),
                 fontSize = 17.sp,
+                lineHeight = 19.sp,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Justify,
                 modifier = Modifier.padding(horizontal = 16.dp)
@@ -43,6 +44,7 @@ fun ProductionSection() {
                     .padding(top = 15.dp)
                     .padding(horizontal = 16.dp),
                 fontSize = 14.sp,
+                lineHeight = 16.sp,
                 textAlign = TextAlign.Justify
             )
             Image(

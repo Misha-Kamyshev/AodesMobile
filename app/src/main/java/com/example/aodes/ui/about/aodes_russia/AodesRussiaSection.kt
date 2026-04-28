@@ -55,6 +55,7 @@ fun AodesRussiaSection() {
                 text = stringResource(R.string.about_aodes_russia_description),
                 modifier = Modifier.padding(top = 10.dp),
                 fontSize = 20.sp,
+                lineHeight = 23.sp,
                 color = MaterialTheme.colorScheme.onBackground
             )
             Image(

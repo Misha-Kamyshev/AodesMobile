@@ -56,6 +56,7 @@ fun BrandHistorySection() {
                 ),
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 22.sp,
+                lineHeight = 25.sp,
                 modifier = Modifier.padding(bottom = 20.dp),
                 textAlign = TextAlign.Justify
             )
@@ -64,12 +65,14 @@ fun BrandHistorySection() {
                 text = stringResource(R.string.about_brand_image_description),
                 modifier = Modifier.padding(top = 20.dp),
                 fontSize = 15.sp,
+                lineHeight = 17.sp,
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
                 text = stringResource(R.string.about_brand_image_description_2),
                 modifier = Modifier.padding(top = 10.dp),
                 fontSize = 15.sp,
+                lineHeight = 17.sp,
                 color = MaterialTheme.colorScheme.onBackground
             )
         }
@@ -104,6 +107,7 @@ private fun CardBrandHistory() {
                     .align(Alignment.Center),
                 text = stringResource(R.string.about_brand_image_text),
                 fontSize = 17.sp,
+                lineHeight = 19.sp,
                 color = MaterialTheme.colorScheme.onPrimary
             )
         }

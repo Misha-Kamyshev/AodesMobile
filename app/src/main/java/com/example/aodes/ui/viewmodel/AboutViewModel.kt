@@ -24,8 +24,17 @@ class AboutViewModel : ViewModel() {
 
             val adapterList = mutableListOf<SealedAboutFragment>()
 
+            adapterList.add(SealedAboutFragment.Header)
+            adapterList.add(SealedAboutFragment.BrandHistory)
+            adapterList.add(SealedAboutFragment.Production)
+            adapterList.add(SealedAboutFragment.AodesRussia)
+            adapterList.add(SealedAboutFragment.MarketLeader)
+            adapterList.add(SealedAboutFragment.MissionValues)
+            adapterList.add(SealedAboutFragment.ProductAdvantages)
+            adapterList.add(SealedAboutFragment.Dealers)
             videosDeferred.await()?.let { adapterList.add(SealedAboutFragment.Videos(it)) }
             newsDeferred.await()?.let { adapterList.add(SealedAboutFragment.News(it)) }
+            adapterList.add(SealedAboutFragment.Contacts)
 
             _aboutData.postValue(adapterList)
         }

@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -26,7 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.ui.theme.SecondText
+import com.example.aodes.ui.theme.DarkBlue
 
 private data class DataProductAdvantages(
     val backgroundImage: Painter,
@@ -59,7 +61,7 @@ fun ProductAdvantagesSection() {
         )
     )
 
-    Column {
+    Column(modifier = Modifier.padding(vertical = 35.dp)) {
         data.forEach { item ->
             CardAdvantagesSection(item)
         }
@@ -71,18 +73,32 @@ private fun CardAdvantagesSection(item: DataProductAdvantages) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 16.dp)
             .padding(bottom = 20.dp)
+            .height(400.dp)
+            .clip(RoundedCornerShape(20.dp))
     ) {
         Box(
             modifier = Modifier
-                .height(400.dp)
-                .clip(RoundedCornerShape(20.dp))
         ) {
             Image(
                 painter = item.backgroundImage,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colorStops = arrayOf(
+                                0f to Color(0x330E131D),
+                                0.8f to DarkBlue,
+                                1f to DarkBlue
+                            )
+                        )
+                    )
             )
             Column(
                 modifier = Modifier
@@ -109,14 +125,15 @@ private fun CardAdvantagesSection(item: DataProductAdvantages) {
                     text = item.title,
                     color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 30.sp,
-                    modifier = Modifier.padding(top = 20.dp),
+                    modifier = Modifier.padding(top = 15.dp),
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = item.description,
-                    modifier = Modifier.padding(top = 20.dp),
-                    color = SecondText,
-                    fontSize = 16.sp
+                    modifier = Modifier.padding(top = 20.dp, bottom = 10.dp),
+                    color = Color.Gray,
+                    fontSize = 16.sp,
+                    lineHeight = 18.sp
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Box(

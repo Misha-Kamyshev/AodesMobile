@@ -52,6 +52,7 @@ fun HeaderAboutSection() {
                 color = Color.White,
                 fontSize = 30.sp,
                 fontWeight = FontWeight.Bold,
+                lineHeight = 36.sp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(start = 16.dp, end = 80.dp, bottom = 10.dp)
@@ -62,9 +63,9 @@ fun HeaderAboutSection() {
                     .padding(bottom = 50.dp)
                     .padding(horizontal = 16.dp),
                 fontSize = 16.sp,
+                lineHeight = 18.sp,
                 color = Color.White
             )
         }
     }
 }
-

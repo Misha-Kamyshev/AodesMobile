@@ -133,7 +133,7 @@ fun ContactsSection() {
             style = TextStyle(
                 fontSize = 12.sp,
                 color = LightGrayText,
-                lineHeight = 15.sp
+                lineHeight = 14.sp
             )
         )
         Text(

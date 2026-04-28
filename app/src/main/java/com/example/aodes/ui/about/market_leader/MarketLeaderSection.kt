@@ -43,6 +43,7 @@ private fun MarketLeaderBoxText(modifier: Modifier = Modifier, onClickCatalog: (
         Text(
             text = stringResource(R.string.about_market_leader_text_1),
             fontSize = 16.sp,
+            lineHeight = 18.sp,
             color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.padding(bottom = 20.dp),
             textAlign = TextAlign.Justify
@@ -50,6 +51,7 @@ private fun MarketLeaderBoxText(modifier: Modifier = Modifier, onClickCatalog: (
         Text(
             text = stringResource(R.string.about_market_leader_text_2),
             fontSize = 16.sp,
+            lineHeight = 18.sp,
             color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.padding(bottom = 20.dp),
             textAlign = TextAlign.Justify
@@ -66,6 +68,7 @@ private fun MarketLeaderBoxText(modifier: Modifier = Modifier, onClickCatalog: (
         ) {
             Text(
                 text = stringResource(R.string.about_market_leader_button),
+                modifier = Modifier.padding(vertical = 6.dp),
                 fontSize = 14.sp
             )
         }

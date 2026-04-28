@@ -18,14 +18,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.utils.buildAnnotatedText
 
-@Preview(showBackground = true)
 @Composable
 fun MissionValuesSection() {
     val fullText = stringResource(R.string.about_mission_values_text_1)
@@ -36,12 +34,12 @@ fun MissionValuesSection() {
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(vertical = 40.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .padding(top = 40.dp)
         ) {
             Text(
                 text = buildAnnotatedText(
@@ -56,12 +54,14 @@ fun MissionValuesSection() {
                 ),
                 color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 20.sp,
+                lineHeight = 23.sp,
                 textAlign = TextAlign.Justify
             )
             Text(
                 text = stringResource(R.string.about_mission_values_text_2),
                 modifier = Modifier.padding(top = 15.dp),
                 fontSize = 14.sp,
+                lineHeight = 16.sp,
                 textAlign = TextAlign.Justify
             )
             CardMissionValues()
@@ -97,7 +97,8 @@ private fun CardMissionValues() {
                     .align(Alignment.Center)
                     .padding(horizontal = 30.dp),
                 color = MaterialTheme.colorScheme.onPrimary,
-                fontSize = 16.sp
+                fontSize = 16.sp,
+                lineHeight = 18.sp
             )
         }
     }

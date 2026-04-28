@@ -66,7 +66,7 @@ fun DealerSection() {
                 style = TextStyle(
                     fontSize = 34.sp,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = 42.sp,
+                    lineHeight = 40.sp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
             )
@@ -152,6 +152,7 @@ private fun DealerCard(
                         modifier = Modifier.padding(horizontal = 25.dp),
                         color = Color.White,
                         fontSize = 24.sp,
+                        lineHeight = 27.sp,
                         textAlign = TextAlign.Center
                     )
 
@@ -162,6 +163,7 @@ private fun DealerCard(
                         modifier = Modifier.padding(horizontal = 14.dp),
                         color = Color.White,
                         fontSize = 16.sp,
+                        lineHeight = 18.sp,
                         textAlign = TextAlign.Center
                     )
 
@@ -175,7 +177,7 @@ private fun DealerCard(
                         ),
                         shape = RoundedCornerShape(100.dp)
                     ) {
-                        Text(text = "Стать дилером")
+                        Text(text = "Стать дилером", modifier = Modifier.padding(vertical = 6.dp))
                     }
                 }
             }
