@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,7 +34,9 @@ fun BlockContacts() {
     Text(
         modifier = Modifier.padding(bottom = 20.dp),
         text = "115184, Россия, г. Москва, вн.тер.г. Муниципальный округ Замоскворечье, ул. Малая Ордынка, д. 27/5-3 стр. 1, помещ. 1/1",
-        color = MaterialTheme.colorScheme.onBackground
+        color = MaterialTheme.colorScheme.onBackground,
+        fontSize = 16.sp,
+        style = TextStyle(lineHeight = 18.sp)
     )
     Text(
         modifier = Modifier.padding(bottom = 8.dp),
@@ -73,7 +76,8 @@ fun ButtonsContacts() {
         modifier = Modifier.padding(bottom = 4.dp),
         text = "Получайте новости, акции и скидки в удобном для вас виде в любимых социальных сетях",
         fontSize = 15.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = TextStyle(lineHeight = 17.sp)
     )
     Button(
         onClick = {},

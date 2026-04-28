@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -23,7 +24,11 @@ fun CatalogScreen(title: String, data: List<DataCatalog>) {
         modifier = Modifier.fillMaxSize(),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            HeaderBlock(AnnotatedString(title.uppercase()), painterResource(R.drawable.bg_banner_catalog))
+            HeaderBlock(
+                title = AnnotatedString(title.uppercase()),
+                painter = painterResource(R.drawable.bg_banner_catalog),
+                colorText = MaterialTheme.colorScheme.primary
+            )
         }
         itemsIndexed(data) { index, product ->
             val modifier = when (index % 2) {

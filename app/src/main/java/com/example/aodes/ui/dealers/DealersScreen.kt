@@ -64,7 +64,11 @@ fun DealersScreen(data: List<DataDealersRegion>) {
             .imePadding()
     ) {
         item(key = "header") {
-            HeaderBlock(AnnotatedString("Список дилеров".uppercase()), painterResource(R.drawable.bg_banner_dealers))
+            HeaderBlock(
+                title = AnnotatedString("Список дилеров".uppercase()),
+                painter = painterResource(R.drawable.bg_banner_dealers),
+                colorText = MaterialTheme.colorScheme.primary
+            )
 
             Search(
                 query = query,
@@ -119,7 +123,11 @@ private fun Search(
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) {
-                        Text("Поиск", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 16.sp)
+                        Text(
+                            "Поиск",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 16.sp
+                        )
                     }
                     innerTextField()
                 }

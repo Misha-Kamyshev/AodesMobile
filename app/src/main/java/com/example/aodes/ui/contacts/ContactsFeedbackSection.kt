@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,7 +66,7 @@ fun BlockFeedback() {
             ),
             color = Color.White,
             fontWeight = FontWeight.Bold,
-            fontSize = 20.sp,
+            fontSize = 22.sp,
         )
         Text(
             modifier = Modifier.padding(bottom = 20.dp).padding(horizontal = 10.dp),
@@ -80,7 +81,8 @@ fun BlockFeedback() {
                 )
             ),
             fontSize = 15.sp,
-            color = Color.White
+            color = Color.White,
+            style = TextStyle(lineHeight = 17.sp)
         )
         ContactsForm()
     }

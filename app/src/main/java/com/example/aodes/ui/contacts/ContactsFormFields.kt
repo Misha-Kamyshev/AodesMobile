@@ -141,7 +141,9 @@ fun AgreementCheckbox(
         Text(
             text = text,
             color = Color.White,
-            modifier = Modifier.padding(top = 12.dp)
+            modifier = Modifier.padding(top = 12.dp),
+            fontSize = 16.sp,
+            style = TextStyle(lineHeight = 18.sp)
         )
     }
 }
