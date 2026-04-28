@@ -42,7 +42,8 @@ fun HeaderBlock(
             text = title,
             color = colorText,
             fontWeight = FontWeight.Bold,
-            fontSize = 30.sp
+            fontSize = 30.sp,
+            lineHeight = 36.sp
         )
     }
 }
