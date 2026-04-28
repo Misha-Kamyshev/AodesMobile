@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.maintenanceTips
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -17,7 +17,9 @@ class FragmentsMaintenanceTips : Fragment() {
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
-                AodesTheme {}
+                AodesTheme {
+                    MaintenanceTipsScreen()
+                }
             }
         }
     }

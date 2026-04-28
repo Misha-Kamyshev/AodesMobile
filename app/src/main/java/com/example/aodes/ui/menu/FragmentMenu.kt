@@ -15,7 +15,7 @@ import com.example.aodes.ui.dealers.FragmentDealers
 import com.example.aodes.ui.parts.FragmentParts
 import com.example.aodes.ui.fragments.FragmentPolicy
 import com.example.aodes.ui.fragments.FragmentWarranty
-import com.example.aodes.ui.fragments.FragmentsMaintenanceTips
+import com.example.aodes.ui.maintenanceTips.FragmentsMaintenanceTips
 import com.example.aodes.ui.news.FragmentNews
 import com.example.aodes.ui.theme.AodesTheme
 
