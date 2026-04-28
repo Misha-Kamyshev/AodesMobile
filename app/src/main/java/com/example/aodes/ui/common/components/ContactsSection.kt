@@ -53,7 +53,7 @@ fun ContactsSection() {
                 containerColor = MaterialTheme.colorScheme.primary
             )
         ) {
-            Row(modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp),
+            Row(modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
                 horizontalArrangement = Arrangement.Center) {
                 Box(
                     modifier = Modifier
