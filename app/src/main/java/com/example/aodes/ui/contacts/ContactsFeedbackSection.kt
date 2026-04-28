@@ -49,7 +49,7 @@ fun BlockFeedback() {
                 .padding(horizontal = 40.dp)
                 .height(200.dp),
             contentScale = ContentScale.Fit,
-            painter = painterResource(R.drawable.letter),
+            painter = painterResource(R.drawable.bg_contacts),
             contentDescription = stringResource(R.string.image_background)
         )
         Text(
