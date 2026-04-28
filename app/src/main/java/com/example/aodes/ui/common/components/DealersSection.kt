@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.ui.theme.DarkBlue
-import com.example.aodes.utils.buildAnnotatedString
+import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun DealerSection() {
@@ -52,7 +52,7 @@ fun DealerSection() {
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = buildAnnotatedString(
+                text = buildAnnotatedText(
                     fullText = "Более 80 диллерских центров MDV",
                     spans = listOf(
                         DataSpanConfigCompose(

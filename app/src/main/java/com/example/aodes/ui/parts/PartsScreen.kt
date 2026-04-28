@@ -46,7 +46,7 @@ import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.data.model.parts.DataPart
 import com.example.aodes.ui.common.components.HeaderBlock
 import com.example.aodes.ui.viewmodel.PartsViewModel
-import com.example.aodes.utils.buildAnnotatedString
+import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
@@ -100,7 +100,7 @@ fun PartsScreen(viewModel: PartsViewModel) {
         ) {
             item {
                 HeaderBlock(
-                    buildAnnotatedString(
+                    buildAnnotatedText(
                         fullText = fullText,
                         spans = listOf(
                             DataSpanConfigCompose(

@@ -35,7 +35,7 @@ import com.example.aodes.BuildConfig
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.data.model.home.DataVideos
-import com.example.aodes.utils.buildAnnotatedString
+import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
@@ -47,7 +47,7 @@ fun VideoSection(items: List<DataVideos>) {
 
     Column(modifier = Modifier.padding(vertical = 30.dp)) {
         Text(
-            text = buildAnnotatedString(
+            text = buildAnnotatedText(
                 fullText = fullText,
                 spans = listOf(
                     DataSpanConfigCompose(

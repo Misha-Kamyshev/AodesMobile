@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.ui.common.components.VideoPlayerView
-import com.example.aodes.utils.buildAnnotatedString
+import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun HeaderHomeScreen() {
@@ -43,7 +43,7 @@ private fun BoxTextView() {
     val start = text.indexOf(highlightText)
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = buildAnnotatedString(
+            text = buildAnnotatedText(
                 text,
                 listOf(
                     DataSpanConfigCompose(

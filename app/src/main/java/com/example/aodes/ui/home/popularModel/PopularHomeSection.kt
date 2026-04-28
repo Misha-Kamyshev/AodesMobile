@@ -33,7 +33,7 @@ import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.ui.common.components.CatalogCard
 import com.example.aodes.ui.common.components.DotsIndicator
-import com.example.aodes.utils.buildAnnotatedString
+import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
@@ -47,7 +47,7 @@ fun PopularSection(items: List<DataCatalog>) {
 
     Column(modifier = Modifier.padding(vertical = 30.dp)) {
         Text(
-            text = buildAnnotatedString(
+            text = buildAnnotatedText(
                 fullText = fullText,
                 spans = listOf(
                     DataSpanConfigCompose(

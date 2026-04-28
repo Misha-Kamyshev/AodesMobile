@@ -5,7 +5,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import com.example.aodes.data.model.DataSpanConfigCompose
 
-fun buildAnnotatedString(
+fun buildAnnotatedText(
     fullText: String,
     spans: List<DataSpanConfigCompose>
 ): AnnotatedString {
