@@ -10,7 +10,7 @@ import androidx.fragment.app.Fragment
 import com.example.aodes.data.sealed.SealedMenuItem
 import com.example.aodes.ui.about.FragmentAbout
 import com.example.aodes.ui.common.navigator.FragmentNavigator
-import com.example.aodes.ui.fragments.FragmentContacts
+import com.example.aodes.ui.contacts.FragmentContacts
 import com.example.aodes.ui.dealers.FragmentDealers
 import com.example.aodes.ui.parts.FragmentParts
 import com.example.aodes.ui.fragments.FragmentPolicy

@@ -1,4 +1,4 @@
-package com.example.aodes.ui.fragments
+package com.example.aodes.ui.contacts
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -17,7 +17,9 @@ class FragmentContacts : Fragment() {
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
-                AodesTheme {}
+                AodesTheme {
+                    ContactsScreen()
+                }
             }
         }
     }
