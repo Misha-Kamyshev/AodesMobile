@@ -51,7 +51,7 @@ fun MaintenanceTipsScreen() {
                     )
                 )
             ).toUpperCase(),
-            painter = painterResource(R.drawable.bg_banner_maintenance_tips),
+            painter = painterResource(R.drawable.bg_banner_tips_warranty),
         )
         BlockMaintenanceTips()
         ContactsSection()
