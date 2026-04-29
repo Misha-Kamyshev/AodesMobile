@@ -3,10 +3,8 @@ package com.example.aodes.ui.maintenanceTips
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -22,16 +20,15 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfigCompose
 import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.HeaderBlock
+import com.example.aodes.ui.common.components.QuotesCard
 import com.example.aodes.utils.buildAnnotatedText
 
-@Preview(showBackground = true)
 @Composable
 fun MaintenanceTipsScreen() {
     val fullText = "Советы по техническому обслуживанию"
@@ -72,24 +69,9 @@ private fun BlockMaintenanceTips() {
             fontSize = 16.sp,
             lineHeight = 18.sp
         )
-        Row(
-            modifier = Modifier.padding(top = 10.dp),
-        ) {
-            Image(
-                modifier = Modifier
-                    .size(30.dp)
-                    .padding(end = 10.dp),
-                painter = painterResource(R.drawable.ic_quotes),
-                contentDescription = null
-            )
-            Text(
-                modifier = Modifier.weight(1f),
-                text = "Однако имейте в виду, что если транспортное средство не используется в течение длительного периода времени, необходимо соблюдать месячные интервалы технического обслуживания.",
-                fontSize = 20.sp,
-                lineHeight = 22.sp,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-        }
+        QuotesCard(
+            text = "Однако имейте в виду, что если транспортное средство не используется в течение длительного периода времени, необходимо соблюдать месячные интервалы технического обслуживания."
+        )
         Image(
             modifier = Modifier
                 .padding(vertical = 20.dp)
