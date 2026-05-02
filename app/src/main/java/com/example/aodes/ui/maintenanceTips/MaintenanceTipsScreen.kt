@@ -76,7 +76,7 @@ private fun BlockMaintenanceTips() {
             modifier = Modifier
                 .padding(vertical = 20.dp)
                 .fillMaxWidth(),
-            painter = painterResource(R.drawable.bg_maintenance_tips),
+            painter = painterResource(R.drawable.bg_tips_warranty),
             contentDescription = stringResource(R.string.image_background),
             contentScale = ContentScale.Crop
         )
