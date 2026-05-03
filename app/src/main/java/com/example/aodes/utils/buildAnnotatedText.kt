@@ -3,11 +3,11 @@ package com.example.aodes.utils
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 
 fun buildAnnotatedText(
     fullText: String,
-    spans: List<DataSpanConfigCompose>
+    spans: List<DataSpanConfig>
 ): AnnotatedString {
     return buildAnnotatedString {
         append(fullText)

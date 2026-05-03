@@ -32,7 +32,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.QuotesCard
 import com.example.aodes.utils.buildAnnotatedText
@@ -71,7 +71,7 @@ private fun HeaderWarranty() {
                 text = buildAnnotatedText(
                     fullText = fullText,
                     spans = listOf(
-                        DataSpanConfigCompose(
+                        DataSpanConfig(
                             start = 0,
                             end = coloredText.length,
                             color = MaterialTheme.colorScheme.primary

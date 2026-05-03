@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
@@ -40,7 +40,7 @@ fun AodesRussiaSection() {
                 text = buildAnnotatedText(
                     fullText = fullText,
                     spans = listOf(
-                        DataSpanConfigCompose(
+                        DataSpanConfig(
                             start = indexStart,
                             end = fullText.length,
                             color = MaterialTheme.colorScheme.primary

@@ -33,7 +33,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.aodes.BuildConfig
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.home.DataVideos
 import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
@@ -50,7 +50,7 @@ fun VideoSection(items: List<DataVideos>) {
             text = buildAnnotatedText(
                 fullText = fullText,
                 spans = listOf(
-                    DataSpanConfigCompose(
+                    DataSpanConfig(
                         start = fullText.length - coloredText.length,
                         end = fullText.length,
                         color = MaterialTheme.colorScheme.primary

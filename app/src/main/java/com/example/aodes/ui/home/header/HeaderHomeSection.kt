@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.common.components.VideoPlayerView
 import com.example.aodes.utils.buildAnnotatedText
 
@@ -46,7 +46,7 @@ private fun BoxTextView() {
             text = buildAnnotatedText(
                 text,
                 listOf(
-                    DataSpanConfigCompose(
+                    DataSpanConfig(
                         start,
                         start + highlightText.length,
                         MaterialTheme.colorScheme.primary

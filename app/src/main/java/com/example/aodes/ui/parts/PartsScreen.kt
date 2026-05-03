@@ -42,7 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.parts.DataPart
 import com.example.aodes.ui.common.components.HeaderBlock
 import com.example.aodes.ui.viewmodel.PartsViewModel
@@ -103,7 +103,7 @@ fun PartsScreen(viewModel: PartsViewModel) {
                     buildAnnotatedText(
                         fullText = fullText,
                         spans = listOf(
-                            DataSpanConfigCompose(
+                            DataSpanConfig(
                                 start = fullText.indexOf("AODES"),
                                 end = fullText.length,
                                 color = MaterialTheme.colorScheme.primary

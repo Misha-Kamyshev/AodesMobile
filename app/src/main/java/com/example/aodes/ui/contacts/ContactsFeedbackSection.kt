@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.theme.DarkBlue
 import com.example.aodes.utils.buildAnnotatedText
 
@@ -57,7 +57,7 @@ fun BlockFeedback() {
             text = buildAnnotatedText(
                 fullText = titleText,
                 spans = listOf(
-                    DataSpanConfigCompose(
+                    DataSpanConfig(
                         start = titleText.indexOf(coloredTitle),
                         end = titleText.length,
                         color = MaterialTheme.colorScheme.primary
@@ -73,7 +73,7 @@ fun BlockFeedback() {
             text = buildAnnotatedText(
                 fullText = descriptionText,
                 spans = listOf(
-                    DataSpanConfigCompose(
+                    DataSpanConfig(
                         start = startIndex,
                         end = startIndex + coloredDescription.length,
                         color = MaterialTheme.colorScheme.primary

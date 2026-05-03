@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
-import com.example.aodes.data.model.DataSpanConfigCompose
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.theme.DarkBlue
 import com.example.aodes.utils.buildAnnotatedText
 
@@ -55,7 +55,7 @@ fun DealerSection() {
                 text = buildAnnotatedText(
                     fullText = "Более 80 диллерских центров MDV",
                     spans = listOf(
-                        DataSpanConfigCompose(
+                        DataSpanConfig(
                             start = 0,
                             end = "Более 80".length,
                             color = MaterialTheme.colorScheme.primary
