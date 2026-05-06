@@ -28,7 +28,7 @@ class FragmentPolicy : Fragment() {
             setContent {
                 val data by viewModel.policyData.observeAsState(null)
                 AodesTheme {
-                    data?.let { PolicyScreen(it.blocks, "редакция от 10.03.2026") }
+                    data?.let { PolicyScreen(it.blocks, it.redaction) }
                 }
             }
         }

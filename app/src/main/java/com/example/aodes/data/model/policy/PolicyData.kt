@@ -1,7 +1,8 @@
 package com.example.aodes.data.model.policy
 
 data class PolicyResponse(
-    val blocks: List<BlockPolicy>
+    val blocks: List<BlockPolicy>,
+    val redaction: String
 )
 
 data class BlockPolicy(
