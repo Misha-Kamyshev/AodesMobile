@@ -15,6 +15,7 @@ import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.policy.BlockPolicy
 import com.example.aodes.ui.common.components.HeaderBlock
+import com.example.aodes.ui.common.components.PolicyBlock
 import com.example.aodes.utils.buildAnnotatedText
 
 @Composable

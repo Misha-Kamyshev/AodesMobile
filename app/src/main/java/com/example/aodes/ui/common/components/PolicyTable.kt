@@ -1,4 +1,4 @@
-package com.example.aodes.ui.policy
+package com.example.aodes.ui.common.components
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -13,6 +13,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.data.model.policy.RowPolicy
@@ -50,7 +51,7 @@ private fun PolicyTable(
     rows: List<List<String>>,
     weights: List<Float>,
     header: List<String>? = null,
-    columnWidth: androidx.compose.ui.unit.Dp? = null
+    columnWidth: Dp? = null
 ) {
     val colorOutline = MaterialTheme.colorScheme.outline
     val tableRows = if (header != null) listOf(header) + rows else rows

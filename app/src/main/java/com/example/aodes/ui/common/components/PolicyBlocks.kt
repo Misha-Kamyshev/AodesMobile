@@ -1,4 +1,4 @@
-package com.example.aodes.ui.policy
+package com.example.aodes.ui.common.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
