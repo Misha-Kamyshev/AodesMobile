@@ -13,7 +13,7 @@ import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.contacts.FragmentContacts
 import com.example.aodes.ui.dealers.FragmentDealers
 import com.example.aodes.ui.parts.FragmentParts
-import com.example.aodes.ui.fragments.FragmentPolicy
+import com.example.aodes.ui.policy.FragmentPolicy
 import com.example.aodes.ui.warranty.FragmentWarranty
 import com.example.aodes.ui.maintenanceTips.FragmentsMaintenanceTips
 import com.example.aodes.ui.news.FragmentNews
