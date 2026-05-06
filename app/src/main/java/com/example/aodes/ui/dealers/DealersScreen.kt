@@ -150,6 +150,16 @@ private fun Search(
 @Composable
 private fun DealerCard(dealer: DataDealers) {
     val context = LocalContext.current
+    val dealerUri = remember(dealer.dealerLink) {
+        dealer.dealerLink?.let { link ->
+            val normalizedLink = if (link.startsWith("http://") || link.startsWith("https://")) {
+                link
+            } else {
+                "https://$link"
+            }
+            normalizedLink.toUri()
+        }
+    }
     Card(
         modifier = Modifier
             .padding(start = 10.dp, end = 10.dp, top = 20.dp)
@@ -236,12 +246,14 @@ private fun DealerCard(dealer: DataDealers) {
                         color = Red,
                         fontSize = 15.sp,
                         modifier = Modifier.clickable {
-                            context.startActivity(
-                                Intent(
-                                    Intent.ACTION_VIEW,
-                                    "http://${dealer.dealerLink}".toUri()
+                            dealerUri?.let {
+                                context.startActivity(
+                                    Intent(
+                                        Intent.ACTION_VIEW,
+                                        it
+                                    )
                                 )
-                            )
+                            }
                         }
                     )
                 }
