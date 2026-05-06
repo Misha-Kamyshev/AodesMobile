@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +66,7 @@ fun DealersScreen(data: List<DataDealersRegion>) {
     ) {
         item(key = "header") {
             HeaderBlock(
-                title = AnnotatedString("Список дилеров".uppercase()),
+                title = AnnotatedString(stringResource(R.string.dealers_title_header)),
                 painter = painterResource(R.drawable.bg_banner_dealers),
                 colorText = MaterialTheme.colorScheme.primary
             )

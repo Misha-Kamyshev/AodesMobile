@@ -34,9 +34,12 @@ import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.ui.common.components.ContactsSection
+import com.example.aodes.ui.common.components.HeaderBlock
 import com.example.aodes.ui.common.components.QuotesCard
 import com.example.aodes.utils.buildAnnotatedText
 
+
+// TODO Переделать
 @Composable
 fun WarrantyScreen() {
     Column(
@@ -52,51 +55,28 @@ fun WarrantyScreen() {
 
 @Composable
 private fun HeaderWarranty() {
-    val fullText = "Сервис и гарантии"
-    val coloredText = "Сервис"
+    val fullText = stringResource(R.string.warranty_title_header)
+    val coloredText = stringResource(R.string.warranty_colored_header)
 
-    Box(modifier = Modifier.fillMaxWidth()) {
-        Image(
-            modifier = Modifier.fillMaxWidth(),
-            painter = painterResource(R.drawable.bg_banner_about),
-            contentDescription = null,
-            contentScale = ContentScale.Crop
-        )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter),
-        ) {
-            Text(
-                text = buildAnnotatedText(
-                    fullText = fullText,
-                    spans = listOf(
-                        DataSpanConfig(
-                            start = 0,
-                            end = coloredText.length,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    )
-                ),
-                color = Color.White,
-                fontSize = 30.sp,
-                fontWeight = FontWeight.Bold,
-                lineHeight = 36.sp,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 80.dp, bottom = 10.dp)
+    HeaderBlock(
+        title = buildAnnotatedText(
+            fullText = fullText,
+            spans = listOf(
+                DataSpanConfig(
+                    start = 0,
+                    end = coloredText.length,
+                    color = MaterialTheme.colorScheme.primary
+                )
             )
-            Text(
-                text = "Техника AODES производится на современном, высокотехнологичном предприятии, имеющем между\u00ADнародную сертификацию. Достойное качество, широкая дилерская сеть и налаженная схема обеспечения запасными частями позволили, при условии соблюдения вами условий, изложенных в Руководстве пользователя и сервисной книжке, установить на всю продаваемую технику гарантийный срок 2 года или 5000 км пробега, если иное не предусмотрено договором купли-продажи.",
-                modifier = Modifier
-                    .padding(bottom = 20.dp)
-                    .padding(horizontal = 16.dp),
-                fontSize = 16.sp,
-                lineHeight = 18.sp,
-                color = Color.White
-            )
-        }
-    }
+        ),
+        description = stringResource(R.string.warranty_description_header),
+        painter = painterResource(R.drawable.bg_banner_about),
+        modifierTitle = Modifier
+            .fillMaxWidth()
+            .padding(end = 80.dp, bottom = 10.dp),
+        modifierDescription = Modifier.fillMaxWidth(),
+        paddingBottom = 20.dp
+    )
 }
 
 @Composable

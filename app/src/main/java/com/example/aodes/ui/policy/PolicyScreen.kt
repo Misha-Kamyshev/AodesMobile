@@ -40,7 +40,9 @@ fun PolicyScreen(data: List<BlockPolicy>, datePolicy: String) {
                 ),
                 description = datePolicy,
                 painter = painterResource(R.drawable.bg_banner_contacts),
-                modifier = Modifier.padding(bottom = 30.dp)
+                modifier = Modifier.padding(bottom = 30.dp),
+                modifierTitle = Modifier.padding(bottom = 10.dp),
+                modifierDescription = Modifier.padding(end = 20.dp)
             )
         }
         items(data) { block ->

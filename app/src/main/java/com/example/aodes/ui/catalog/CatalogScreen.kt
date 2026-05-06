@@ -25,7 +25,7 @@ fun CatalogScreen(title: String, data: List<DataCatalog>) {
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             HeaderBlock(
-                title = AnnotatedString(title.uppercase()),
+                title = AnnotatedString(title),
                 painter = painterResource(R.drawable.bg_banner_catalog),
                 colorText = MaterialTheme.colorScheme.primary
             )

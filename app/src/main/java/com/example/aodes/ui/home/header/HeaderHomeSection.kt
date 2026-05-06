@@ -27,7 +27,7 @@ import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun HeaderHomeScreen() {
-    Box (modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
+    Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         VideoPlayerView(
             Modifier
                 .height(700.dp)
@@ -38,18 +38,19 @@ fun HeaderHomeScreen() {
 
 @Composable
 private fun BoxTextView() {
-    val text = stringResource(R.string.header_title)
-    val highlightText = "ДИСТРИБЬЮТОР AODES"
-    val start = text.indexOf(highlightText)
+    val fullText = stringResource(R.string.home_title_header)
+    val coloredText = stringResource(R.string.home_colored_header)
+    val start = fullText.indexOf(coloredText)
+
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = buildAnnotatedText(
-                text,
-                listOf(
+                fullText = fullText,
+                spans = listOf(
                     DataSpanConfig(
-                        start,
-                        start + highlightText.length,
-                        MaterialTheme.colorScheme.primary
+                        start = start,
+                        end = start + coloredText.length,
+                        color = MaterialTheme.colorScheme.primary
                     )
                 )
             ),
@@ -64,7 +65,7 @@ private fun BoxTextView() {
             )
         )
         Text(
-            text = stringResource(R.string.text_home_header),
+            text = stringResource(R.string.home_description_header),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 16.dp, top = 16.dp, end = 16.dp),

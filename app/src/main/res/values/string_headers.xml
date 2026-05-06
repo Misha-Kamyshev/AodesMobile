@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_header_policy">Политика в отношении обработки персональных данных</string>
-    <string name="colored_header_policy">персональных данных</string>
+    <string name="home_title_header">ОФИЦИАЛЬНЫЙ ДИСТРИБЬЮТОР AODES В РОССИИ</string>
+    <string name="home_colored_header">ДИСТРИБЬЮТОР AODES</string>
+    <string name="home_description_header">Универсальная техника в богатой комплектации от проверенного
+        поставщика MDV Group. Квадроциклы, мотовездеходы и снегоходы AODES для настоящих ценителей
+        активного отдыха. Выбирайте модель под свои задачи и в путь!
+    </string>
+
+    <string name="news_title_header">Новости</string>
+
+    <string name="about_title_header">История бренда AODES</string>
+    <string name="about_colored_header">AODES</string>
+    <string name="about_description_header">Вдохновленный мировым опытом, с 30-ти летней историей производства продукции для активного отдыха, бренд AODES представляет собой мультикультурный феномен инноваций и качества.</string>
+
+    <string name="dealers_title_header">Список дилеров</string>
+
+    <string name="parts_title_header">Запчасти AODES</string>
+    <string name="parts_colored_header">AODES</string>
+
+    <string name="contacts_title_header">Контакты</string>
+    <string name="contacts_description_header">Компания «МДВ Групп» — официальный Дистрибьютор AODES в Северо-Западном, Уральском, Сибирском и Дальневосточном федеральных округах.</string>
+
+    <string name="maintenance_tips_title_header">Советы по техническому обслуживанию</string>
+    <string name="maintenance_tips_colored_header">Советы</string>
+
+    <string name="warranty_title_header">Сервис и гарантии</string>
+    <string name="warranty_colored_header">Сервис</string>
+    <string name="warranty_description_header">Техника AODES производится на современном, высокотехнологичном предприятии, имеющем между-народную сертификацию. Достойное качество, широкая дилерская сеть и налаженная схема обеспечения запасными частями позволили, при условии соблюдения вами условий, изложенных в Руководстве пользователя и сервисной книжке, установить на всю продаваемую технику гарантийный срок 2 года или 5000 км пробега, если иное не предусмотрено договором купли-продажи.</string>
+
     <string name="policy_title_header">Политика в отношении обработки персональных данных</string>
     <string name="policy_colored_header">персональных данных</string>
 </resources>

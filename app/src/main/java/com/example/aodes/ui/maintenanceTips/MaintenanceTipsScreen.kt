@@ -31,8 +31,9 @@ import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun MaintenanceTipsScreen() {
-    val fullText = "Советы по техническому обслуживанию"
-    val coloredText = "Советы"
+    val fullText = stringResource(R.string.maintenance_tips_title_header)
+    val coloredText = stringResource(R.string.maintenance_tips_colored_header)
+
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
@@ -47,7 +48,7 @@ fun MaintenanceTipsScreen() {
                         color = MaterialTheme.colorScheme.primary
                     )
                 )
-            ).toUpperCase(),
+            ),
             painter = painterResource(R.drawable.bg_banner_tips_warranty),
         )
         BlockMaintenanceTips()
