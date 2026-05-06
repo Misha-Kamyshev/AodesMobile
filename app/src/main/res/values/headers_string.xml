@@ -41,4 +41,7 @@
 
     <string name="privacy_title_header">Политика в отношении обработки персональных данных</string>
     <string name="privacy_colored_header">персональных данных</string>
+
+    <string name="agreement_title_header">Согласие на обработку персональных данных</string>
+    <string name="agreement_colored_header">персональных данных</string>
 </resources>
