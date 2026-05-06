@@ -85,6 +85,6 @@
     <string name="contacts_buttons_title">Присоединяйтесь к AODES!</string>
     <string name="contacts_buttons_description">Получайте новости, акции и скидки в удобном для вас виде в любимых социальных сетях</string>
     <string name="contacts_buttons_vk">Группа в ВК</string>
-    <string name="contacts_buttons_telegram">Канал в Телеграмм</string>
+    <string name="contacts_buttons_telegram">Канал в Телеграм</string>
     <string name="contacts_buttons_youtube">Канал в Ютуб</string>
 </resources>
