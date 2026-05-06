@@ -8,7 +8,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -21,8 +20,8 @@ import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun PolicyScreen(data: List<BlockPolicy>, datePolicy: String) {
-    val fullText = stringResource(R.string.title_header_policy)
-    val coloredText = stringResource(R.string.colored_header_policy)
+    val fullText = stringResource(R.string.policy_title_header)
+    val coloredText = stringResource(R.string.policy_colored_header)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize()
