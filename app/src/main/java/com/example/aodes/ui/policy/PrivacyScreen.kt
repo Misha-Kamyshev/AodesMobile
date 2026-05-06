@@ -14,7 +14,6 @@ import androidx.compose.ui.unit.dp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.policy.BlockPolicy
-import com.example.aodes.data.model.policy.BlockTypes
 import com.example.aodes.ui.common.components.HeaderBlock
 import com.example.aodes.utils.buildAnnotatedText
 
@@ -49,37 +48,7 @@ fun PolicyScreen(data: List<BlockPolicy>, datePolicy: String) {
             Column(
                 modifier = Modifier.padding(horizontal = 10.dp)
             ) {
-                when (block.type) {
-                    BlockTypes.OPERATOR ->
-                        OperatorBlock(
-                            block.title.orEmpty(),
-                            block.text.orEmpty()
-                        )
-
-                    BlockTypes.MAIN_TITLE ->
-                        MainTitleBlock(block.text.orEmpty())
-
-                    BlockTypes.TITLE ->
-                        TitleBlock(block.text.orEmpty())
-
-                    BlockTypes.SUBTITLE ->
-                        SubtitleBlock(block.text.orEmpty())
-
-                    BlockTypes.TEXT ->
-                        TextBlock(block.items.orEmpty())
-
-                    BlockTypes.BULLETS ->
-                        BulletedBlock(block.items.orEmpty())
-
-                    BlockTypes.KEY_VALUE ->
-                        KeyValueTableBlock(block.rows.orEmpty())
-
-                    BlockTypes.TABLE ->
-                        TableBlock(
-                            header = block.header.orEmpty(),
-                            rows = block.rows.orEmpty()
-                        )
-                }
+                PolicyBlock(block)
             }
         }
     }
