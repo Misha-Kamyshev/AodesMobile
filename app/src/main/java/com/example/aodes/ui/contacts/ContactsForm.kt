@@ -9,63 +9,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import com.example.aodes.R
 
 @Composable
 fun ContactsForm() {
-    val listItemsQuestion = listOf(
-        "Стать дилером",
-        "Обратная связь по работе дилера",
-        "Сотрудничество",
-        "Купить технику",
-        "Другой вопрос"
-    )
-    val listItemsRegion = listOf(
-        "Выберите ваш регион",
-        "Республика Алтай",
-        "Алтайский край",
-        "Амурская область",
-        "Архангельская область",
-        "Республика Бурятия",
-        "Вологодская область",
-        "Еврейская автономная область",
-        "Забайкальский край",
-        "Иркутская область",
-        "Калининградская область",
-        "Камчатский край",
-        "Республика Карелия",
-        "Кемеровская область — Кузбасс",
-        "Республика Коми",
-        "Красноярский край",
-        "Курганская область",
-        "Ленинградская область",
-        "Магаданская область",
-        "Мурманская область",
-        "Ненецкий автономный округ",
-        "Новгородская область",
-        "Новосибирская область",
-        "Омская область",
-        "Приморский край",
-        "Псковская область",
-        "Санкт-Петербург",
-        "Сахалинская область",
-        "Свердловская область",
-        "Томская область",
-        "Республика Тыва",
-        "Тюменская область",
-        "Хабаровский край",
-        "Республика Хакасия",
-        "Ханты-Мансийский автономный округ — Югра",
-        "Челябинская область",
-        "Чукотский автономный округ",
-        "Республика Саха (Якутия)",
-        "Ямало-Ненецкий автономный округ"
-    )
+    val listItemsQuestion = stringArrayResource(R.array.contacts_form_question_items).toList()
+    val listItemsRegion = stringArrayResource(R.array.contacts_form_region_items).toList()
 
     var selectedQuestion by remember { mutableStateOf<String?>(null) }
     var selectedRegion by remember { mutableStateOf<String?>(null) }
@@ -74,7 +31,7 @@ fun ContactsForm() {
     val stateFIO = rememberTextFieldState()
     val statePhone = rememberTextFieldState()
     val stateEmail = rememberTextFieldState()
-    val stateText = rememberTextFieldState()
+    val stateAppeal = rememberTextFieldState()
 
     var stateCheckedOne by remember { mutableStateOf(false) }
     var stateCheckedTwo by remember { mutableStateOf(false) }
@@ -83,7 +40,7 @@ fun ContactsForm() {
     val textFIO = stateFIO.text.toString()
     val textPhone = statePhone.text.toString()
     val textEmail = stateEmail.text.toString()
-    val textText = stateText.text.toString()
+    val textAppeal = stateAppeal.text.toString()
 
     val textCheckedOne = buildAnnotatedString {
         withLink(
@@ -97,13 +54,13 @@ fun ContactsForm() {
                 linkInteractionListener = null
             )
         ) {
-            append("Я даю свое согласие на обработку персональных данных ")
+            append(stringResource(R.string.contacts_form_text_1_link))
         }
-        append("в соответствии с политикой в отношении обработки персональных данных*")
+        append(stringResource(R.string.contacts_form_text_1_end))
     }
 
     val textCheckedTwo = buildAnnotatedString {
-        append("Нажимая кнопку «Отправить», я даю свое согласие на обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 года №152-ФЗ «О персональных данных» на условиях и для целей, определенных ")
+        append(stringResource(R.string.contacts_form_text_2_start))
         withLink(
             LinkAnnotation.Clickable(
                 tag = "companyPolicy",
@@ -115,14 +72,14 @@ fun ContactsForm() {
                 linkInteractionListener = null
             )
         ) {
-            append("в политике компании в отношении обработки персональных данных*")
+            append(stringResource(R.string.contacts_form_text_2_link))
         }
     }
 
     Dropdown(
         items = listItemsQuestion,
         selectedItem = selectedQuestion,
-        placeholder = "Тип вопроса",
+        placeholder = stringResource(R.string.contacts_form_placeholder_items_question),
         onItemSelected = { selectedQuestion = it },
         modifier = Modifier
             .padding(bottom = 10.dp)
@@ -131,7 +88,7 @@ fun ContactsForm() {
     Dropdown(
         items = listItemsRegion,
         selectedItem = selectedRegion,
-        placeholder = "Выберите ваш регион",
+        placeholder = stringResource(R.string.contacts_form_placeholder_items_region),
         onItemSelected = { selectedRegion = it },
         modifier = Modifier
             .padding(bottom = 10.dp)
@@ -140,7 +97,7 @@ fun ContactsForm() {
     TextInput(
         isEmpty = textCity.isEmpty(),
         state = stateCity,
-        placeholder = "Ваш город*",
+        placeholder = stringResource(R.string.contacts_form_placeholder_city),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -148,7 +105,7 @@ fun ContactsForm() {
     TextInput(
         isEmpty = textFIO.isEmpty(),
         state = stateFIO,
-        placeholder = "Ваше ФИО*",
+        placeholder = stringResource(R.string.contacts_form_placeholder_fio),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -156,7 +113,7 @@ fun ContactsForm() {
     TextInput(
         isEmpty = textPhone.isEmpty(),
         state = statePhone,
-        placeholder = "Ваш телефон*",
+        placeholder = stringResource(R.string.contacts_form_placeholder_phone),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -164,15 +121,15 @@ fun ContactsForm() {
     TextInput(
         isEmpty = textEmail.isEmpty(),
         state = stateEmail,
-        placeholder = "Ваш E-mail*",
+        placeholder = stringResource(R.string.contacts_form_placeholder_e_mail),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
     )
     TextInput(
-        isEmpty = textText.isEmpty(),
-        state = stateText,
-        placeholder = "Текст обращения*",
+        isEmpty = textAppeal.isEmpty(),
+        state = stateAppeal,
+        placeholder = stringResource(R.string.contacts_form_placeholder_appeal),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)

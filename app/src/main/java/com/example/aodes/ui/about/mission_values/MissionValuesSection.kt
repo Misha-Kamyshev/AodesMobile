@@ -27,7 +27,7 @@ import com.example.aodes.utils.buildAnnotatedText
 @Composable
 fun MissionValuesSection() {
     val fullText = stringResource(R.string.about_mission_values_text_1)
-    val coloredText = "создавать и совершенствовать товары для активного отдыха"
+    val coloredText = stringResource(R.string.about_mission_values_text_1_colored)
     val indexStart = fullText.indexOf(coloredText)
 
     Box(

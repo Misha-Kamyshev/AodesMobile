@@ -27,13 +27,11 @@ import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun BlockFeedback() {
-    val titleText = "Обратная связь"
-    val coloredTitle = "связь"
+    val titleText = stringResource(R.string.contacts_feedback_title)
+    val coloredTitle = stringResource(R.string.contacts_feedback_title_colored)
 
-    val descriptionText = "Команда AODES MDV готова ответить на любые ваши вопросы о " +
-            "поставляемой продукции или сотрудничестве.\n" +
-            "Мы рассмотрим обращение и свяжемся с вами в кратчайшие сроки."
-    val coloredDescription = "AODES MDV"
+    val descriptionText = stringResource(R.string.contacts_feedback_description)
+    val coloredDescription = stringResource(R.string.contacts_feedback_description_colored)
     val startIndex = descriptionText.indexOf(coloredDescription)
 
     Column(

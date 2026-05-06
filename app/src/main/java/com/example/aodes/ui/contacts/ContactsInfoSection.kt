@@ -27,37 +27,37 @@ import com.example.aodes.R
 fun BlockContacts() {
     Text(
         modifier = Modifier.padding(bottom = 8.dp),
-        text = "Юр. адрес",
+        text = stringResource(R.string.contacts_info_legal_address_title),
         fontSize = 12.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Text(
         modifier = Modifier.padding(bottom = 20.dp),
-        text = "115184, Россия, г. Москва, вн.тер.г. Муниципальный округ Замоскворечье, ул. Малая Ордынка, д. 27/5-3 стр. 1, помещ. 1/1",
+        text = stringResource(R.string.contacts_info_legal_address_value),
         color = MaterialTheme.colorScheme.onBackground,
         fontSize = 16.sp,
         style = TextStyle(lineHeight = 18.sp)
     )
     Text(
         modifier = Modifier.padding(bottom = 8.dp),
-        text = "E-mail",
+        text = stringResource(R.string.contacts_info_email_title),
         fontSize = 12.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Text(
         modifier = Modifier.padding(bottom = 20.dp),
-        text = "info@aodes-mdv.ru",
+        text = stringResource(R.string.contacts_info_email_value),
         color = MaterialTheme.colorScheme.onBackground
     )
     Text(
         modifier = Modifier.padding(bottom = 8.dp),
-        text = "Режим работы:",
+        text = stringResource(R.string.contacts_info_work_schedule_title),
         fontSize = 12.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Text(
         modifier = Modifier.padding(bottom = 30.dp),
-        text = "пн—пт: с 9:00 до 18:00",
+        text = stringResource(R.string.contacts_info_work_schedule_value),
         color = MaterialTheme.colorScheme.onBackground
     )
 }
@@ -67,14 +67,14 @@ fun BlockContacts() {
 fun ButtonsContacts() {
     Text(
         modifier = Modifier.padding(bottom = 4.dp),
-        text = "Присоединяйтесь к AODES!",
+        text = stringResource(R.string.contacts_buttons_title),
         fontSize = 16.sp,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onBackground
     )
     Text(
         modifier = Modifier.padding(bottom = 4.dp),
-        text = "Получайте новости, акции и скидки в удобном для вас виде в любимых социальных сетях",
+        text = stringResource(R.string.contacts_buttons_description),
         fontSize = 15.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         style = TextStyle(lineHeight = 17.sp)
@@ -100,7 +100,7 @@ fun ButtonsContacts() {
                 tint = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Группа в ВК"
+                text = stringResource(R.string.contacts_buttons_vk)
             )
         }
     }
@@ -125,7 +125,7 @@ fun ButtonsContacts() {
                 tint = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Канал в Телеграмм"
+                text = stringResource(R.string.contacts_buttons_telegram)
             )
         }
     }
@@ -150,7 +150,7 @@ fun ButtonsContacts() {
                 tint = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Канал в Ютуб"
+                text = stringResource(R.string.contacts_buttons_youtube)
             )
         }
     }

@@ -28,8 +28,7 @@ import com.example.aodes.utils.buildAnnotatedText
 @Composable
 fun BrandHistorySection() {
     val fullText = stringResource(R.string.about_brand_description)
-    val coloredText =
-        "Бренд сочетает в себе многолетний опыт разработок с современными технологиями и безупречным качеством"
+    val coloredText = stringResource(R.string.about_brand_description_colored)
     val startIndex = fullText.indexOf(coloredText)
 
     Box(

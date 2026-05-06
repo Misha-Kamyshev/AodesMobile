@@ -43,7 +43,7 @@ fun VideoSection(items: List<DataVideos>) {
     val pagerState = rememberPagerState(pageCount = { items.size })
     val scope = rememberCoroutineScope()
     val fullText = stringResource(R.string.static_text_videos)
-    val coloredText = "в деле"
+    val coloredText = stringResource(R.string.static_text_videos_colored)
 
     Column(modifier = Modifier.padding(vertical = 30.dp)) {
         Text(
@@ -51,7 +51,7 @@ fun VideoSection(items: List<DataVideos>) {
                 fullText = fullText,
                 spans = listOf(
                     DataSpanConfig(
-                        start = fullText.length - coloredText.length,
+                        start = fullText.indexOf(coloredText),
                         end = fullText.length,
                         color = MaterialTheme.colorScheme.primary
                     )

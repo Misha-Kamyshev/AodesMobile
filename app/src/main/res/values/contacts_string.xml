@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="contacts_form_question_items">
+        <item>Стать дилером</item>
+        <item>Обратная связь по работе дилера</item>
+        <item>Сотрудничество</item>
+        <item>Купить технику</item>
+        <item>Другой вопрос</item>
+    </string-array>
+
+    <string-array name="contacts_form_region_items">
+        <item>Выберите ваш регион</item>
+        <item>Республика Алтай</item>
+        <item>Алтайский край</item>
+        <item>Амурская область</item>
+        <item>Архангельская область</item>
+        <item>Республика Бурятия</item>
+        <item>Вологодская область</item>
+        <item>Еврейская автономная область</item>
+        <item>Забайкальский край</item>
+        <item>Иркутская область</item>
+        <item>Калининградская область</item>
+        <item>Камчатский край</item>
+        <item>Республика Карелия</item>
+        <item>Кемеровская область — Кузбасс</item>
+        <item>Республика Коми</item>
+        <item>Красноярский край</item>
+        <item>Курганская область</item>
+        <item>Ленинградская область</item>
+        <item>Магаданская область</item>
+        <item>Мурманская область</item>
+        <item>Ненецкий автономный округ</item>
+        <item>Новгородская область</item>
+        <item>Новосибирская область</item>
+        <item>Омская область</item>
+        <item>Приморский край</item>
+        <item>Псковская область</item>
+        <item>Санкт-Петербург</item>
+        <item>Сахалинская область</item>
+        <item>Свердловская область</item>
+        <item>Томская область</item>
+        <item>Республика Тыва</item>
+        <item>Тюменская область</item>
+        <item>Хабаровский край</item>
+        <item>Республика Хакасия</item>
+        <item>Ханты-Мансийский автономный округ — Югра</item>
+        <item>Челябинская область</item>
+        <item>Чукотский автономный округ</item>
+        <item>Республика Саха (Якутия)</item>
+        <item>Ямало-Ненецкий автономный округ</item>
+    </string-array>
+
+    <string name="contacts_form_placeholder_items_question">Тип вопроса</string>
+    <string name="contacts_form_placeholder_items_region">Выберите ваш регион</string>
+    <string name="contacts_form_placeholder_city">Ваш город*</string>
+    <string name="contacts_form_placeholder_fio">Ваше ФИО*</string>
+    <string name="contacts_form_placeholder_phone">Ваш телефон*</string>
+    <string name="contacts_form_placeholder_e_mail">Ваш E-mail*</string>
+    <string name="contacts_form_placeholder_appeal">Текст обращения*</string>
+
+    <string name="contacts_form_text_1_link">Я даю свое согласие на обработку персональных данных </string>
+    <string name="contacts_form_text_1_end">в соответствии с политикой в отношении обработки персональных данных*</string>
+    <string name="contacts_form_text_2_start">Нажимая кнопку «Отправить», я даю свое согласие на
+        обработку моих персональных данных в соответствии с Федеральным законом от 27.07.2006 года
+        №152-ФЗ «О персональных данных» на условиях и для целей, определенных
+    </string>
+    <string name="contacts_form_text_2_link">в политике компании в отношении обработки персональных данных*</string>
+
+    <string name="contacts_feedback_title">Обратная связь</string>
+    <string name="contacts_feedback_title_colored">связь</string>
+    <string name="contacts_feedback_description">Команда AODES MDV готова ответить на любые ваши
+        вопросы о поставляемой продукции или сотрудничестве.\nМы рассмотрим обращение и свяжемся с
+        вами в кратчайшие сроки.
+    </string>
+    <string name="contacts_feedback_description_colored">AODES MDV</string>
+
+    <string name="contacts_info_legal_address_title">Юр. адрес</string>
+    <string name="contacts_info_legal_address_value">115184, Россия, г. Москва, вн.тер.г. Муниципальный округ Замоскворечье, ул. Малая Ордынка, д. 27/5-3 стр. 1, помещ. 1/1</string>
+    <string name="contacts_info_email_title">E-mail</string>
+    <string name="contacts_info_email_value">info@aodes-mdv.ru</string>
+    <string name="contacts_info_work_schedule_title">Режим работы:</string>
+    <string name="contacts_info_work_schedule_value">пн—пт: с 9:00 до 18:00</string>
+
+    <string name="contacts_buttons_title">Присоединяйтесь к AODES!</string>
+    <string name="contacts_buttons_description">Получайте новости, акции и скидки в удобном для вас виде в любимых социальных сетях</string>
+    <string name="contacts_buttons_vk">Группа в ВК</string>
+    <string name="contacts_buttons_telegram">Канал в Телеграмм</string>
+    <string name="contacts_buttons_youtube">Канал в Ютуб</string>
+</resources>

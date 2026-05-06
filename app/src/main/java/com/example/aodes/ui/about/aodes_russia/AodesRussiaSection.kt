@@ -23,7 +23,7 @@ import com.example.aodes.utils.buildAnnotatedText
 @Composable
 fun AodesRussiaSection() {
     val fullText = stringResource(R.string.about_aodes_russia_title)
-    val coloredText = "В РОССИИ"
+    val coloredText = stringResource(R.string.about_aodes_russia_title_colored)
     val indexStart = fullText.indexOf(coloredText)
 
     Box(

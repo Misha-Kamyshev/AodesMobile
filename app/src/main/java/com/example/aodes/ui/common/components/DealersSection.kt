@@ -45,7 +45,7 @@ fun DealerSection() {
                 .padding(horizontal = 16.dp, vertical = 50.dp)
         ) {
             Text(
-                text = "Дилерская сеть AODES:",
+                text = stringResource(R.string.dealers_section_title_1),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 10.dp),
@@ -53,11 +53,11 @@ fun DealerSection() {
             )
             Text(
                 text = buildAnnotatedText(
-                    fullText = "Более 80 диллерских центров MDV",
+                    fullText = stringResource(R.string.dealers_section_title_2),
                     spans = listOf(
                         DataSpanConfig(
                             start = 0,
-                            end = "Более 80".length,
+                            end = stringResource(R.string.dealers_section_title_2_colored).length,
                             color = MaterialTheme.colorScheme.primary
                         )
                     )
@@ -71,14 +71,14 @@ fun DealerSection() {
                 )
             )
             Text(
-                text = "AODES — 86 дилеров в 52 городах",
+                text = stringResource(R.string.dealers_section_title_3),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 20.dp),
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = "Абакан(1), Архангельск(2), Барнаул(3), Белово(1), Бийск(1), Великий Новгород(1), Владивосток(1), Вологда(3), Екатеринбург(5), Иркутск(2), Калининград(1), Кемерово(2), Комсомольск-на-Амуре(1), Котлас(1), Красное поле(1), Красноярск(3), Магадан(2), Магнитогорск(1), Мурманск(1), Нарьян-Мар(1), Нижневартовск(1), Нижний Тагил(1), Новокузнецк(2), Новосибирск(6), Новый Уренгой(1), Ноябрьск(1), Омск(1), Омский район(1), Онега(1), Петрозаводск(1), Петропавловск-Камчатский(2), Плесецк(1), Псковская область(1), Салехард(1), Санкт-Петербург(4), Северодвинск(3), Сургут(3), Сыктывкар(1), Тихвин(1), Тобольск(1), Томск(1), Тюмень(3), Улан-Удэ(3), Хабаровск(1), Ханты-Мансийск(1), Челябинск(2), Череповец(2), Чита(1), Южно-Сахалинск(1), Якутск(1), г. Горно-Алтайск(1), с. Калинино(1).",
+                text = stringResource(R.string.dealers_section_description),
                 style = TextStyle(
                     fontSize = 13.sp,
                     lineHeight = 15.sp,
@@ -94,7 +94,7 @@ fun DealerSection() {
                 )
             ) {
                 Text(
-                    text = "Найти дилера",
+                    text = stringResource(R.string.dealers_section_button),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
@@ -148,7 +148,7 @@ private fun DealerCard(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Станьте диллером AODES уже сегодня",
+                        text = stringResource(R.string.dealers_section_card_title),
                         modifier = Modifier.padding(horizontal = 25.dp),
                         color = Color.White,
                         fontSize = 24.sp,
@@ -159,7 +159,7 @@ private fun DealerCard(
                     Spacer(modifier = Modifier.height(20.dp))
 
                     Text(
-                        text = "Заполните короткую анкету на предоставление дилерства",
+                        text = stringResource(R.string.dealers_section_card_description),
                         modifier = Modifier.padding(horizontal = 14.dp),
                         color = Color.White,
                         fontSize = 16.sp,
@@ -177,7 +177,10 @@ private fun DealerCard(
                         ),
                         shape = RoundedCornerShape(100.dp)
                     ) {
-                        Text(text = "Стать дилером", modifier = Modifier.padding(vertical = 6.dp))
+                        Text(
+                            text = stringResource(R.string.dealers_section_card_button),
+                            modifier = Modifier.padding(vertical = 6.dp)
+                        )
                     }
                 }
             }
