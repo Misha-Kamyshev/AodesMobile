@@ -4,6 +4,6 @@ import com.example.aodes.data.model.policy.PolicyResponse
 import retrofit2.http.GET
 
 interface PolicyApi {
-    @GET("static_files/policy")
-    suspend fun getPolicy(): PolicyResponse
+    @GET("static_files/privacy")
+    suspend fun getPrivacy(): PolicyResponse
 }

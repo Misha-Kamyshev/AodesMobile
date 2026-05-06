@@ -11,10 +11,10 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.ui.theme.AodesTheme
-import com.example.aodes.ui.viewmodel.PolicyViewModel
+import com.example.aodes.ui.viewmodel.PrivacyViewModel
 
-class FragmentPolicy : Fragment() {
-    private val viewModel: PolicyViewModel by activityViewModels()
+class FragmentPrivacy : Fragment() {
+    private val viewModel: PrivacyViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -26,7 +26,7 @@ class FragmentPolicy : Fragment() {
 
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val data by viewModel.policyData.observeAsState(null)
+                val data by viewModel.privacyData.observeAsState(null)
                 AodesTheme {
                     data?.let { PolicyScreen(it.blocks, it.redaction) }
                 }

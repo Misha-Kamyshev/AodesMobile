@@ -20,8 +20,8 @@ import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun PolicyScreen(data: List<BlockPolicy>, datePolicy: String) {
-    val fullText = stringResource(R.string.policy_title_header)
-    val coloredText = stringResource(R.string.policy_colored_header)
+    val fullText = stringResource(R.string.privacy_title_header)
+    val coloredText = stringResource(R.string.privacy_colored_header)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize()

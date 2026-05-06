@@ -8,20 +8,20 @@ import com.example.aodes.data.api.ApiClient
 import com.example.aodes.data.model.policy.PolicyResponse
 import kotlinx.coroutines.launch
 
-class PolicyViewModel : ViewModel() {
-    private val _policyData = MutableLiveData<PolicyResponse>()
-    val policyData: LiveData<PolicyResponse> = _policyData
+class PrivacyViewModel : ViewModel() {
+    private val _privacyData = MutableLiveData<PolicyResponse>()
+    val privacyData: LiveData<PolicyResponse> = _privacyData
 
     fun loadData() {
-        if (_policyData.value != null) return
+        if (_privacyData.value != null) return
 
         viewModelScope.launch {
             val policyList = runCatching {
-                ApiClient.apiPolicy.getPolicy()
+                ApiClient.apiPolicy.getPrivacy()
             }.getOrNull()
 
             policyList?.let {
-                _policyData.value = it
+                _privacyData.value = it
             }
         }
     }
