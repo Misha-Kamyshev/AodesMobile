@@ -6,6 +6,8 @@
         поставщика MDV Group. Квадроциклы, мотовездеходы и снегоходы AODES для настоящих ценителей
         активного отдыха. Выбирайте модель под свои задачи и в путь!
     </string>
+    <string name="button_catalog">Каталог  ></string>
+    <string name="button_search_dealer">Найти дилера  ></string>
 
     <string name="news_title_header">Новости</string>
 
@@ -14,12 +16,21 @@
     <string name="about_description_header">Вдохновленный мировым опытом, с 30-ти летней историей производства продукции для активного отдыха, бренд AODES представляет собой мультикультурный феномен инноваций и качества.</string>
 
     <string name="dealers_title_header">Список дилеров</string>
+    <string name="dealers_search_placeholder">Поиск</string>
 
     <string name="parts_title_header">Запчасти AODES</string>
     <string name="parts_colored_header">AODES</string>
 
     <string name="contacts_title_header">Контакты</string>
     <string name="contacts_description_header">Компания «МДВ Групп» — официальный Дистрибьютор AODES в Северо-Западном, Уральском, Сибирском и Дальневосточном федеральных округах.</string>
+    <string name="contacts_join">ПРИСОЕДИНЯЙСЯ К AODES</string>
+    <string name="policy">
+        Размещенная в приложении информация носит информационный характер. Не оферта. Производитель
+        оставляет за собой право вносить изменения в комплектацию, изменять технические
+        характеристики и стоимость безпредварительного уведомления со своей стороны. Техника на
+        некоторых изображениях может иметь доп. оборудование или элементы, не входящие в комплектацию.
+    </string>
+    <string name="policy_link">Политика обработки персональных данных</string>
 
     <string name="maintenance_tips_title_header">Советы по техническому обслуживанию</string>
     <string name="maintenance_tips_colored_header">Советы</string>
