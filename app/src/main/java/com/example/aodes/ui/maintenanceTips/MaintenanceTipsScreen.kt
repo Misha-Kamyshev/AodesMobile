@@ -65,13 +65,13 @@ private fun BlockMaintenanceTips() {
             .padding(horizontal = 10.dp, vertical = 30.dp)
     ) {
         Text(
-            text = "Для обеспечения наилучшей производительности вашей техники необходимо регулярное техническое обслуживание. Последующее техническое обслуживание рассчитывается в км и часах.",
+            text = stringResource(R.string.maintenance_tips_description),
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 16.sp,
             lineHeight = 18.sp
         )
         QuotesCard(
-            text = "Однако имейте в виду, что если транспортное средство не используется в течение длительного периода времени, необходимо соблюдать месячные интервалы технического обслуживания."
+            text = stringResource(R.string.maintenance_tips_quote)
         )
         Image(
             modifier = Modifier
@@ -83,7 +83,7 @@ private fun BlockMaintenanceTips() {
         )
         Text(
             text = buildAnnotatedString {
-                append("Пункты и сервисные интервалы указаны в вашей сервисной книжке, которую вам выдаст дилер ")
+                append(stringResource(R.string.maintenance_tips_text_1_start))
 
                 withLink(
                     LinkAnnotation.Clickable(
@@ -96,7 +96,7 @@ private fun BlockMaintenanceTips() {
                         linkInteractionListener = null
                     )
                 ) {
-                    append("при продаже снегоболотохода.")
+                    append(stringResource(R.string.maintenance_tips_text_1_link))
                 }
             },
             color = MaterialTheme.colorScheme.onBackground,
@@ -106,7 +106,7 @@ private fun BlockMaintenanceTips() {
         Text(
             modifier = Modifier.padding(top = 20.dp),
             text = buildAnnotatedString {
-                append("Техническое обслуживание очень важно, если вы не знакомы с безопасными методами обслуживания и процедурами регулировки, ")
+                append(stringResource(R.string.maintenance_tips_text_2_start))
                 withLink(
                     LinkAnnotation.Clickable(
                         tag = "DEALERS",
@@ -118,7 +118,7 @@ private fun BlockMaintenanceTips() {
                         linkInteractionListener = null
                     )
                 ) {
-                    append("обратитесь к авторизованному дилеру.")
+                    append(stringResource(R.string.maintenance_tips_text_2_link))
                 }
             },
             color = MaterialTheme.colorScheme.onBackground,

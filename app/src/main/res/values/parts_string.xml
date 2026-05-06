@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="parts_search_placeholder">Наименование / Артикул</string>
+    <string name="parts_header_name">Наименование</string>
+    <string name="parts_header_article">Артикул</string>
+</resources>

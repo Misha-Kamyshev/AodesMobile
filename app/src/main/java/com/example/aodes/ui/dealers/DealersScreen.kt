@@ -125,7 +125,7 @@ private fun Search(
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) {
                         Text(
-                            "Поиск",
+                            stringResource(R.string.dealers_search_placeholder),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 16.sp
                         )

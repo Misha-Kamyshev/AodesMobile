@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -100,8 +101,9 @@ fun ProductScreen() {
                             end = 15.dp
                         )
                     ) {
+                        // TODO исправить чтобы подгружалось из параметров функции
                         Text(
-                            text = "Квадроцикл",
+                            text = stringResource(R.string.product_type),
                             fontSize = 25.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Bold
@@ -113,13 +115,13 @@ fun ProductScreen() {
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Цена",
+                                text = stringResource(R.string.product_price_label),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = "450 000 P",
+                                text = stringResource(R.string.product_price_value),
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 16.sp
@@ -134,7 +136,7 @@ fun ProductScreen() {
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Red
                             )
-                        ) { Text("Найти диллера") }
+                        ) { Text(stringResource(R.string.product_button_find_dealer)) }
                         Row(
                             Modifier
                                 .padding(top = 10.dp)
@@ -151,7 +153,7 @@ fun ProductScreen() {
                                     contentColor = MaterialTheme.colorScheme.onSurface
                                 ),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                            ) { Text(text = "Сравнить") }
+                            ) { Text(text = stringResource(R.string.product_button_compare)) }
                             Button(
                                 modifier = Modifier
                                     .weight(1f)
@@ -170,7 +172,7 @@ fun ProductScreen() {
                                     painter = painterResource(R.drawable.ic_heart),
                                     contentDescription = null
                                 )
-                                Text("В избранное")
+                                Text(stringResource(R.string.product_button_favorite))
                             }
                         }
                     }

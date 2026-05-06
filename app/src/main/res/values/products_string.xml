@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="product_type">Квадроцикл</string>
+    <string name="product_price_label">Цена</string>
+    <string name="product_price_value">450 000 P</string>
+    <string name="product_button_find_dealer">Найти диллера</string>
+    <string name="product_button_compare">Сравнить</string>
+    <string name="product_button_favorite">В избранное</string>
+</resources>

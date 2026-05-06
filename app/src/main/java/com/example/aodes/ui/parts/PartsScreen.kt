@@ -194,7 +194,7 @@ private fun SearchParts(
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) {
                         Text(
-                            "Наименование / Артикул",
+                            stringResource(R.string.parts_search_placeholder),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 16.sp
                         )
@@ -227,13 +227,13 @@ private fun HeaderCardParts() {
             .padding(horizontal = 10.dp, vertical = 5.dp)
     ) {
         Text(
-            text = "Наименование",
+            text = stringResource(R.string.parts_header_name),
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(2f)
         )
         Text(
-            text = "Артикул",
+            text = stringResource(R.string.parts_header_article),
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(1f),

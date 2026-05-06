@@ -43,7 +43,7 @@ fun PopularSection(items: List<DataCatalog>) {
     val density = LocalDensity.current
     var maxCardHeight by remember { mutableStateOf(0.dp) }
     val fullText = stringResource(R.string.popular_model)
-    val coloredText = "Популярные"
+    val coloredText = stringResource(R.string.popular_home_colored_text)
 
     Column(modifier = Modifier.padding(vertical = 30.dp)) {
         Text(
@@ -109,7 +109,7 @@ fun PopularSection(items: List<DataCatalog>) {
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
         ) {
             Text(
-                text = "Перейти в каталог  >",
+                text = stringResource(R.string.popular_home_button_catalog),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 modifier = Modifier.padding(vertical = 4.dp)
