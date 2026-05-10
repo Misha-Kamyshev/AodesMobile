@@ -13,6 +13,7 @@ import com.example.aodes.ui.category.FragmentCategory
 import com.example.aodes.ui.home.FragmentHome
 import com.example.aodes.ui.menu.FragmentMenu
 import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.dealers.FragmentDealers
 import com.example.aodes.ui.news.FragmentNews
 import com.example.aodes.ui.main.components.BottomBarView
 import com.example.aodes.ui.viewmodel.NavigationViewModel
@@ -194,6 +195,10 @@ class MainActivity : AppCompatActivity(), FragmentNavigator {
 
     override fun openCatalog() {
         openMainFragment("CATEGORY", FragmentCategory())
+    }
+
+    override fun openDealer() {
+        openDetailFragment(FragmentDealers())
     }
 
     private fun setupBackHandling() {

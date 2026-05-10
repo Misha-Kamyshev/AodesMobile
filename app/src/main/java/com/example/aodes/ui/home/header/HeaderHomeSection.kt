@@ -26,18 +26,18 @@ import com.example.aodes.ui.common.components.VideoPlayerView
 import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
-fun HeaderHomeScreen() {
+fun HeaderHomeScreen(onClickCatalog: () -> Unit, onClickDealer: () -> Unit) {
     Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         VideoPlayerView(
             Modifier
                 .height(700.dp)
         )
-        BoxTextView()
+        BoxTextView(onClickCatalog, onClickDealer)
     }
 }
 
 @Composable
-private fun BoxTextView() {
+private fun BoxTextView(onClickCatalog: () -> Unit, onClickDealer: () -> Unit) {
     val fullText = stringResource(R.string.home_title_header)
     val coloredText = stringResource(R.string.home_colored_header)
     val start = fullText.indexOf(coloredText)
@@ -77,7 +77,7 @@ private fun BoxTextView() {
             )
         )
         Button(
-            {},
+            onClick = onClickCatalog,
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
@@ -94,7 +94,7 @@ private fun BoxTextView() {
             )
         }
         Button(
-            {},
+            onClick = onClickDealer,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Transparent,
                 contentColor = MaterialTheme.colorScheme.onPrimary

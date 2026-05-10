@@ -19,6 +19,7 @@ import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.DealerSection
 import com.example.aodes.ui.common.components.NewsSection
 import com.example.aodes.ui.common.components.VideoSection
+import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
@@ -47,7 +48,11 @@ class FragmentHome : Fragment() {
                     ) {
                         data.forEach { block ->
                             when (block) {
-                                is SealedHomeFragment.Header -> HeaderHomeScreen()
+                                is SealedHomeFragment.Header -> HeaderHomeScreen(
+                                    { (activity as FragmentNavigator).openCatalog() },
+                                    { (activity as FragmentNavigator).openDealer() }
+                                )
+
                                 is SealedHomeFragment.Categories -> CategoriesSection(block.items)
                                 is SealedHomeFragment.Discount -> DiscountSection(block.items)
                                 is SealedHomeFragment.Popular -> PopularSection(block.items)
