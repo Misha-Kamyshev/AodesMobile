@@ -36,6 +36,7 @@ import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.home.DataVideos
 import com.example.aodes.utils.buildAnnotatedText
+import com.example.aodes.utils.openUri
 import kotlinx.coroutines.launch
 
 @Composable
@@ -88,11 +89,13 @@ fun VideoSection(items: List<DataVideos>) {
 
 @Composable
 private fun VideoCard(item: DataVideos) {
+    val context = LocalContext.current
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 4.dp),
-        shape = RoundedCornerShape(20.dp)
+        shape = RoundedCornerShape(20.dp),
+        onClick = { openUri(context, item.link) }
     ) {
         Box(
             modifier = Modifier

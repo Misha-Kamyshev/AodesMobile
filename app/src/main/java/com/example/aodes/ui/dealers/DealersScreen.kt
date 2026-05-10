@@ -1,6 +1,5 @@
 package com.example.aodes.ui.dealers
 
-import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,8 +45,8 @@ import com.example.aodes.R
 import com.example.aodes.data.model.dealers.DataDealers
 import com.example.aodes.data.model.dealers.DataDealersRegion
 import com.example.aodes.ui.theme.Red
-import androidx.core.net.toUri
 import com.example.aodes.ui.common.components.HeaderBlock
+import com.example.aodes.utils.openUri
 
 @Composable
 fun DealersScreen(data: List<DataDealersRegion>) {
@@ -150,16 +149,7 @@ private fun Search(
 @Composable
 private fun DealerCard(dealer: DataDealers) {
     val context = LocalContext.current
-    val dealerUri = remember(dealer.dealerLink) {
-        dealer.dealerLink?.let { link ->
-            val normalizedLink = if (link.startsWith("http://") || link.startsWith("https://")) {
-                link
-            } else {
-                "https://$link"
-            }
-            normalizedLink.toUri()
-        }
-    }
+
     Card(
         modifier = Modifier
             .padding(start = 10.dp, end = 10.dp, top = 20.dp)
@@ -245,16 +235,7 @@ private fun DealerCard(dealer: DataDealers) {
                         text = dealer.dealerLink,
                         color = Red,
                         fontSize = 15.sp,
-                        modifier = Modifier.clickable {
-                            dealerUri?.let {
-                                context.startActivity(
-                                    Intent(
-                                        Intent.ACTION_VIEW,
-                                        it
-                                    )
-                                )
-                            }
-                        }
+                        modifier = Modifier.clickable {openUri(context, dealer.dealerLink)}
                     )
                 }
             }

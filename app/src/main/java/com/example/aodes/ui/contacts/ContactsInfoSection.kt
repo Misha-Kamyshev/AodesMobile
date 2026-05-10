@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -22,6 +23,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
+import com.example.aodes.ui.common.components.SocialButton
+import com.example.aodes.utils.openUri
 
 @Composable
 fun BlockContacts() {
@@ -65,6 +68,8 @@ fun BlockContacts() {
 
 @Composable
 fun ButtonsContacts() {
+    val context = LocalContext.current
+
     Text(
         modifier = Modifier.padding(bottom = 4.dp),
         text = stringResource(R.string.contacts_buttons_title),
@@ -79,79 +84,22 @@ fun ButtonsContacts() {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         style = TextStyle(lineHeight = 17.sp)
     )
-    Button(
-        onClick = {},
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(30),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurfaceVariant),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onBackground
-        )
-    ) {
-        Row {
-            Icon(
-                modifier = Modifier
-                    .padding(end = 10.dp)
-                    .size(20.dp)
-                    .align(Alignment.CenterVertically),
-                painter = painterResource(R.drawable.ic_vk),
-                contentDescription = stringResource(R.string.ic_vk),
-                tint = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                text = stringResource(R.string.contacts_buttons_vk)
-            )
-        }
-    }
-    Button(
-        onClick = {},
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(30),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurfaceVariant),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onBackground
-        )
-    ) {
-        Row {
-            Icon(
-                modifier = Modifier
-                    .padding(end = 10.dp)
-                    .size(20.dp)
-                    .align(Alignment.CenterVertically),
-                painter = painterResource(R.drawable.ic_telegram),
-                contentDescription = stringResource(R.string.ic_telegram),
-                tint = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                text = stringResource(R.string.contacts_buttons_telegram)
-            )
-        }
-    }
-    Button(
-        onClick = {},
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(30),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurfaceVariant),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onBackground
-        )
-    ) {
-        Row {
-            Icon(
-                modifier = Modifier
-                    .padding(end = 10.dp)
-                    .size(20.dp)
-                    .align(Alignment.CenterVertically),
-                painter = painterResource(R.drawable.ic_youtube),
-                contentDescription = stringResource(R.string.ic_youtube),
-                tint = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                text = stringResource(R.string.contacts_buttons_youtube)
-            )
-        }
-    }
+    SocialButton(
+        icon = R.drawable.ic_vk,
+        contentDescription = stringResource(R.string.ic_vk),
+        onClick = { openUri(context, "https://vk.com/aodes_mdv") },
+        textButton = stringResource(R.string.contacts_buttons_vk)
+    )
+    SocialButton(
+        icon = R.drawable.ic_telegram,
+        contentDescription = stringResource(R.string.ic_telegram),
+        onClick = { openUri(context, "https://t.me/odesfamily") },
+        textButton = stringResource(R.string.contacts_buttons_telegram)
+    )
+    SocialButton(
+        icon = R.drawable.ic_youtube,
+        contentDescription = stringResource(R.string.ic_youtube),
+        onClick = { openUri(context, "https://www.youtube.com/@aodes_mdv") },
+        textButton = stringResource(R.string.contacts_buttons_youtube)
+    )
 }
