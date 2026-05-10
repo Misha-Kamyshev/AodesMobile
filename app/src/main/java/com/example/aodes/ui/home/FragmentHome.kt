@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.data.sealed.SealedHomeFragment
+import com.example.aodes.ui.catalog.FragmentCatalog
 import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.DealerSection
 import com.example.aodes.ui.common.components.NewsSection
@@ -24,6 +25,7 @@ import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
 import com.example.aodes.ui.home.popularModel.PopularSection
+import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.HomeViewModel
 
@@ -53,13 +55,29 @@ class FragmentHome : Fragment() {
                                     { (activity as FragmentNavigator).openDealer() }
                                 )
 
-                                is SealedHomeFragment.Categories -> CategoriesSection(block.items)
+                                is SealedHomeFragment.Categories -> CategoriesSection(
+                                    block.items
+                                ) { id, name ->
+                                    (activity as FragmentNavigator).openDetailFragment(
+                                        FragmentCatalog.newInstance(id, name)
+                                    )
+                                }
+
                                 is SealedHomeFragment.Discount -> DiscountSection(block.items)
                                 is SealedHomeFragment.Popular -> PopularSection(block.items)
+                                { (activity as FragmentNavigator).openCatalog() }
+
                                 is SealedHomeFragment.Dealers -> DealerSection()
+                                { (activity as FragmentNavigator).openDealer() }
+
                                 is SealedHomeFragment.Videos -> VideoSection(block.items)
+
                                 is SealedHomeFragment.News -> NewsSection(block.items)
-                                is SealedHomeFragment.Contacts -> ContactsSection()
+                                is SealedHomeFragment.Contacts -> ContactsSection {
+                                    (activity as FragmentNavigator).openDetailFragment(
+                                        FragmentPrivacy()
+                                    )
+                                }
                             }
                         }
                     }

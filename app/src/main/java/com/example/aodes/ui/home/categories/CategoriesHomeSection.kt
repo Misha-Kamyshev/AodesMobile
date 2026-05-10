@@ -1,6 +1,7 @@
 package com.example.aodes.ui.home.categories
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,25 +35,32 @@ import com.example.aodes.ui.theme.SecondText
 
 
 @Composable
-fun CategoriesSection(items: List<DataCategoryFragment>) {
+fun CategoriesSection(
+    items: List<DataCategoryFragment>,
+    onClickCategory: (id: Int, name: String) -> Unit
+) {
     Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         Column(
             modifier = Modifier
                 .padding(vertical = 30.dp)
         ) {
             items.forEach { item ->
-                CardCategories(item)
+                CardCategories(item, onClickCategory)
             }
         }
     }
 }
 
 @Composable
-private fun CardCategories(item: DataCategoryFragment) {
+private fun CardCategories(
+    item: DataCategoryFragment,
+    onClickCategory: (id: Int, name: String) -> Unit
+) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 20.dp, start = 16.dp, end = 16.dp),
+            .padding(top = 20.dp, start = 16.dp, end = 16.dp)
+            .clickable(onClick = { onClickCategory(item.id, item.name) }),
         colors = CardDefaults.cardColors(
             containerColor = DarkBlue,
             contentColor = MaterialTheme.colorScheme.onPrimary

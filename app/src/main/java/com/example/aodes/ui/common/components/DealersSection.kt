@@ -37,7 +37,7 @@ import com.example.aodes.ui.theme.DarkBlue
 import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
-fun DealerSection() {
+fun DealerSection(onClickDealer: () -> Unit) {
     Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         Column(
             modifier = Modifier
@@ -86,7 +86,7 @@ fun DealerSection() {
                 )
             )
             Button(
-                {},
+                onClickDealer,
                 modifier = Modifier.padding(top = 15.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,

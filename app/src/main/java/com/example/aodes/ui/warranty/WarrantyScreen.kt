@@ -41,7 +41,7 @@ import com.example.aodes.utils.buildAnnotatedText
 
 // TODO Переделать
 @Composable
-fun WarrantyScreen() {
+fun WarrantyScreen(onClickPrivacy: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -49,7 +49,7 @@ fun WarrantyScreen() {
     ) {
         HeaderWarranty()
         BlockWarranty()
-        ContactsSection()
+        ContactsSection(onClickPrivacy)
     }
 }
 

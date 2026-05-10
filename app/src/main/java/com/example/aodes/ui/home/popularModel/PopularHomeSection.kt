@@ -37,7 +37,7 @@ import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
-fun PopularSection(items: List<DataCatalog>) {
+fun PopularSection(items: List<DataCatalog>, onClickCatalog: () -> Unit) {
     val pagerState = rememberPagerState(pageCount = { items.size })
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -98,7 +98,7 @@ fun PopularSection(items: List<DataCatalog>) {
             }
         )
         Button(
-            onClick = {},
+            onClick = onClickCatalog,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),

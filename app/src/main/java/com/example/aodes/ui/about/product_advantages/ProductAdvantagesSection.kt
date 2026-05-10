@@ -2,6 +2,7 @@ package com.example.aodes.ui.about.product_advantages
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -34,30 +35,38 @@ private data class DataProductAdvantages(
     val backgroundImage: Painter,
     val icon: Painter,
     val title: String,
-    val description: String
+    val description: String,
+    val onClick: () -> Unit
 )
 
 
 @Composable
-fun ProductAdvantagesSection() {
+fun ProductAdvantagesSection(
+    onClickDealer: () -> Unit,
+    onClickWarranty: () -> Unit,
+    onClickBecomeDealer: () -> Unit
+) {
     val data: List<DataProductAdvantages> = listOf(
         DataProductAdvantages(
             painterResource(R.drawable.bg_about_product_advantages_buy),
             painterResource(R.drawable.ic_shopping_cart),
             stringResource(R.string.about_product_advantages_title_buy),
-            stringResource(R.string.about_product_advantages_description_buy)
+            stringResource(R.string.about_product_advantages_description_buy),
+            onClickDealer
         ),
         DataProductAdvantages(
             painterResource(R.drawable.bg_about_product_advantages_service),
             painterResource(R.drawable.ic_setting),
             stringResource(R.string.about_product_advantages_title_service),
-            stringResource(R.string.about_product_advantages_description_service)
+            stringResource(R.string.about_product_advantages_description_service),
+            onClickWarranty
         ),
         DataProductAdvantages(
             painterResource(R.drawable.bg_about_product_advantages_dealer),
             painterResource(R.drawable.ic_users),
             stringResource(R.string.about_product_advantages_title_dealer),
-            stringResource(R.string.about_product_advantages_description_dealer)
+            stringResource(R.string.about_product_advantages_description_dealer),
+            onClickBecomeDealer
         )
     )
 
@@ -77,6 +86,7 @@ private fun CardAdvantagesSection(item: DataProductAdvantages) {
             .padding(bottom = 20.dp)
             .height(400.dp)
             .clip(RoundedCornerShape(20.dp))
+            .clickable { item.onClick() }
     ) {
         Box(
             modifier = Modifier

@@ -26,7 +26,7 @@ import com.example.aodes.ui.theme.DarkBlue
 import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
-fun BlockFeedback() {
+fun BlockFeedback(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     val titleText = stringResource(R.string.contacts_feedback_title)
     val coloredTitle = stringResource(R.string.contacts_feedback_title_colored)
 
@@ -82,6 +82,6 @@ fun BlockFeedback() {
             color = Color.White,
             style = TextStyle(lineHeight = 17.sp)
         )
-        ContactsForm()
+        ContactsForm(onClickPrivacy, onClickAgreement)
     }
 }

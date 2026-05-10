@@ -6,6 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
+import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
 
 class FragmentsMaintenanceTips : Fragment() {
@@ -18,7 +20,11 @@ class FragmentsMaintenanceTips : Fragment() {
         return ComposeView(requireContext()).apply {
             setContent {
                 AodesTheme {
-                    MaintenanceTipsScreen()
+                    MaintenanceTipsScreen {
+                        (activity as FragmentNavigator).openDetailFragment(
+                            FragmentPrivacy()
+                        )
+                    }
                 }
             }
         }

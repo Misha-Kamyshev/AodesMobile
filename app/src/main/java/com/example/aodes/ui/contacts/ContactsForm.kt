@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.aodes.R
 
 @Composable
-fun ContactsForm() {
+fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     val listItemsQuestion = stringArrayResource(R.array.contacts_form_question_items).toList()
     val listItemsRegion = stringArrayResource(R.array.contacts_form_region_items).toList()
 
@@ -51,16 +51,16 @@ fun ContactsForm() {
                         color = MaterialTheme.colorScheme.primary
                     )
                 ),
-                linkInteractionListener = null
+                linkInteractionListener = { onClickAgreement() }
             )
         ) {
-            append(stringResource(R.string.contacts_form_text_1_link))
+            append(stringResource(R.string.contacts_form_text_1_link) + " ")
         }
         append(stringResource(R.string.contacts_form_text_1_end))
     }
 
     val textCheckedTwo = buildAnnotatedString {
-        append(stringResource(R.string.contacts_form_text_2_start))
+        append(stringResource(R.string.contacts_form_text_2_start) + " ")
         withLink(
             LinkAnnotation.Clickable(
                 tag = "companyPolicy",
@@ -69,7 +69,7 @@ fun ContactsForm() {
                         color = MaterialTheme.colorScheme.primary
                     )
                 ),
-                linkInteractionListener = null
+                linkInteractionListener = { onClickPrivacy() }
             )
         ) {
             append(stringResource(R.string.contacts_form_text_2_link))

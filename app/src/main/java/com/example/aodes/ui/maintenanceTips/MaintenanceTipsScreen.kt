@@ -30,7 +30,7 @@ import com.example.aodes.ui.common.components.QuotesCard
 import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
-fun MaintenanceTipsScreen() {
+fun MaintenanceTipsScreen(onClickPrivacy: () -> Unit) {
     val fullText = stringResource(R.string.maintenance_tips_title_header)
     val coloredText = stringResource(R.string.maintenance_tips_colored_header)
 
@@ -52,7 +52,7 @@ fun MaintenanceTipsScreen() {
             painter = painterResource(R.drawable.bg_banner_tips_warranty),
         )
         BlockMaintenanceTips()
-        ContactsSection()
+        ContactsSection(onClickPrivacy)
     }
 }
 

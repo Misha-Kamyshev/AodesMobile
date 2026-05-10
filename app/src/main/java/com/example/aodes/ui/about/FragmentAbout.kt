@@ -27,8 +27,11 @@ import com.example.aodes.ui.common.components.DealerSection
 import com.example.aodes.ui.common.components.NewsSection
 import com.example.aodes.ui.common.components.VideoSection
 import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.dealers.FragmentDealers
+import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.AboutViewModel
+import com.example.aodes.ui.warranty.FragmentWarranty
 
 class FragmentAbout : Fragment() {
     private val viewModel: AboutViewModel by activityViewModels()
@@ -57,11 +60,29 @@ class FragmentAbout : Fragment() {
                                 is SealedAboutFragment.AodesRussia -> AodesRussiaSection()
                                 is SealedAboutFragment.MarketLeader -> MarketLeaderSection { (activity as? FragmentNavigator)?.openCatalog() }
                                 is SealedAboutFragment.MissionValues -> MissionValuesSection()
-                                is SealedAboutFragment.ProductAdvantages -> ProductAdvantagesSection()
-                                is SealedAboutFragment.Dealers -> DealerSection()
+                                is SealedAboutFragment.ProductAdvantages -> ProductAdvantagesSection(
+                                    { (activity as FragmentNavigator).openDealer() },
+                                    {
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentWarranty()
+                                        )
+                                    },
+                                    {} // TODO Сделать фрагмент
+                                )
+
+                                is SealedAboutFragment.Dealers -> DealerSection {
+                                    (activity as FragmentNavigator).openDetailFragment(
+                                        FragmentDealers()
+                                    )
+                                }
+
                                 is SealedAboutFragment.Videos -> VideoSection(block.items)
                                 is SealedAboutFragment.News -> NewsSection(block.items)
-                                is SealedAboutFragment.Contacts -> ContactsSection()
+                                is SealedAboutFragment.Contacts -> ContactsSection {
+                                    (activity as FragmentNavigator).openDetailFragment(
+                                        FragmentPrivacy()
+                                    )
+                                }
                             }
                         }
                     }

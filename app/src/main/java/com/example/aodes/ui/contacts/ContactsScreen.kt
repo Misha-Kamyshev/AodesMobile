@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.example.aodes.ui.common.components.ContactsSection
 
 @Composable
-fun ContactsScreen() {
+fun ContactsScreen(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -41,8 +41,8 @@ fun ContactsScreen() {
                     BlockContacts()
                     ButtonsContacts()
             }
-            BlockFeedback()
+            BlockFeedback(onClickPrivacy, onClickAgreement)
         }
-        ContactsSection()
+        ContactsSection(onClickPrivacy)
     }
 }
