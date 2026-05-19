@@ -42,14 +42,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.aodes.BuildConfig
 import com.example.aodes.R
-import com.example.aodes.data.model.home.DataDiscount
+import com.example.aodes.data.model.news.DataNews
 import com.example.aodes.ui.common.components.DotsIndicator
 import kotlinx.coroutines.launch
 
 @Composable
-fun DiscountSection(items: List<DataDiscount>) {
+fun DiscountSection(items: List<DataNews>) {
     val pagerState = rememberPagerState(pageCount = { items.size })
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -96,7 +95,7 @@ fun DiscountSection(items: List<DataDiscount>) {
 
 @Composable
 private fun DiscountCard(
-    item: DataDiscount,
+    item: DataNews,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -118,7 +117,7 @@ private fun DiscountCard(
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
-                    .data(BuildConfig.BASE_URL + item.previewImage)
+                    .data(item.previewImage)
                     .crossfade(false)
                     .build(),
                 contentDescription = stringResource(R.string.image_discount),
@@ -167,7 +166,7 @@ private fun DiscountCard(
             )
         ) {
             Text(
-                text = item.safeButtonText,
+                text = stringResource(R.string.discount_text_button),
                 fontSize = 16.sp,
                 modifier = Modifier.padding(vertical = 4.dp)
             )

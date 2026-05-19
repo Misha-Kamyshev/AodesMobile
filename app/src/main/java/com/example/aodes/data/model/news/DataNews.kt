@@ -10,8 +10,5 @@ data class DataNews(
     val previewText: String,
 
     @SerializedName("preview_image")
-    val previewImage: String = "",
-
-    @SerializedName("published_at")
-    val publishedAt: String
+    val previewImage: String,
 )

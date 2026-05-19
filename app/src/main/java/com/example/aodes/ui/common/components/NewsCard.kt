@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.aodes.BuildConfig
 import com.example.aodes.R
 import com.example.aodes.data.model.news.DataNews
 
@@ -42,7 +41,7 @@ fun NewsCard(item: DataNews, modifier: Modifier = Modifier) {
         Column (modifier = Modifier.padding(20.dp)) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
-                    .data(BuildConfig.BASE_URL + item.previewImage)
+                    .data(item.previewImage)
                     .crossfade(false)
                     .build(),
                 contentDescription = stringResource(R.string.image_events),
