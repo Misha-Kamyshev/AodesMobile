@@ -1,6 +1,7 @@
 package com.example.aodes.ui.common.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -30,11 +31,12 @@ import com.example.aodes.ui.theme.Red
 import com.example.aodes.ui.theme.Yellow
 
 @Composable
-fun CatalogCard(item: DataCatalog, modifier: Modifier = Modifier, isCatalog: Boolean = true) {
+fun CatalogCard(item: DataCatalog, modifier: Modifier = Modifier, isCatalog: Boolean = true, onClickProduct: (Int) -> Unit) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .height(if (isCatalog) 342.dp else 510.dp),
+            .height(if (isCatalog) 342.dp else 510.dp)
+            .clickable {onClickProduct(item.productId)},
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         shape = RoundedCornerShape(12.dp)
@@ -76,7 +78,7 @@ fun CatalogCard(item: DataCatalog, modifier: Modifier = Modifier, isCatalog: Boo
 
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
-                    .data(BuildConfig.BASE_URL + item.productImage)
+                    .data(item.linkPreviewImages[0]) // TODO
                     .crossfade(false)
                     .build(),
                 contentDescription = stringResource(R.string.image_product),

@@ -18,7 +18,7 @@ import com.example.aodes.ui.common.components.CatalogCard
 import com.example.aodes.ui.common.components.HeaderBlock
 
 @Composable
-fun CatalogScreen(title: String, data: List<DataCatalog>) {
+fun CatalogScreen(title: String, data: List<DataCatalog>, onClickProduct: (Int) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
@@ -35,7 +35,7 @@ fun CatalogScreen(title: String, data: List<DataCatalog>) {
                 0 -> Modifier.padding(start = 5.dp, end = 2.5.dp, top = 5.dp)
                 else -> Modifier.padding(start = 2.5.dp, end = 5.dp, top = 5.dp)
             }
-            CatalogCard(product, modifier)
+            CatalogCard(product, modifier, true, onClickProduct)
         }
     }
 }

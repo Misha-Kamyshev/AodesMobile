@@ -26,6 +26,7 @@ import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
 import com.example.aodes.ui.home.popularModel.PopularSection
 import com.example.aodes.ui.policy.FragmentPrivacy
+import com.example.aodes.ui.product.FragmentProduct
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.HomeViewModel
 
@@ -64,8 +65,15 @@ class FragmentHome : Fragment() {
                                 }
 
                                 is SealedHomeFragment.Discount -> DiscountSection(block.items)
-                                is SealedHomeFragment.Popular -> PopularSection(block.items)
-                                { (activity as FragmentNavigator).openCatalog() }
+                                is SealedHomeFragment.Popular -> PopularSection(
+                                    block.items,
+                                    { (activity as FragmentNavigator).openCatalog() },
+                                    { idProduct ->
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentProduct.newInstance(idProduct)
+                                        )
+                                    }
+                                )
 
                                 is SealedHomeFragment.Dealers -> DealerSection()
                                 { (activity as FragmentNavigator).openDealer() }

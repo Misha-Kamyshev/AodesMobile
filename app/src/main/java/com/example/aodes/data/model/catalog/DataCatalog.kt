@@ -8,8 +8,6 @@ data class DataCatalog(
     val productId: Int,
     @SerializedName("product_name")
     val productName: String,
-    @SerializedName("product_image")
-    val productImage: String,
     @SerializedName("product_price")
     val productPrice: Int?,
     @SerializedName("old_product_price")
@@ -21,7 +19,10 @@ data class DataCatalog(
     @SerializedName("product_special_price")
     val productSpecialPrice: Boolean,
     @SerializedName("category_name")
-    val categoryName: String
+    val categoryName: String,
+    @SerializedName("link_preview_images")
+    val linkPreviewImages: List<String>,
+    val colors: List<String>,
 ) {
     val discountDateRu: String?
         get() {

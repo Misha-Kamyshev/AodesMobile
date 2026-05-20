@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.product.FragmentProduct
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.CatalogViewModel
 
@@ -47,7 +49,11 @@ class FragmentCatalog : Fragment() {
                 val data by viewModel.catalogData.observeAsState(emptyList())
 
                 AodesTheme {
-                    CatalogScreen(arguments?.getString(ARG_TITLE)!!, data)
+                    CatalogScreen(arguments?.getString(ARG_TITLE)!!, data) { idProduct ->
+                        (activity as FragmentNavigator).openDetailFragment(
+                            FragmentProduct.newInstance(idProduct)
+                        )
+                    }
                 }
             }
         }

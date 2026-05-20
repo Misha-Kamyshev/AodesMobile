@@ -37,7 +37,7 @@ import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
-fun PopularSection(items: List<DataCatalog>, onClickCatalog: () -> Unit) {
+fun PopularSection(items: List<DataCatalog>, onClickCatalog: () -> Unit, onClickProduct: (Int) -> Unit) {
     val pagerState = rememberPagerState(pageCount = { items.size })
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -82,7 +82,8 @@ fun PopularSection(items: List<DataCatalog>, onClickCatalog: () -> Unit) {
                         if (heightDp > maxCardHeight)
                             maxCardHeight = heightDp
                     },
-                isCatalog = false
+                isCatalog = false,
+                onClickProduct = onClickProduct
             )
         }
         DotsIndicator(
