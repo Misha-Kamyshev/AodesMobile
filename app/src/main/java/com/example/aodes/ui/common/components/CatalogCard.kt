@@ -24,7 +24,6 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.aodes.BuildConfig
 import com.example.aodes.R
 import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.ui.theme.Red
