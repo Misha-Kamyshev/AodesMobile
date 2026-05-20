@@ -82,6 +82,14 @@ fun ProductScreen(dataProduct: DataProductDetail) {
                 BlockDownloadDocumentation(dataProduct.linkDocumentation)
                 VideoPlayerBlock(dataProduct.videoPreviewImage, dataProduct.videoLink)
                 CharacteristicsBlock(dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>())
+                BlockDimensions(
+                    dataProduct.pathPhotoDimensions,
+                    dataProduct.length,
+                    dataProduct.height,
+                    dataProduct.clearance,
+                    dataProduct.wheelBase,
+                    dataProduct.width
+                )
             }
         }
     }

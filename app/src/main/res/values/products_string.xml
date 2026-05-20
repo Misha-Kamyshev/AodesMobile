@@ -11,4 +11,6 @@
     <string name="ic_blocks">Иконка блока</string>
     <string name="ic_pdf">Иконка PDF-файла</string>
     <string name="image_preview_video">Картинка видео</string>
+
+    <string name="image_dimensions">Изображение для пока размеров техники</string>
 </resources>

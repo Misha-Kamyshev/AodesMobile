@@ -1,12 +1,18 @@
 package com.example.aodes.ui.product
 
+import android.health.connect.datatypes.units.Length
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -19,11 +25,23 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import com.example.aodes.R
+import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.theme.LightGrayText
 import com.example.aodes.ui.theme.SecondText
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun CharacteristicsBlock(characteristicsList: List<*>) {
@@ -53,7 +71,9 @@ fun ExpandableInfoBlock(title: String, items: List<*>) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
     Card(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 10.dp),
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = CardDefaults.cardColors(
@@ -109,5 +129,85 @@ fun ExpandableInfoBlock(title: String, items: List<*>) {
                 }
             }
         }
+    }
+}
+
+@Composable
+fun BlockDimensions(
+    dimensionsPhoto: String,
+    length: String,
+    height: String,
+    clearance: String,
+    wheelBase: String,
+    width: String
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp)
+    ) {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(dimensionsPhoto)
+                .crossfade(false)
+                .build(),
+            contentDescription = stringResource(R.string.image_dimensions),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp)
+        )
+        Image(
+            painter = painterResource(R.drawable.dimensions),
+            contentDescription = stringResource(R.string.image_dimensions),
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        Text(
+            text = length,
+            modifier = Modifier.align(Alignment.TopCenter),
+            fontWeight = FontWeight.Bold,
+            fontSize = 10.sp,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = height,
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .rotate(-90f)
+                .offset(y = (-40).dp),
+            fontWeight = FontWeight.Bold,
+            fontSize = 10.sp,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = clearance,
+            modifier = Modifier
+                .padding(bottom = 45.dp, end = 40.dp)
+                .align(Alignment.BottomCenter)
+                .width(60.dp),
+            fontWeight = FontWeight.Bold,
+            fontSize = 10.sp,
+            lineHeight = 12.sp,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = wheelBase,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            fontWeight = FontWeight.Bold,
+            fontSize = 10.sp,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = width,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .width(50.dp)
+                .padding(bottom = 40.dp),
+            fontWeight = FontWeight.Bold,
+            fontSize = 10.sp,
+            lineHeight = 12.sp,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground
+        )
     }
 }
