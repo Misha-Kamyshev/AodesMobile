@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,12 +31,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -156,6 +159,50 @@ fun VideoPlayerBlock(imagePreview: String, videoLink: String) {
                 tint = Color.Unspecified,
                 modifier = Modifier.size(24.dp)
             )
+        }
+    }
+}
+
+@Composable
+fun BlockDownloadDocumentation(documentationList: List<Map<String, Any>>) {
+    val context = LocalContext.current
+
+    for (documentation in documentationList) {
+        val textDocument = documentation["name"] as? String ?: continue
+        val linkDocument = documentation["link"] as? String ?: continue
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 10.dp)
+                .clickable { openUri(context, linkDocument) },
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.background
+            )
+        ) {
+            Row(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_pdf),
+                    contentDescription = stringResource(R.string.ic_pdf),
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .size(20.dp)
+                        .align(Alignment.CenterVertically),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    modifier = Modifier
+                        .weight(1f)
+                        .align(Alignment.CenterVertically),
+                    text = textDocument,
+                    fontSize = 16.sp,
+                    lineHeight = 18.sp,
+                    textDecoration = TextDecoration.Underline,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }

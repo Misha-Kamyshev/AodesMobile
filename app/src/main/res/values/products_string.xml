@@ -9,5 +9,6 @@
     <string name="product_button_favorite">В избранное</string>
     
     <string name="ic_blocks">Иконка блока</string>
+    <string name="ic_pdf">Иконка PDF-файла</string>
     <string name="image_preview_video">Картинка видео</string>
 </resources>

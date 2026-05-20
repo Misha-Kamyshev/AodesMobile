@@ -79,6 +79,7 @@ fun ProductScreen(dataProduct: DataProductDetail) {
                     dataProduct.warrantyText
                 )
                 BlockDescription(dataProduct.description)
+                BlockDownloadDocumentation(dataProduct.linkDocumentation)
                 VideoPlayerBlock(dataProduct.videoPreviewImage, dataProduct.videoLink)
                 CharacteristicsBlock(dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>())
             }
