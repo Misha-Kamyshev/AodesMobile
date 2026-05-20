@@ -4,12 +4,26 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.fragment.app.activityViewModels
 import com.example.aodes.ui.theme.AodesTheme
+import com.example.aodes.ui.viewmodel.ProductDetailViewModel
+import kotlin.getValue
 
 class FragmentProduct : Fragment() {
+    private val viewModel: ProductDetailViewModel by activityViewModels()
+
     companion object {
         private const val ARG_ID = "item_id"
 
@@ -28,17 +42,27 @@ class FragmentProduct : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        viewModel.loadData(arguments?.getInt(ARG_ID)!!)
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
+                val data by viewModel.productData.observeAsState()
+
                 AodesTheme {
-                    ProductScreen()
+                    if (data == null) {
+                        Box(Modifier.fillMaxSize()) {
+                            Text(
+                                text = "Ошибка загрузки",
+                                fontSize = 30.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.align(Alignment.Center)
+                            )
+                        }
+                    } else {
+                        ProductScreen(data!!)
+                    }
                 }
             }
         }
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
     }
 }
