@@ -13,4 +13,6 @@
     <string name="image_preview_video">Картинка видео</string>
 
     <string name="image_dimensions">Изображение для пока размеров техники</string>
+
+    <string name="title_block_photos">Фото</string>
 </resources>
