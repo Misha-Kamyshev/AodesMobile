@@ -29,4 +29,11 @@
     <string name="name_block_reliability">Уверенность</string>
     <string name="title_block_reliability">24 месяца — срок гарантийного обслуживания для всех квадроциклов</string>
     <string name="description_block_reliability">Поддержка от производителя — это залог уверенной эксплуатации техники. Будьте уверены, ограниченное гарантийное обслуживание квадроциклов обеспечивается на протяжении полных 2-х лет. Подробности уточняйте у вашего дилера.</string>
+    
+    <string name="title_block_card_sign_up">Записаться на тест драйв в вашем регионе</string>
+    <string name="colored_title_block_card_sign_up">тест драйв</string>
+    <string name="button_block_card_sign_up">Записаться</string>
+    
+    <string name="title_block_search_dealers">Поиск дилера AODES в вашем городе</string>
+    <string name="colored_title_block_search_dealers">Поиск дилера</string>
 </resources>

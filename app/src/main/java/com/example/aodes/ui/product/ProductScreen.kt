@@ -16,15 +16,33 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.aodes.R
+import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.product.DataProductDetail
+import com.example.aodes.ui.common.components.CardPeaks
 import com.example.aodes.ui.theme.AodesThemeExtras
+import com.example.aodes.utils.buildAnnotatedText
+import com.example.aodes.utils.openUri
 import kotlin.collections.emptyList
 
 @Composable
-fun ProductScreen(dataProduct: DataProductDetail) {
+fun ProductScreen(
+    dataProduct: DataProductDetail,
+    onClickDealer: () -> Unit
+) {
     val scrollState = rememberScrollState()
     val rememberIndexColor = remember { mutableIntStateOf(0) }
+    val context = LocalContext.current
+
+    val titleSignUp = stringResource(R.string.title_block_card_sign_up)
+    val coloredTitleSignUp = stringResource(R.string.colored_title_block_card_sign_up)
+    val startColoredTitleSignUp = titleSignUp.indexOf(coloredTitleSignUp)
+
+    val titleSearchDealers = stringResource(R.string.title_block_search_dealers)
+    val coloredTitleSearchDealers = stringResource(R.string.colored_title_block_search_dealers)
 
     Box(
         Modifier
@@ -83,6 +101,39 @@ fun ProductScreen(dataProduct: DataProductDetail) {
                 )
                 BlockPhotos(dataProduct.photos)
                 BlockMainKey()
+                CardPeaks(
+                    modifier = Modifier.padding(top = 30.dp),
+                    title = buildAnnotatedText(
+                        fullText = titleSignUp,
+                        spans = listOf(
+                            DataSpanConfig(
+                                start = startColoredTitleSignUp,
+                                end = startColoredTitleSignUp + coloredTitleSignUp.length,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        )
+                    ),
+                    buttonText = stringResource(R.string.button_block_card_sign_up),
+                    onClick = onClickDealer
+                )
+
+                CardPeaks(
+                    modifier = Modifier.padding(top = 30.dp),
+                    title = buildAnnotatedText(
+                        fullText = titleSearchDealers,
+                        spans = listOf(
+                            DataSpanConfig(
+                                start = 0,
+                                end = coloredTitleSearchDealers.length,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        )
+                    ),
+                    buttonText = stringResource(R.string.button_block_other_model),
+                    onClick = onClickDealer,
+                    secondButtonText = stringResource(R.string.second_button_block_other_model),
+                    onSecondClick = { openUri(context, "https://t.me/odesfamily") }
+                )
             }
         }
     }

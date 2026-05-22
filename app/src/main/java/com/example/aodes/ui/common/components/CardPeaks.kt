@@ -33,13 +33,16 @@ import com.example.aodes.ui.theme.DarkBlue
 
 @Composable
 fun CardPeaks(
+    modifier: Modifier = Modifier,
     title: AnnotatedString,
     description: String? = null,
     buttonText: String,
-    onClick: () -> Unit = {}
+    secondButtonText: String? = null,
+    onClick: () -> Unit = {},
+    onSecondClick: () -> Unit = {}
 ) {
     Box(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.TopCenter
     ) {
         Card(
@@ -99,7 +102,7 @@ fun CardPeaks(
                         onClick = onClick,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = Color.White
+                            contentColor = MaterialTheme.colorScheme.onPrimary
                         ),
                         shape = RoundedCornerShape(100.dp)
                     ) {
@@ -107,6 +110,24 @@ fun CardPeaks(
                             text = buttonText,
                             modifier = Modifier.padding(vertical = 6.dp)
                         )
+                    }
+
+                    if (secondButtonText != null) {
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Button(
+                            onClick = onSecondClick,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.Transparent,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            shape = RoundedCornerShape(100.dp)
+                        ) {
+                            Text(
+                                text = secondButtonText,
+                                modifier = Modifier.padding(vertical = 6.dp)
+                            )
+                        }
                     }
                 }
             }
