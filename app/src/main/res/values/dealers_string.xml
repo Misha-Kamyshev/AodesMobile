@@ -18,7 +18,8 @@
 
     <string name="dealers_section_button">Найти дилера</string>
 
-    <string name="dealers_section_card_title">Станьте диллером AODES уже сегодня</string>
+    <string name="dealers_section_card_title">Станьте дилером AODES уже сегодня</string>
+    <string name="colored_dealers_section_card_title">дилером AODES</string>
     <string name="dealers_section_card_description">Заполните короткую анкету на предоставление дилерства</string>
     <string name="dealers_section_card_button">Стать дилером</string>
 </resources>
