@@ -33,15 +33,12 @@ import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.ui.common.components.CatalogCard
 import com.example.aodes.ui.common.components.DotsIndicator
+import com.example.aodes.ui.common.components.ProductCardSection
 import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
 fun PopularSection(items: List<DataCatalog>, onClickCatalog: () -> Unit, onClickProduct: (Int) -> Unit) {
-    val pagerState = rememberPagerState(pageCount = { items.size })
-    val scope = rememberCoroutineScope()
-    val density = LocalDensity.current
-    var maxCardHeight by remember { mutableStateOf(0.dp) }
     val fullText = stringResource(R.string.popular_model)
     val coloredText = stringResource(R.string.popular_home_colored_text)
 
@@ -64,57 +61,11 @@ fun PopularSection(items: List<DataCatalog>, onClickCatalog: () -> Unit, onClick
             fontSize = 26.sp,
             color = MaterialTheme.colorScheme.onBackground
         )
-        HorizontalPager(
-            state = pagerState,
-            pageSize = PageSize.Fill,
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            pageSpacing = 7.dp,
-            modifier = Modifier.fillMaxWidth(),
-            beyondViewportPageCount = 1
-        ) { page ->
-            CatalogCard(
-                item = items[page],
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = maxCardHeight)
-                    .onSizeChanged { size ->
-                        val heightDp = with(density) { size.height.toDp() }
-                        if (heightDp > maxCardHeight)
-                            maxCardHeight = heightDp
-                    },
-                isCatalog = false,
-                onClickProduct = onClickProduct
-            )
-        }
-        DotsIndicator(
-            count = items.size,
-            selectedIndex = pagerState.currentPage,
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(vertical = 15.dp),
-            onDotClick = { index ->
-                scope.launch {
-                    pagerState.animateScrollToPage(index)
-                }
-            }
+
+        ProductCardSection(
+            items = items,
+            onClickCatalog = onClickCatalog,
+            onClickProduct = onClickProduct
         )
-        Button(
-            onClick = onClickCatalog,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onBackground
-            ),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
-        ) {
-            Text(
-                text = stringResource(R.string.popular_home_button_catalog),
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                modifier = Modifier.padding(vertical = 4.dp)
-            )
-        }
     }
 }
