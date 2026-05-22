@@ -61,24 +61,19 @@ fun ProductScreen(dataProduct: DataProductDetail) {
                     rememberIndexColor.intValue = index
                 }
                 ShortBlockCharacteristic(
-                    R.drawable.ic_engine,
                     dataProduct.engineCapacity,
-                    dataProduct.engineCapacityText
-                )
-                ShortBlockCharacteristic(
-                    R.drawable.ic_people,
+                    dataProduct.engineCapacityText,
                     dataProduct.numberSeats,
-                    dataProduct.numberSeatsText
-                )
-                ShortBlockCharacteristic(
-                    R.drawable.ic_warranty,
+                    dataProduct.numberSeatsText,
                     dataProduct.warranty,
-                    dataProduct.warrantyText
+                    dataProduct.warrantyText,
                 )
                 BlockDescription(dataProduct.description)
                 BlockDownloadDocumentation(dataProduct.linkDocumentation)
                 VideoPlayerBlock(dataProduct.videoPreviewImage, dataProduct.videoLink)
-                CharacteristicsBlock(dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>())
+                CharacteristicsBlock(
+                    dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>()
+                )
                 BlockDimensions(
                     dataProduct.pathPhotoDimensions,
                     dataProduct.length,

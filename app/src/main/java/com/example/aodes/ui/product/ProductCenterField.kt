@@ -1,10 +1,5 @@
 package com.example.aodes.ui.product
 
-import android.annotation.SuppressLint
-import android.webkit.WebChromeClient
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import androidx.annotation.OptIn
 import com.example.aodes.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -25,13 +20,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -41,18 +32,39 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.media3.common.MediaItem
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.aodes.utils.openUri
 
 @Composable
-fun ShortBlockCharacteristic(painter: Int, title: String, description: String) {
+fun ShortBlockCharacteristic(
+    engineCapacity: String,
+    engineCapacityText: String,
+    numberSeats: String,
+    numberSeatsText: String,
+    warranty: String,
+    warrantyText: String
+) {
+    ShortCardCharacteristic(
+        R.drawable.ic_engine,
+        engineCapacity,
+        engineCapacityText
+    )
+    ShortCardCharacteristic(
+        R.drawable.ic_people,
+        numberSeats,
+        numberSeatsText
+    )
+    ShortCardCharacteristic(
+        R.drawable.ic_warranty,
+        warranty,
+        warrantyText
+    )
+}
+
+
+@Composable
+private fun ShortCardCharacteristic(painter: Int, title: String, description: String) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
