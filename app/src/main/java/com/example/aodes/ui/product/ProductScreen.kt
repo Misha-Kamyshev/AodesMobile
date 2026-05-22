@@ -17,7 +17,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.aodes.R
 import com.example.aodes.data.model.product.DataProductDetail
 import com.example.aodes.ui.theme.AodesThemeExtras
 import kotlin.collections.emptyList
@@ -38,7 +37,7 @@ fun ProductScreen(dataProduct: DataProductDetail) {
                 .background(AodesThemeExtras.extraColors.heroBackground)
                 .fillMaxWidth()
                 .height(500.dp)
-        ) {}
+        )
         Card(
             modifier = Modifier
                 .padding(top = 50.dp, start = 10.dp, end = 10.dp)
@@ -83,6 +82,7 @@ fun ProductScreen(dataProduct: DataProductDetail) {
                     dataProduct.width
                 )
                 BlockPhotos(dataProduct.photos)
+                BlockMainKey()
             }
         }
     }
