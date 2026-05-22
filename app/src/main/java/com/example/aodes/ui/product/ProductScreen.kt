@@ -22,7 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.product.DataProductDetail
+import com.example.aodes.ui.about.product_advantages.ProductAdvantagesSection
 import com.example.aodes.ui.common.components.CardPeaks
+import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.theme.AodesThemeExtras
 import com.example.aodes.utils.buildAnnotatedText
 import com.example.aodes.utils.openUri
@@ -31,7 +33,10 @@ import kotlin.collections.emptyList
 @Composable
 fun ProductScreen(
     dataProduct: DataProductDetail,
-    onClickDealer: () -> Unit
+    onClickDealer: () -> Unit,
+    onClickWarranty: () -> Unit,
+    onClickBecomeDealer: () -> Unit,
+    onClickPrivacy: () -> Unit
 ) {
     val scrollState = rememberScrollState()
     val rememberIndexColor = remember { mutableIntStateOf(0) }
@@ -133,6 +138,16 @@ fun ProductScreen(
                     onClick = onClickDealer,
                     secondButtonText = stringResource(R.string.second_button_block_other_model),
                     onSecondClick = { openUri(context, "https://t.me/odesfamily") }
+                )
+
+                ProductAdvantagesSection(
+                    onClickDealer = onClickDealer,
+                    onClickWarranty = onClickWarranty,
+                    onClickBecomeDealer = onClickBecomeDealer
+                )
+
+                ContactsSection(
+                    onClickPrivacy = onClickPrivacy
                 )
             }
         }
