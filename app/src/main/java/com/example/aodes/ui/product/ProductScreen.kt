@@ -14,10 +14,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
+import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.data.model.product.DataProductDetail
 import com.example.aodes.ui.about.product_advantages.ProductAdvantagesSection
 import com.example.aodes.ui.common.components.CardPeaks
 import com.example.aodes.ui.common.components.ContactsSection
+import com.example.aodes.ui.common.components.ProductCardSection
 import com.example.aodes.utils.buildAnnotatedText
 import com.example.aodes.utils.openUri
 import kotlin.collections.emptyList
@@ -25,10 +27,12 @@ import kotlin.collections.emptyList
 @Composable
 fun ProductScreen(
     dataProduct: DataProductDetail,
+    dataOtherProduct: List<DataCatalog>,
     onClickDealer: () -> Unit,
     onClickWarranty: () -> Unit,
     onClickBecomeDealer: () -> Unit,
-    onClickPrivacy: () -> Unit
+    onClickPrivacy: () -> Unit,
+    onClickProduct: (Int) -> Unit
 ) {
     val scrollState = rememberScrollState()
     val rememberIndexColor = remember { mutableIntStateOf(0) }
@@ -80,7 +84,7 @@ fun ProductScreen(
         ProductSection(MaterialTheme.colorScheme.surfaceVariant) {
             BlockMainKey()
             CardPeaks(
-                modifier = Modifier.padding(top = 30.dp),
+                modifier = Modifier.padding(top = 30.dp, bottom = 30.dp),
                 title = buildAnnotatedText(
                     fullText = titleSignUp,
                     spans = listOf(
@@ -97,8 +101,10 @@ fun ProductScreen(
         }
 
         ProductSection(MaterialTheme.colorScheme.background) {
-            // TODO Этого блока еще нет
-
+            BlockOtherProduct(
+                dataOtherProduct = dataOtherProduct,
+                onClickProduct = onClickProduct
+            )
         }
 
         ProductSection(MaterialTheme.colorScheme.surfaceVariant) {

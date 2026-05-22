@@ -50,9 +50,10 @@ class FragmentProduct : Fragment() {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 val data by viewModel.productData.observeAsState()
+                val dataOther by viewModel.otherProductData.observeAsState()
 
                 AodesTheme {
-                    if (data == null) {
+                    if (data == null || dataOther == null) {
                         Box(Modifier.fillMaxSize()) {
                             Text(
                                 text = "Ошибка загрузки",
@@ -64,6 +65,7 @@ class FragmentProduct : Fragment() {
                     } else {
                         ProductScreen(
                             dataProduct = data!!,
+                            dataOtherProduct = dataOther!!,
                             onClickDealer = { (activity as FragmentNavigator).openDealer() },
                             onClickPrivacy = {
                                 (activity as FragmentNavigator).openDetailFragment(
@@ -75,7 +77,12 @@ class FragmentProduct : Fragment() {
                                     FragmentWarranty()
                                 )
                             },
-                            onClickBecomeDealer = { }
+                            onClickBecomeDealer = { },
+                            onClickProduct = { idProduct ->
+                                (activity as FragmentNavigator).openDetailFragment(
+                                    newInstance(idProduct)
+                                )
+                            }
                         )
                     }
                 }

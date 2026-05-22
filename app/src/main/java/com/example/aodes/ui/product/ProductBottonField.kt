@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
@@ -27,11 +28,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.constraintlayout.compose.Span
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.aodes.R
+import com.example.aodes.data.model.DataSpanConfig
+import com.example.aodes.data.model.catalog.DataCatalog
 import com.example.aodes.ui.common.components.DotsIndicator
+import com.example.aodes.ui.common.components.ProductCardSection
 import com.example.aodes.ui.theme.DarkBlue
+import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
 
 @Composable
@@ -173,4 +179,36 @@ private fun CardMainKey(image: Int, nameBlock: Int, title: Int, description: Int
             )
         }
     }
+}
+
+@Composable
+fun BlockOtherProduct(dataOtherProduct: List<DataCatalog>, onClickProduct: (Int) -> Unit) {
+    val titleBlock = stringResource(R.string.title_block_other_model)
+    val coloredTitleBlock = stringResource(R.string.colored_title_block_other_model)
+
+    Text(
+        modifier = Modifier.padding(top = 30.dp, bottom = 20.dp),
+        text = buildAnnotatedText(
+            fullText = titleBlock,
+            spans = listOf(
+                DataSpanConfig(
+                    start = 0,
+                    end = coloredTitleBlock.length,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            )
+        ),
+        fontSize = 24.sp,
+        lineHeight = 27.sp,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onBackground
+    )
+
+    ProductCardSection(
+        items = dataOtherProduct,
+        flagButton = false,
+        onClickProduct = onClickProduct
+    )
+
+    Spacer(modifier = Modifier.padding(bottom = 20.dp))
 }
