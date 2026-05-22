@@ -6,8 +6,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -19,7 +17,6 @@ import com.example.aodes.data.model.product.DataProductDetail
 import com.example.aodes.ui.about.product_advantages.ProductAdvantagesSection
 import com.example.aodes.ui.common.components.CardPeaks
 import com.example.aodes.ui.common.components.ContactsSection
-import com.example.aodes.ui.common.components.ProductCardSection
 import com.example.aodes.utils.buildAnnotatedText
 import com.example.aodes.utils.openUri
 import kotlin.collections.emptyList
@@ -35,7 +32,6 @@ fun ProductScreen(
     onClickProduct: (Int) -> Unit
 ) {
     val scrollState = rememberScrollState()
-    val rememberIndexColor = remember { mutableIntStateOf(0) }
     val context = LocalContext.current
 
     val titleSignUp = stringResource(R.string.title_block_card_sign_up)
@@ -46,11 +42,7 @@ fun ProductScreen(
     val coloredTitleSearchDealers = stringResource(R.string.colored_title_block_search_dealers)
 
     Column(modifier = Modifier.verticalScroll(scrollState)) {
-        ProductHeroSection(
-            dataProduct = dataProduct,
-            selectedIndex = rememberIndexColor.intValue,
-            onSelectColor = { index -> rememberIndexColor.intValue = index }
-        )
+        ProductHeroSection(dataProduct = dataProduct)
 
         ProductSection(MaterialTheme.colorScheme.surfaceVariant) {
             ShortBlockCharacteristic(
