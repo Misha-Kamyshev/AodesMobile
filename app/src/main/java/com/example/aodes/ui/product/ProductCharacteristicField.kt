@@ -1,8 +1,6 @@
 package com.example.aodes.ui.product
 
-import android.health.connect.datatypes.units.Length
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -12,10 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,28 +26,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.aodes.R
-import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.theme.LightGrayText
-import com.example.aodes.ui.theme.SecondText
-import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun CharacteristicsBlock(characteristicsList: List<*>) {
     Text(
         modifier = Modifier.padding(top = 20.dp, bottom = 20.dp),
-        text = "Характеристики",
+        text = stringResource(R.string.title_characteristics),
         fontSize = 22.sp,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onBackground
@@ -95,14 +90,18 @@ fun ExpandableInfoBlock(title: String, items: List<*>) {
                     fontSize = 18.sp
                 )
 
-//                Icon(
-//                    imageVector = if (expanded) {
-//                        Icons.Default.KeyboardArrowUp
-//                    } else {
-//                        Icons.Default.KeyboardArrowDown
-//                    },
-//                    contentDescription = null
-//                )
+                Icon(
+                    modifier = Modifier
+                        .size(20.dp)
+                        .align(Alignment.CenterVertically),
+                    painter = if (expanded) {
+                        painterResource(R.drawable.ic_close)
+                    } else {
+                        painterResource(R.drawable.ic_href)
+                    },
+                    contentDescription = stringResource(R.string.ic_open_close),
+                    tint = MaterialTheme.colorScheme.onBackground
+                )
             }
 
             AnimatedVisibility(visible = expanded) {
@@ -145,6 +144,7 @@ fun BlockDimensions(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp)
+            .padding(bottom = 30.dp)
     ) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)

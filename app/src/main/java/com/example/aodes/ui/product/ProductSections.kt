@@ -1,0 +1,71 @@
+package com.example.aodes.ui.product
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.example.aodes.data.model.product.DataProductDetail
+import com.example.aodes.ui.theme.AodesThemeExtras
+
+@Composable
+fun ProductSection(
+    backgroundColor: Color,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(backgroundColor)
+            .padding(horizontal = 10.dp),
+        content = content
+    )
+}
+
+@Composable
+fun ProductHeroSection(
+    dataProduct: DataProductDetail,
+    selectedIndex: Int,
+    onSelectColor: (Int) -> Unit
+) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Box(
+            Modifier
+                .background(AodesThemeExtras.extraColors.heroBackground)
+                .fillMaxWidth()
+                .height(500.dp)
+        )
+        Card(
+            modifier = Modifier
+                .padding(top = 50.dp, start = 10.dp, end = 10.dp)
+                .fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        ) {
+            Column(Modifier.fillMaxWidth()) {
+                MainPhotosProduct(dataProduct.linkPreviewImages, selectedIndex)
+                CardMainInfoProduct(
+                    dataProduct.fullName,
+                    dataProduct.price,
+                    dataProduct.colors,
+                    selectedIndex,
+                    onSelectColor
+                )
+            }
+        }
+    }
+}

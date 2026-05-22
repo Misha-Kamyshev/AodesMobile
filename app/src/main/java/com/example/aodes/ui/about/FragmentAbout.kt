@@ -61,13 +61,15 @@ class FragmentAbout : Fragment() {
                                 is SealedAboutFragment.MarketLeader -> MarketLeaderSection { (activity as? FragmentNavigator)?.openCatalog() }
                                 is SealedAboutFragment.MissionValues -> MissionValuesSection()
                                 is SealedAboutFragment.ProductAdvantages -> ProductAdvantagesSection(
-                                    { (activity as FragmentNavigator).openDealer() },
-                                    {
+                                    onClickDealer = {
+                                        (activity as FragmentNavigator).openDealer()
+                                    },
+                                    onClickWarranty = {
                                         (activity as FragmentNavigator).openDetailFragment(
                                             FragmentWarranty()
                                         )
                                     },
-                                    {} // TODO Сделать фрагмент
+                                    onClickBecomeDealer = {} // TODO Сделать фрагмент
                                 )
 
                                 is SealedAboutFragment.Dealers -> DealerSection {

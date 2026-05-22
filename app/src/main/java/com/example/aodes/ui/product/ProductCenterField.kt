@@ -142,7 +142,9 @@ fun BlockDescription(text: Map<String, Any>) {
 fun VideoPlayerBlock(imagePreview: String, videoLink: String) {
     val context = LocalContext.current
 
-    Box(modifier = Modifier.clickable { openUri(context, videoLink) }) {
+    Box(modifier = Modifier
+        .padding(top = 20.dp)
+        .clickable { openUri(context, videoLink) }) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
                 .data(imagePreview)

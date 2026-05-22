@@ -10,6 +10,10 @@
     
     <string name="ic_blocks">Иконка блока</string>
     <string name="ic_pdf">Иконка PDF-файла</string>
+
+    <string name="title_characteristics">Характеристики</string>
+    <string name="ic_open_close">Иконка открытия и закрытия характеристик</string>
+
     <string name="image_preview_video">Картинка видео</string>
 
     <string name="image_dimensions">Изображение для пока размеров техники</string>
@@ -33,6 +37,11 @@
     <string name="title_block_card_sign_up">Записаться на тест драйв в вашем регионе</string>
     <string name="colored_title_block_card_sign_up">тест драйв</string>
     <string name="button_block_card_sign_up">Записаться</string>
+    
+    <string name="title_block_other_model">Другие модели в линейке</string>
+    <string name="colored_title_block_other_model">Другие модели</string>
+    <string name="button_block_other_model">Найти дилера</string>
+    <string name="second_button_block_other_model">Сообщество в телеграм</string>
     
     <string name="title_block_search_dealers">Поиск дилера AODES в вашем городе</string>
     <string name="colored_title_block_search_dealers">Поиск дилера</string>

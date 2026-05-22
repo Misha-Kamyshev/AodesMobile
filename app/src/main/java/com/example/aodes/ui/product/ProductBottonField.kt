@@ -86,7 +86,7 @@ private fun Photo(linkPhoto: String) {
 @Composable
 fun BlockMainKey() {
     Text(
-        modifier = Modifier.padding(bottom = 15.dp),
+        modifier = Modifier.padding(bottom = 20.dp, top = 30.dp),
         text = stringResource(R.string.title_main_key),
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,

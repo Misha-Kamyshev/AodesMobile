@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.aodes.R
@@ -42,6 +43,7 @@ private data class DataProductAdvantages(
 
 @Composable
 fun ProductAdvantagesSection(
+    paddingHorizontal: Dp = 16.dp,
     onClickDealer: () -> Unit,
     onClickWarranty: () -> Unit,
     onClickBecomeDealer: () -> Unit
@@ -72,17 +74,20 @@ fun ProductAdvantagesSection(
 
     Column(modifier = Modifier.padding(vertical = 35.dp)) {
         data.forEach { item ->
-            CardAdvantagesSection(item)
+            CardAdvantagesSection(paddingHorizontal, item)
         }
     }
 }
 
 @Composable
-private fun CardAdvantagesSection(item: DataProductAdvantages) {
+private fun CardAdvantagesSection(
+    paddingHorizontal: Dp,
+    item: DataProductAdvantages
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = paddingHorizontal)
             .padding(bottom = 20.dp)
             .height(400.dp)
             .clip(RoundedCornerShape(20.dp))

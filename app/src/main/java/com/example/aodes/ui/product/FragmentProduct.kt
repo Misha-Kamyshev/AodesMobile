@@ -17,8 +17,11 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.activityViewModels
+import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.ProductDetailViewModel
+import com.example.aodes.ui.warranty.FragmentWarranty
 import kotlin.getValue
 
 class FragmentProduct : Fragment() {
@@ -59,7 +62,21 @@ class FragmentProduct : Fragment() {
                             )
                         }
                     } else {
-                        ProductScreen(data!!)
+                        ProductScreen(
+                            dataProduct = data!!,
+                            onClickDealer = { (activity as FragmentNavigator).openDealer() },
+                            onClickPrivacy = {
+                                (activity as FragmentNavigator).openDetailFragment(
+                                    FragmentPrivacy()
+                                )
+                            },
+                            onClickWarranty = {
+                                (activity as FragmentNavigator).openDetailFragment(
+                                    FragmentWarranty()
+                                )
+                            },
+                            onClickBecomeDealer = { }
+                        )
                     }
                 }
             }

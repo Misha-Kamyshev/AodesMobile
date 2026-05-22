@@ -1,5 +1,6 @@
 package com.example.aodes.ui.common.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -121,6 +122,7 @@ fun CardPeaks(
                                 containerColor = Color.Transparent,
                                 contentColor = MaterialTheme.colorScheme.onPrimary
                             ),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onPrimary),
                             shape = RoundedCornerShape(100.dp)
                         ) {
                             Text(
