@@ -53,20 +53,27 @@ fun ProductScreen(
                 dataProduct.warranty,
                 dataProduct.warrantyText,
             )
+
             BlockDescription(dataProduct.description)
+
             BlockDownloadDocumentation(dataProduct.linkDocumentation)
-            VideoPlayerBlock(dataProduct.videoPreviewImage, dataProduct.videoLink)
+
+            if (dataProduct.videoPreviewImage != null && dataProduct.videoLink != null)
+                VideoPlayerBlock(dataProduct.videoPreviewImage, dataProduct.videoLink)
+
             CharacteristicsBlock(
                 dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>()
             )
-            BlockDimensions(
-                dataProduct.pathPhotoDimensions,
-                dataProduct.length,
-                dataProduct.height,
-                dataProduct.clearance,
-                dataProduct.wheelBase,
-                dataProduct.width
-            )
+
+            if (dataProduct.pathPhotoDimensions != null)
+                BlockDimensions(
+                    dataProduct.pathPhotoDimensions,
+                    dataProduct.length,
+                    dataProduct.height,
+                    dataProduct.clearance,
+                    dataProduct.wheelBase,
+                    dataProduct.width
+                )
         }
 
         ProductSection(MaterialTheme.colorScheme.background) {

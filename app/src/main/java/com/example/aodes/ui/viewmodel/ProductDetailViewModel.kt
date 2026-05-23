@@ -19,16 +19,23 @@ class ProductDetailViewModel: ViewModel() {
     val otherProductData: LiveData<List<DataCatalog>> = _otherProductData
 
     fun loadData(id: Int) {
-        if ((id == idProduct && _productData.value != null) || isLoading) return
-        idProduct = id
+        if (isLoading) return
+        if (id == idProduct && _productData.value != null) return
         isLoading = true
 
         viewModelScope.launch {
-            val detailProduct = runCatching { ApiClient.apiProduct.getDetailProduct(id) }.getOrNull()
-            val otherProduct = runCatching { ApiClient.apiProduct.getOtherProduct(id) }.getOrNull()
+            try {
+                val detailProduct =
+                    runCatching { ApiClient.apiProduct.getDetailProduct(id) }.getOrNull()
+                val otherProduct =
+                    runCatching { ApiClient.apiProduct.getOtherProduct(id) }.getOrNull()
 
-            detailProduct?.let { _productData.postValue(it) }
-            otherProduct?.let { _otherProductData.postValue(processingDate(it)) }
+                detailProduct?.let { _productData.postValue(it) }
+                otherProduct?.let { _otherProductData.postValue(processingDate(it)) }
+            } finally {
+                idProduct = id
+                isLoading = false
+            }
         }
     }
 }

@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -40,10 +39,10 @@ import com.example.aodes.ui.theme.Transparent
 import androidx.core.graphics.toColorInt
 
 @Composable
-fun MainPhotosProduct(listLinkPhoto: List<String>, selectedIndex: Int) {
+fun MainPhotosProduct(currentPhoto: String) {
     AsyncImage(
         model = ImageRequest.Builder(LocalContext.current)
-            .data(listLinkPhoto[selectedIndex])
+            .data(currentPhoto)
             .crossfade(false)
             .build(),
         contentDescription = stringResource(R.string.image_product),
@@ -114,52 +113,54 @@ fun CardMainInfoProduct(
                     fontSize = 16.sp
                 )
             }
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 15.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    modifier = Modifier.align(Alignment.CenterVertically),
-                    text = stringResource(R.string.product_color_label),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.Bold
-                )
+            if (colors != emptyList<String>()) {
                 Row(
-                    modifier = Modifier.align(Alignment.CenterVertically),
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = 15.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
+                    Text(
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                        text = stringResource(R.string.product_color_label),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                    ) {
 
-                    colors.forEachIndexed { index, color ->
-                        Box(
-                            modifier = Modifier
-                                .padding(6.dp)
-                                .then(
-                                    if (index == selectedIndex) {
-                                        Modifier.border(
+                        colors.forEachIndexed { index, color ->
+                            Box(
+                                modifier = Modifier
+                                    .padding(6.dp)
+                                    .then(
+                                        if (index == selectedIndex) {
+                                            Modifier.border(
+                                                1.dp,
+                                                MaterialTheme.colorScheme.outline,
+                                                CircleShape
+                                            )
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
+                                    .padding(2.dp)
+                                    .clickable { onClickColor(index) }
+                            ) {
+                                Box(
+                                    Modifier
+                                        .size(18.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(color.toColorInt()))
+                                        .border(
                                             1.dp,
                                             MaterialTheme.colorScheme.outline,
                                             CircleShape
                                         )
-                                    } else {
-                                        Modifier
-                                    }
                                 )
-                                .padding(2.dp)
-                                .clickable { onClickColor(index) }
-                        ) {
-                            Box(
-                                Modifier
-                                    .size(18.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(color.toColorInt()))
-                                    .border(
-                                        1.dp,
-                                        MaterialTheme.colorScheme.outline,
-                                        CircleShape
-                                    )
-                            )
+                            }
                         }
                     }
                 }

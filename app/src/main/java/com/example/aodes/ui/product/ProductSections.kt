@@ -11,8 +11,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -35,7 +37,10 @@ fun ProductSection(
 
 @Composable
 fun ProductHeroSection(dataProduct: DataProductDetail) {
-    val rememberIndexColor = remember { mutableIntStateOf(0) }
+    var selectedColorIndex by remember { mutableIntStateOf(0) }
+    val currentImage = dataProduct.linkPreviewImage
+        ?: dataProduct.linkPreviewImages.getOrNull(selectedColorIndex)
+        ?: ""
 
     Box(
         Modifier
@@ -57,13 +62,13 @@ fun ProductHeroSection(dataProduct: DataProductDetail) {
             )
         ) {
             Column(Modifier.fillMaxWidth()) {
-                MainPhotosProduct(dataProduct.linkPreviewImages, rememberIndexColor.intValue)
+                MainPhotosProduct(currentImage)
                 CardMainInfoProduct(
                     dataProduct.fullName,
                     dataProduct.price,
                     dataProduct.colors,
-                    rememberIndexColor.intValue
-                ) { index -> rememberIndexColor.intValue = index }
+                    selectedColorIndex
+                ) { index -> selectedColorIndex = index }
             }
         }
     }

@@ -181,7 +181,7 @@ fun BlockDimensions(
         Text(
             text = clearance,
             modifier = Modifier
-                .padding(bottom = 45.dp, end = 40.dp)
+                .padding(bottom = 45.dp, end = 45.dp)
                 .align(Alignment.BottomCenter)
                 .width(60.dp),
             fontWeight = FontWeight.Bold,

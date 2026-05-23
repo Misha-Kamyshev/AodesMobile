@@ -18,6 +18,8 @@ data class DataCatalog(
     val productStock: Boolean,
     @SerializedName("product_special_price")
     val productSpecialPrice: Boolean,
+    @SerializedName("product_link_preview_image")
+    val productLinkPreviewImage: String?,
     @SerializedName("category_name")
     val categoryName: String,
     @SerializedName("link_preview_images")
