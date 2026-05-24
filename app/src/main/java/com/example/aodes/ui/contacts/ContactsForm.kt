@@ -135,13 +135,13 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
             .padding(horizontal = 10.dp)
     )
     AgreementCheckbox(
-        modifier = Modifier.padding(bottom = 10.dp),
+        modifier = Modifier.padding(bottom = 10.dp, end = 10.dp),
         checkedState = stateCheckedOne,
         onCheckedChange = { stateCheckedOne = it },
         text = textCheckedOne
     )
     AgreementCheckbox(
-        modifier = Modifier.padding(bottom = 30.dp),
+        modifier = Modifier.padding(bottom = 30.dp, end = 10.dp),
         checkedState = stateCheckedTwo,
         onCheckedChange = { stateCheckedTwo = it },
         text = textCheckedTwo

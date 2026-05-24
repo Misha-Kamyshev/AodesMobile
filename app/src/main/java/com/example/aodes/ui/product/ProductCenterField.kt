@@ -129,7 +129,7 @@ fun BlockDescription(text: Map<String, Any>) {
                         modifier = Modifier.padding(bottom = 8.dp),
                         text = text as? String ?: continue,
                         fontSize = 16.sp,
-                        lineHeight = 18.sp,
+                        lineHeight = 19.sp,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                 }

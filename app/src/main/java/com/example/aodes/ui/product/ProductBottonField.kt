@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
@@ -21,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -122,11 +125,15 @@ private fun CardMainKey(image: Int, nameBlock: Int, title: Int, description: Int
     Box(
         modifier = Modifier
             .padding(bottom = 10.dp)
+            .fillMaxWidth()
+            .heightIn(min = 400.dp)
             .clip(RoundedCornerShape(20.dp))
     ) {
         Image(
             painter = painterResource(image),
-            contentDescription = stringResource(R.string.image_background)
+            contentDescription = stringResource(R.string.image_background),
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
         )
         Box(
             modifier = Modifier
@@ -141,27 +148,29 @@ private fun CardMainKey(image: Int, nameBlock: Int, title: Int, description: Int
                     )
                 )
         )
-        Column(
-            Modifier
-                .padding(horizontal = 20.dp)
-                .padding(top = 20.dp)
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(top = 20.dp, start = 20.dp)
+                .clip(RoundedCornerShape(50))
+                .background(MaterialTheme.colorScheme.primary)
         ) {
-            Box(
-                modifier = Modifier
-                    .padding(bottom = 50.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(MaterialTheme.colorScheme.primary)
-            ) {
-                Text(
-                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 10.dp),
-                    text = stringResource(nameBlock),
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
             Text(
-                modifier = Modifier.padding(bottom = 20.dp),
+                modifier = Modifier.padding(horizontal = 15.dp, vertical = 10.dp),
+                text = stringResource(nameBlock),
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 20.dp)
+        ) {
+            Text(
+                modifier = Modifier.fillMaxWidth(),
                 text = stringResource(title),
                 fontWeight = FontWeight.Bold,
                 fontSize = 22.sp,
@@ -169,11 +178,12 @@ private fun CardMainKey(image: Int, nameBlock: Int, title: Int, description: Int
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
-                modifier = Modifier.padding(bottom = 20.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 20.dp),
                 text = stringResource(description),
                 fontSize = 14.sp,
                 lineHeight = 16.sp,
-                textAlign = TextAlign.Justify,
                 color = MaterialTheme.colorScheme.onPrimary
             )
         }

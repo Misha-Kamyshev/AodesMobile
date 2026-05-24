@@ -252,13 +252,6 @@ fun CardMainInfoProduct(
                     ),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
-                    Icon(
-                        modifier = Modifier
-                            .padding(end = 5.dp)
-                            .size(18.dp),
-                        painter = painterResource(R.drawable.ic_heart),
-                        contentDescription = null
-                    )
                     Text(stringResource(R.string.product_button_favorite))
                 }
             }
