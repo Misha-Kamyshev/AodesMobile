@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -38,9 +39,16 @@ fun ProductSection(
 @Composable
 fun ProductHeroSection(dataProduct: DataProductDetail) {
     var selectedColorIndex by remember { mutableIntStateOf(0) }
-    val currentImage = dataProduct.linkPreviewImage
+    val baseImage = dataProduct.linkPreviewImage
         ?: dataProduct.linkPreviewImages.getOrNull(selectedColorIndex)
         ?: ""
+    var selectedPreviewImage by remember { mutableStateOf<String?>(null) }
+
+    val listPreviewImages = listOf(baseImage)
+        .plus(dataProduct.previewOtherPhoto.orEmpty())
+        .filter { it.isNotBlank() }
+        .distinct()
+    val currentImage = selectedPreviewImage ?: baseImage
 
     Box(
         Modifier
@@ -62,13 +70,21 @@ fun ProductHeroSection(dataProduct: DataProductDetail) {
             )
         ) {
             Column(Modifier.fillMaxWidth()) {
-                MainPhotosProduct(currentImage)
+                MainPhotosProduct(
+                    currentImage,
+                    listPreviewImages
+                ) { clickPhoto ->
+                    selectedPreviewImage = if (clickPhoto == baseImage) null else clickPhoto
+                }
+
                 CardMainInfoProduct(
                     dataProduct.fullName,
                     dataProduct.price,
                     dataProduct.colors,
                     selectedColorIndex
-                ) { index -> selectedColorIndex = index }
+                ) { index ->
+                    selectedColorIndex = index
+                }
             }
         }
     }

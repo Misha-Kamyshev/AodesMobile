@@ -54,16 +54,21 @@ fun ProductScreen(
                 dataProduct.warrantyText,
             )
 
-            BlockDescription(dataProduct.description)
+            if (dataProduct.description != null)
+                BlockDescription(dataProduct.description)
 
-            BlockDownloadDocumentation(dataProduct.linkDocumentation)
+            if (!dataProduct.linkDocumentation.isNullOrEmpty()) {
+                BlockDownloadDocumentation(dataProduct.linkDocumentation)
+            }
 
             if (dataProduct.videoPreviewImage != null && dataProduct.videoLink != null)
                 VideoPlayerBlock(dataProduct.videoPreviewImage, dataProduct.videoLink)
 
-            CharacteristicsBlock(
-                dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>()
-            )
+            if (dataProduct.characteristics != null) {
+                CharacteristicsBlock(
+                    dataProduct.characteristics["blocks"] as? List<*> ?: emptyList<String>()
+                )
+            }
 
             if (dataProduct.pathPhotoDimensions != null)
                 BlockDimensions(

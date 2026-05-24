@@ -6,8 +6,8 @@ data class DataProductDetail(
     val price: Int,
     val stock: Boolean,
     val warranty: String,
-    val description: Map<String, Any>,
-    val characteristics: Map<String, Any>,
+    val description: Map<String, Any>?,
+    val characteristics: Map<String, Any>?,
     val photos: List<String>,
     val length: String,
     val height: String,
@@ -40,11 +40,13 @@ data class DataProductDetail(
     @SerializedName("video_link")
     val videoLink: String?,
     @SerializedName("link_documentation")
-    val linkDocumentation: List<Map<String, Any>>,
+    val linkDocumentation: List<Map<String, Any>>?,
     @SerializedName("link_preview_images")
     val linkPreviewImages: List<String>,
     @SerializedName("video_preview_image")
     val videoPreviewImage: String?,
     @SerializedName("link_preview_image")
-    val linkPreviewImage: String?
+    val linkPreviewImage: String?,
+    @SerializedName("preview_other_photo")
+    val previewOtherPhoto: List<String>?
 )

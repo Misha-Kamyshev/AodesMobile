@@ -4,15 +4,19 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -29,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -39,25 +44,69 @@ import com.example.aodes.ui.theme.Transparent
 import androidx.core.graphics.toColorInt
 
 @Composable
-fun MainPhotosProduct(currentPhoto: String) {
+fun MainPhotosProduct(
+    currentPhoto: String,
+    previewImages: List<String>,
+    onClickOtherImage: (String) -> Unit
+) {
+    val stateScroll = rememberScrollState()
+    val carouselImages = previewImages.filter { it.isNotBlank() }.distinct()
+
     AsyncImage(
         model = ImageRequest.Builder(LocalContext.current)
             .data(currentPhoto)
             .crossfade(false)
             .build(),
         contentDescription = stringResource(R.string.image_product),
+        contentScale = ContentScale.Fit,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp)
-            .height(300.dp),
+            .height(250.dp),
     )
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp)
-            .height(50.dp)
-    ) {
-        // TODO тут должно быть n-количество фоток (кликабельных)
+    if (carouselImages.isNotEmpty()) {
+        Row(
+            Modifier
+                .horizontalScroll(stateScroll)
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 10.dp)
+                .height(80.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+        ) {
+            CarouselPhotos(
+                carouselImages,
+                onClickOtherImage,
+                currentPhoto
+            )
+        }
+    }
+}
+
+@Composable
+private fun CarouselPhotos(
+    previewImages: List<String>,
+    onClickOtherImage: (String) -> Unit,
+    currentPhoto: String
+) {
+    previewImages.forEach { photo ->
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(photo)
+                .crossfade(false)
+                .build(),
+            contentDescription = stringResource(R.string.image_product),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .height(80.dp)
+                .aspectRatio(4f / 3f)
+                .clip(RoundedCornerShape(10.dp))
+                .border(
+                    if (currentPhoto == photo) BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+                    else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    RoundedCornerShape(10.dp)
+                )
+                .clickable { onClickOtherImage(photo) }
+        )
     }
 }
 
