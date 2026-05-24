@@ -6,19 +6,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
 import com.example.aodes.data.model.dealers.DataDealersRegion
+import com.example.aodes.ui.common.state.UiState
 import kotlinx.coroutines.launch
 
 class DealersViewModel : ViewModel() {
-    private val _dealersData = MutableLiveData<List<DataDealersRegion>>()
-    val dealersData: LiveData<List<DataDealersRegion>> = _dealersData
+    private val _uiState = MutableLiveData<UiState<List<DataDealersRegion>>>(UiState.Idle)
+    val uiState: LiveData<UiState<List<DataDealersRegion>>> = _uiState
 
-    fun loadData() {
-        if (_dealersData.value != null) return
-
+    fun loadData(force: Boolean = false) {
+        if (!force && (_uiState.value is UiState.Success || _uiState.value is UiState.Loading)) {
+            return
+        }
+        _uiState.value = UiState.Loading
         viewModelScope.launch {
             val dealersList = runCatching { ApiClient.apiDealer.getDealers() }.getOrNull()
-
-            dealersList?.let { _dealersData.postValue(it) }
+            _uiState.postValue(dealersList?.let { UiState.Success(it) } ?: UiState.Error)
         }
     }
 }

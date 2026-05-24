@@ -10,7 +10,9 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import com.example.aodes.ui.common.components.UiStateScreen
 import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.product.FragmentProduct
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.CatalogViewModel
@@ -22,16 +24,12 @@ class FragmentCatalog : Fragment() {
         private const val ARG_ID = "category_id"
         private const val ARG_TITLE = "item_title"
 
-        fun newInstance(
-            id: Int,
-            title: String
-        ): FragmentCatalog {
+        fun newInstance(id: Int, title: String): FragmentCatalog {
             val fragment = FragmentCatalog()
-            val args = Bundle().apply {
+            fragment.arguments = Bundle().apply {
                 putInt(ARG_ID, id)
                 putString(ARG_TITLE, title)
             }
-            fragment.arguments = args
             return fragment
         }
     }
@@ -41,18 +39,25 @@ class FragmentCatalog : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        viewModel.loadData(arguments?.getInt(ARG_ID)!!)
+        val categoryId = requireArguments().getInt(ARG_ID)
+        val title = requireArguments().getString(ARG_TITLE).orEmpty()
+        viewModel.loadData(categoryId)
 
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val data by viewModel.catalogData.observeAsState(emptyList())
+                val state by viewModel.uiState.observeAsState(UiState.Loading)
 
                 AodesTheme {
-                    CatalogScreen(arguments?.getString(ARG_TITLE)!!, data) { idProduct ->
-                        (activity as FragmentNavigator).openDetailFragment(
-                            FragmentProduct.newInstance(idProduct)
-                        )
+                    UiStateScreen(
+                        state = state,
+                        onRetry = { viewModel.loadData(categoryId, force = true) }
+                    ) { data ->
+                        CatalogScreen(title, data) { idProduct ->
+                            (activity as FragmentNavigator).openDetailFragment(
+                                FragmentProduct.newInstance(idProduct)
+                            )
+                        }
                     }
                 }
             }

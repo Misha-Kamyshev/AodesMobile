@@ -46,6 +46,8 @@ import com.example.aodes.R
 import com.example.aodes.data.model.DataSpanConfig
 import com.example.aodes.data.model.parts.DataPart
 import com.example.aodes.ui.common.components.HeaderBlock
+import com.example.aodes.ui.common.components.UiStateScreen
+import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.viewmodel.PartsViewModel
 import com.example.aodes.utils.buildAnnotatedText
 import kotlinx.coroutines.launch
@@ -60,7 +62,9 @@ fun PartsScreen(viewModel: PartsViewModel) {
 
     val parts by viewModel.partsData.observeAsState(emptyList())
     val searchParts by viewModel.searchData.observeAsState(emptyList())
-    val currentList = if (query.isBlank()) parts else searchParts
+    val partsState by viewModel.partsUiState.observeAsState(UiState.Loading)
+    val searchUiState by viewModel.searchUiState.observeAsState(UiState.Success(emptyList()))
+    val currentSize = if (query.isBlank()) parts.size else searchParts.size
 
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -77,7 +81,7 @@ fun PartsScreen(viewModel: PartsViewModel) {
         }
     }
 
-    LaunchedEffect(listState, currentList.size) {
+    LaunchedEffect(listState, currentSize) {
         snapshotFlow {
             val layoutInfo = listState.layoutInfo
             val totalItemsCount = layoutInfo.totalItemsCount
@@ -95,68 +99,81 @@ fun PartsScreen(viewModel: PartsViewModel) {
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)
-        ) {
-            item {
-                HeaderBlock(
-                    title = buildAnnotatedText(
-                        fullText = fullText,
-                        spans = listOf(
-                            DataSpanConfig(
-                                start = fullText.indexOf(coloredText),
-                                end = fullText.length,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        )
-                    ),
-                    painter = painterResource(R.drawable.bg_banner_parts)
-                )
-            }
-            item {
-                SearchParts(query, searchState)
-            }
-            item {
-                HeaderCardParts()
-            }
+    val currentState = if (query.isBlank()) partsState else searchUiState
 
-            itemsIndexed(
-                items = currentList,
-                key = { _, item -> item.idPart }
-            ) { index, item ->
-                CardParts(
-                    item = item,
-                    backgroundColor =
-                        if (index % 2 == 0) MaterialTheme.colorScheme.surfaceVariant
-                        else MaterialTheme.colorScheme.surface,
-                    isLast = index == currentList.lastIndex
-                )
+    UiStateScreen(
+        state = currentState,
+        onRetry = {
+            if (query.isBlank()) {
+                viewModel.loadFirstPage(force = true)
+            } else {
+                viewModel.startSearch(query, force = true)
             }
         }
-        Button(
-            onClick = {
-                scope.launch {
-                    listState.animateScrollToItem(0)
+    ) { currentList ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                item {
+                    HeaderBlock(
+                        title = buildAnnotatedText(
+                            fullText = fullText,
+                            spans = listOf(
+                                DataSpanConfig(
+                                    start = fullText.indexOf(coloredText),
+                                    end = fullText.length,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            )
+                        ),
+                        painter = painterResource(R.drawable.bg_banner_parts)
+                    )
                 }
-            },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 30.dp, bottom = 30.dp)
-                .size(50.dp),
-            contentPadding = PaddingValues(0.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ),
-            shape = CircleShape
-        ) {
-            Icon(
-                modifier = Modifier.size(30.dp),
-                painter = painterResource(R.drawable.ic_arrow_up),
-                contentDescription = null
-            )
+                item {
+                    SearchParts(query, searchState)
+                }
+                item {
+                    HeaderCardParts()
+                }
+
+                itemsIndexed(
+                    items = currentList,
+                    key = { _, item -> item.idPart }
+                ) { index, item ->
+                    CardParts(
+                        item = item,
+                        backgroundColor =
+                            if (index % 2 == 0) MaterialTheme.colorScheme.surfaceVariant
+                            else MaterialTheme.colorScheme.surface,
+                        isLast = index == currentList.lastIndex
+                    )
+                }
+            }
+            Button(
+                onClick = {
+                    scope.launch {
+                        listState.animateScrollToItem(0)
+                    }
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 30.dp, bottom = 30.dp)
+                    .size(50.dp),
+                contentPadding = PaddingValues(0.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
+                shape = CircleShape
+            ) {
+                Icon(
+                    modifier = Modifier.size(30.dp),
+                    painter = painterResource(R.drawable.ic_arrow_up),
+                    contentDescription = null
+                )
+            }
         }
     }
 }

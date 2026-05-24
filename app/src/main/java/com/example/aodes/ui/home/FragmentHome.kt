@@ -19,8 +19,10 @@ import com.example.aodes.ui.catalog.FragmentCatalog
 import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.DealerSection
 import com.example.aodes.ui.common.components.NewsSection
+import com.example.aodes.ui.common.components.UiStateScreen
 import com.example.aodes.ui.common.components.VideoSection
 import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
@@ -39,52 +41,55 @@ class FragmentHome : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         viewModel.loadData()
-        return ComposeView(requireContext()).apply {
 
+        return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val data by viewModel.homeData.observeAsState(emptyList())
+                val state by viewModel.uiState.observeAsState(UiState.Loading)
 
                 AodesTheme {
-                    Column(
-                        modifier = Modifier.verticalScroll(rememberScrollState())
-                    ) {
-                        data.forEach { block ->
-                            when (block) {
-                                is SealedHomeFragment.Header -> HeaderHomeScreen(
-                                    { (activity as FragmentNavigator).openCatalog() },
-                                    { (activity as FragmentNavigator).openDealer() }
-                                )
-
-                                is SealedHomeFragment.Categories -> CategoriesSection(
-                                    block.items
-                                ) { id, name ->
-                                    (activity as FragmentNavigator).openDetailFragment(
-                                        FragmentCatalog.newInstance(id, name)
+                    UiStateScreen(
+                        state = state,
+                        onRetry = { viewModel.loadData(force = true) }
+                    ) { data ->
+                        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                            data.forEach { block ->
+                                when (block) {
+                                    is SealedHomeFragment.Header -> HeaderHomeScreen(
+                                        { (activity as FragmentNavigator).openCatalog() },
+                                        { (activity as FragmentNavigator).openDealer() }
                                     )
-                                }
 
-                                is SealedHomeFragment.Discount -> DiscountSection(block.items)
-                                is SealedHomeFragment.Popular -> PopularSection(
-                                    block.items,
-                                    { (activity as FragmentNavigator).openCatalog() },
-                                    { idProduct ->
+                                    is SealedHomeFragment.Categories -> CategoriesSection(
+                                        block.items
+                                    ) { id, name ->
                                         (activity as FragmentNavigator).openDetailFragment(
-                                            FragmentProduct.newInstance(idProduct)
+                                            FragmentCatalog.newInstance(id, name)
                                         )
                                     }
-                                )
 
-                                is SealedHomeFragment.Dealers -> DealerSection()
-                                { (activity as FragmentNavigator).openDealer() }
-
-                                is SealedHomeFragment.Videos -> VideoSection(block.items)
-
-                                is SealedHomeFragment.News -> NewsSection(block.items)
-                                is SealedHomeFragment.Contacts -> ContactsSection {
-                                    (activity as FragmentNavigator).openDetailFragment(
-                                        FragmentPrivacy()
+                                    is SealedHomeFragment.Discount -> DiscountSection(block.items)
+                                    is SealedHomeFragment.Popular -> PopularSection(
+                                        block.items,
+                                        { (activity as FragmentNavigator).openCatalog() },
+                                        { idProduct ->
+                                            (activity as FragmentNavigator).openDetailFragment(
+                                                FragmentProduct.newInstance(idProduct)
+                                            )
+                                        }
                                     )
+
+                                    is SealedHomeFragment.Dealers -> DealerSection {
+                                        (activity as FragmentNavigator).openDealer()
+                                    }
+
+                                    is SealedHomeFragment.Videos -> VideoSection(block.items)
+                                    is SealedHomeFragment.News -> NewsSection(block.items)
+                                    is SealedHomeFragment.Contacts -> ContactsSection {
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentPrivacy()
+                                        )
+                                    }
                                 }
                             }
                         }

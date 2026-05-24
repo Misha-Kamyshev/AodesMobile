@@ -25,8 +25,10 @@ import com.example.aodes.ui.about.production.ProductionSection
 import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.DealerSection
 import com.example.aodes.ui.common.components.NewsSection
+import com.example.aodes.ui.common.components.UiStateScreen
 import com.example.aodes.ui.common.components.VideoSection
 import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.dealers.FragmentDealers
 import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
@@ -46,44 +48,50 @@ class FragmentAbout : Fragment() {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val data by viewModel.aboutData.observeAsState(emptyList())
+                val state by viewModel.uiState.observeAsState(UiState.Loading)
 
                 AodesTheme {
-                    Column(
-                        modifier = Modifier.verticalScroll(rememberScrollState())
-                    ) {
-                        data.forEach { block ->
-                            when (block) {
-                                is SealedAboutFragment.Header -> HeaderAboutSection()
-                                is SealedAboutFragment.BrandHistory -> BrandHistorySection()
-                                is SealedAboutFragment.Production -> ProductionSection()
-                                is SealedAboutFragment.AodesRussia -> AodesRussiaSection()
-                                is SealedAboutFragment.MarketLeader -> MarketLeaderSection { (activity as? FragmentNavigator)?.openCatalog() }
-                                is SealedAboutFragment.MissionValues -> MissionValuesSection()
-                                is SealedAboutFragment.ProductAdvantages -> ProductAdvantagesSection(
-                                    onClickDealer = {
-                                        (activity as FragmentNavigator).openDealer()
-                                    },
-                                    onClickWarranty = {
+                    UiStateScreen(
+                        state = state,
+                        onRetry = { viewModel.loadData(force = true) }
+                    ) { data ->
+                        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                            data.forEach { block ->
+                                when (block) {
+                                    is SealedAboutFragment.Header -> HeaderAboutSection()
+                                    is SealedAboutFragment.BrandHistory -> BrandHistorySection()
+                                    is SealedAboutFragment.Production -> ProductionSection()
+                                    is SealedAboutFragment.AodesRussia -> AodesRussiaSection()
+                                    is SealedAboutFragment.MarketLeader -> MarketLeaderSection {
+                                        (activity as? FragmentNavigator)?.openCatalog()
+                                    }
+
+                                    is SealedAboutFragment.MissionValues -> MissionValuesSection()
+                                    is SealedAboutFragment.ProductAdvantages -> ProductAdvantagesSection(
+                                        onClickDealer = {
+                                            (activity as FragmentNavigator).openDealer()
+                                        },
+                                        onClickWarranty = {
+                                            (activity as FragmentNavigator).openDetailFragment(
+                                                FragmentWarranty()
+                                            )
+                                        },
+                                        onClickBecomeDealer = {}
+                                    )
+
+                                    is SealedAboutFragment.Dealers -> DealerSection {
                                         (activity as FragmentNavigator).openDetailFragment(
-                                            FragmentWarranty()
+                                            FragmentDealers()
                                         )
-                                    },
-                                    onClickBecomeDealer = {} // TODO Сделать фрагмент
-                                )
+                                    }
 
-                                is SealedAboutFragment.Dealers -> DealerSection {
-                                    (activity as FragmentNavigator).openDetailFragment(
-                                        FragmentDealers()
-                                    )
-                                }
-
-                                is SealedAboutFragment.Videos -> VideoSection(block.items)
-                                is SealedAboutFragment.News -> NewsSection(block.items)
-                                is SealedAboutFragment.Contacts -> ContactsSection {
-                                    (activity as FragmentNavigator).openDetailFragment(
-                                        FragmentPrivacy()
-                                    )
+                                    is SealedAboutFragment.Videos -> VideoSection(block.items)
+                                    is SealedAboutFragment.News -> NewsSection(block.items)
+                                    is SealedAboutFragment.Contacts -> ContactsSection {
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentPrivacy()
+                                        )
+                                    }
                                 }
                             }
                         }

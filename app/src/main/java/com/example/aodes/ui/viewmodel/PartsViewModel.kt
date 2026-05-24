@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
 import com.example.aodes.data.model.parts.DataLastPart
 import com.example.aodes.data.model.parts.DataPart
+import com.example.aodes.ui.common.state.UiState
 import kotlinx.coroutines.launch
 
 class PartsViewModel : ViewModel() {
@@ -15,6 +16,13 @@ class PartsViewModel : ViewModel() {
 
     private val _searchData = MutableLiveData<List<DataPart>>(emptyList())
     val searchData: LiveData<List<DataPart>> = _searchData
+
+    private val _partsUiState = MutableLiveData<UiState<List<DataPart>>>(UiState.Idle)
+    val partsUiState: LiveData<UiState<List<DataPart>>> = _partsUiState
+
+    private val _searchUiState =
+        MutableLiveData<UiState<List<DataPart>>>(UiState.Success(emptyList()))
+    val searchUiState: LiveData<UiState<List<DataPart>>> = _searchUiState
 
     private var isLoading = false
     private var isNextData = true
@@ -25,8 +33,16 @@ class PartsViewModel : ViewModel() {
     private var searchNextCursor: DataLastPart? = null
     private var currentSearchQuery: String? = null
 
-    fun loadFirstPage() {
-        if (_partsData.value?.isNotEmpty() == true) return
+    fun loadFirstPage(force: Boolean = false) {
+        if (force) {
+            nextCursor = null
+            isNextData = true
+            _partsData.value = emptyList()
+            _partsUiState.value = UiState.Loading
+        } else if (_partsData.value?.isNotEmpty() == true) {
+            return
+        }
+
         loadNextPage()
     }
 
@@ -36,6 +52,11 @@ class PartsViewModel : ViewModel() {
         viewModelScope.launch {
             isLoading = true
 
+            val currentItems = _partsData.value.orEmpty()
+            if (currentItems.isEmpty()) {
+                _partsUiState.postValue(UiState.Loading)
+            }
+
             val partsList = runCatching {
                 ApiClient.apiParts.getParts(
                     limit = 50,
@@ -44,25 +65,28 @@ class PartsViewModel : ViewModel() {
                 )
             }.getOrNull()
 
-            partsList?.let {
-                val currentItems = _partsData.value.orEmpty()
-                _partsData.value = currentItems + it.items
-
-                nextCursor = it.lastPart
-                isNextData = it.isNextData
+            if (partsList != null) {
+                val updatedItems = currentItems + partsList.items
+                _partsData.value = updatedItems
+                _partsUiState.value = UiState.Success(updatedItems)
+                nextCursor = partsList.lastPart
+                isNextData = partsList.isNextData
+            } else if (currentItems.isEmpty()) {
+                _partsUiState.value = UiState.Error
             }
 
             isLoading = false
         }
     }
 
-    fun startSearch(query: String) {
-        if (currentSearchQuery == query && _searchData.value?.isNotEmpty() == true) return
+    fun startSearch(query: String, force: Boolean = false) {
+        if (!force && currentSearchQuery == query && _searchData.value?.isNotEmpty() == true) return
 
         currentSearchQuery = query
         searchNextCursor = null
         searchIsNextData = true
         _searchData.value = emptyList()
+        _searchUiState.value = UiState.Loading
 
         loadNextSearchPage()
     }
@@ -74,6 +98,11 @@ class PartsViewModel : ViewModel() {
         viewModelScope.launch {
             searchIsLoading = true
 
+            val currentItems = _searchData.value.orEmpty()
+            if (currentItems.isEmpty()) {
+                _searchUiState.postValue(UiState.Loading)
+            }
+
             val partsList = runCatching {
                 ApiClient.apiParts.getPartsSearch(
                     limit = 100,
@@ -83,12 +112,14 @@ class PartsViewModel : ViewModel() {
                 )
             }.getOrNull()
 
-            partsList?.let {
-                val currentItems = _searchData.value.orEmpty()
-                _searchData.value = currentItems + it.items
-
-                searchNextCursor = it.lastPart
-                searchIsNextData = it.isNextData
+            if (partsList != null) {
+                val updatedItems = currentItems + partsList.items
+                _searchData.value = updatedItems
+                _searchUiState.value = UiState.Success(updatedItems)
+                searchNextCursor = partsList.lastPart
+                searchIsNextData = partsList.isNextData
+            } else if (currentItems.isEmpty()) {
+                _searchUiState.value = UiState.Error
             }
 
             searchIsLoading = false
@@ -100,5 +131,6 @@ class PartsViewModel : ViewModel() {
         _searchData.value = emptyList()
         searchNextCursor = null
         searchIsNextData = true
+        _searchUiState.value = UiState.Success(emptyList())
     }
 }

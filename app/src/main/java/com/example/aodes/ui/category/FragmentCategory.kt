@@ -12,7 +12,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.example.aodes.data.model.catalog.DataCategoryFragment
 import com.example.aodes.ui.catalog.FragmentCatalog
+import com.example.aodes.ui.common.components.UiStateScreen
 import com.example.aodes.ui.common.navigator.FragmentNavigator
+import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.CategoryViewModel
 
@@ -29,10 +31,15 @@ class FragmentCategory : Fragment() {
         return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val data by viewModel.categoryData.observeAsState(emptyList())
+                val state by viewModel.uiState.observeAsState(UiState.Loading)
 
                 AodesTheme {
-                    CategoryScreen(data, ::openCatalog)
+                    UiStateScreen(
+                        state = state,
+                        onRetry = { viewModel.loadData(force = true) }
+                    ) { data ->
+                        CategoryScreen(data, ::openCatalog)
+                    }
                 }
             }
         }

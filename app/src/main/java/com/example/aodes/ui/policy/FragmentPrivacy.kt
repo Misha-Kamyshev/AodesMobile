@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import com.example.aodes.ui.common.components.UiStateScreen
+import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.PrivacyViewModel
 
@@ -22,13 +24,19 @@ class FragmentPrivacy : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         viewModel.loadData()
-        return ComposeView(requireContext()).apply {
 
+        return ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
-                val data by viewModel.privacyData.observeAsState(null)
+                val state by viewModel.uiState.observeAsState(UiState.Loading)
+
                 AodesTheme {
-                    data?.let { PolicyScreen(it.blocks, it.redaction) }
+                    UiStateScreen(
+                        state = state,
+                        onRetry = { viewModel.loadData(force = true) }
+                    ) { data ->
+                        PolicyScreen(data.blocks, data.redaction)
+                    }
                 }
             }
         }

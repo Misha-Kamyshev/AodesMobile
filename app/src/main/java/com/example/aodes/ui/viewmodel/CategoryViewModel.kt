@@ -6,18 +6,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.aodes.data.api.ApiClient
 import com.example.aodes.data.model.catalog.DataCategoryFragment
+import com.example.aodes.ui.common.state.UiState
 import kotlinx.coroutines.launch
 
 class CategoryViewModel : ViewModel() {
-    private val _categoryData = MutableLiveData<List<DataCategoryFragment>>()
-    val categoryData: LiveData<List<DataCategoryFragment>> = _categoryData
+    private val _uiState =
+        MutableLiveData<UiState<List<DataCategoryFragment>>>(UiState.Idle)
+    val uiState: LiveData<UiState<List<DataCategoryFragment>>> = _uiState
 
-    fun loadData() {
-        if (_categoryData.value != null) return
+    fun loadData(force: Boolean = false) {
+        if (!force && (_uiState.value is UiState.Success || _uiState.value is UiState.Loading)) {
+            return
+        }
+        _uiState.value = UiState.Loading
         viewModelScope.launch {
             val categoryList = runCatching { ApiClient.apiCatalog.getCategories() }.getOrNull()
-
-            categoryList?.let { _categoryData.postValue(it) }
+            _uiState.postValue(categoryList?.let { UiState.Success(it) } ?: UiState.Error)
         }
     }
 }
