@@ -12,10 +12,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import com.example.aodes.R
 import com.example.aodes.data.model.news.DataNews
+import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.ui.common.components.NewsCard
 
 @Composable
-fun NewsScreen(items: List<DataNews>) {
+fun NewsScreen(items: List<DataNews>, onClickNews: (Int) -> Unit, onClickPrivacy: () -> Unit) {
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item {
             HeaderBlock(
@@ -25,7 +26,10 @@ fun NewsScreen(items: List<DataNews>) {
             )
         }
         items(items) { item ->
-            NewsCard(item)
+            NewsCard(item = item, onClickNews = onClickNews)
+        }
+        item {
+            ContactsSection(onClickPrivacy = onClickPrivacy)
         }
     }
 }

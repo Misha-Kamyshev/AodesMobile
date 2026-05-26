@@ -18,6 +18,9 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import com.example.aodes.R
+import com.example.aodes.ui.common.components.AgreementCheckbox
+import com.example.aodes.ui.common.components.Dropdown
+import com.example.aodes.ui.common.components.TextInput
 
 @Composable
 fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {

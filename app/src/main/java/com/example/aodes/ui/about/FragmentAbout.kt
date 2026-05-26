@@ -30,6 +30,7 @@ import com.example.aodes.ui.common.components.VideoSection
 import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.common.state.UiState
 import com.example.aodes.ui.dealers.FragmentDealers
+import com.example.aodes.ui.newsDetail.FragmentNewsDetail
 import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.AboutViewModel
@@ -86,7 +87,13 @@ class FragmentAbout : Fragment() {
                                     }
 
                                     is SealedAboutFragment.Videos -> VideoSection(block.items)
-                                    is SealedAboutFragment.News -> NewsSection(block.items)
+
+                                    is SealedAboutFragment.News -> NewsSection(block.items) { idNews ->
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentNewsDetail.newInstance(idNews)
+                                        )
+                                    }
+
                                     is SealedAboutFragment.Contacts -> ContactsSection {
                                         (activity as FragmentNavigator).openDetailFragment(
                                             FragmentPrivacy()

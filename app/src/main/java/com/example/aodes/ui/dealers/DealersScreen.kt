@@ -173,7 +173,7 @@ private fun DealerCard(dealer: DataDealers) {
                 Text(text = dealer.dealerName, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Image(
                     painter = painterResource(R.drawable.favicon_aodes),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.favicon_aodes),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))

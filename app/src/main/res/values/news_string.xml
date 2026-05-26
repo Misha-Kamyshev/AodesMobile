@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_news_footer_form">Будь в курсе новых акций</string>
+    <string name="colored_title_news_footer_form">Будь в курсе</string>
+    <string name="description_news_footer_form">Подпишитесь на рассылку новых акций и предложений AODES</string>
+    <string name="placeholder_news_footer_form">Ваш адрес эл. почты</string>
+    <string name="button_news_footer_form">Подписаться</string>
+    <string name="checkbox_news_footer_form">Я даю согласие на обработку персональных данных </string>
+    <string name="error_checkbox_news_footer_form">Вы не дали согласие на обработку персональных данных</string>
+    <string name="error_email_news_footer_form">Эл.почта введена с ошибкой</string>
+    <string name="ok_news_footer_form">Подписка успешно оформлена.\nСпасибо!</string>
+</resources>

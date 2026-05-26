@@ -27,6 +27,7 @@ import com.example.aodes.ui.home.categories.CategoriesSection
 import com.example.aodes.ui.home.discount.DiscountSection
 import com.example.aodes.ui.home.header.HeaderHomeScreen
 import com.example.aodes.ui.home.popularModel.PopularSection
+import com.example.aodes.ui.newsDetail.FragmentNewsDetail
 import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.product.FragmentProduct
 import com.example.aodes.ui.theme.AodesTheme
@@ -84,7 +85,13 @@ class FragmentHome : Fragment() {
                                     }
 
                                     is SealedHomeFragment.Videos -> VideoSection(block.items)
-                                    is SealedHomeFragment.News -> NewsSection(block.items)
+
+                                    is SealedHomeFragment.News -> NewsSection(block.items) { idNews ->
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentNewsDetail.newInstance(idNews)
+                                        )
+                                    }
+
                                     is SealedHomeFragment.Contacts -> ContactsSection {
                                         (activity as FragmentNavigator).openDetailFragment(
                                             FragmentPrivacy()

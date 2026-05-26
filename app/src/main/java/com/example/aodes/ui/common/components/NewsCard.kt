@@ -1,6 +1,7 @@
 package com.example.aodes.ui.common.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,18 +28,19 @@ import com.example.aodes.R
 import com.example.aodes.data.model.news.DataNews
 
 @Composable
-fun NewsCard(item: DataNews, modifier: Modifier = Modifier) {
+fun NewsCard(item: DataNews, modifier: Modifier = Modifier, onClickNews: (Int) -> Unit) {
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 4.dp, end = 4.dp, bottom = 5.dp),
+            .padding(start = 8.dp, end = 8.dp, top = 10.dp)
+            .clickable { onClickNews(item.id) },
         shape = RoundedCornerShape(20.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         colors = CardDefaults.cardColors(
             containerColor = Color.Transparent
         )
     ) {
-        Column (modifier = Modifier.padding(20.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
                     .data(item.previewImage)

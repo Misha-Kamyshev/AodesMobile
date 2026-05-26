@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">test</string>
+    <string name="favicon_aodes">Иконка компании</string>
+    <string name="aodes">AODES</string>
 </resources>

@@ -26,7 +26,7 @@ import com.example.aodes.data.model.news.DataNews
 import kotlinx.coroutines.launch
 
 @Composable
-fun NewsSection(items: List<DataNews>) {
+fun NewsSection(items: List<DataNews>, onClickNews: (Int) -> Unit) {
     val pagerState = rememberPagerState(pageCount = { items.size })
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -43,14 +43,15 @@ fun NewsSection(items: List<DataNews>) {
                 beyondViewportPageCount = 1
             ) { page ->
                 NewsCard(
-                    items[page],
+                    item = items[page],
                     modifier = Modifier
                         .heightIn(min = maxCardHeight)
                         .onSizeChanged { size ->
                             val heightDp = with(density) { size.height.toDp() }
                             if (heightDp > maxCardHeight)
                                 maxCardHeight = heightDp
-                        }
+                        },
+                    onClickNews = onClickNews
                 )
             }
             DotsIndicator(
