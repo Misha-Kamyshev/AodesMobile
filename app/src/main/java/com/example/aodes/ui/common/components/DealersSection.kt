@@ -25,9 +25,9 @@ import com.example.aodes.utils.buildAnnotatedText
 
 @Composable
 fun DealerSection(onClickDealer: () -> Unit) {
-    val titleDealerCard = stringResource(R.string.dealers_section_card_title)
-    val coloredDealerCard = stringResource(R.string.colored_dealers_section_card_title)
-    val startColoredDealerCard = titleDealerCard.indexOf(coloredDealerCard)
+//    val titleDealerCard = stringResource(R.string.dealers_section_card_title)
+//    val coloredDealerCard = stringResource(R.string.colored_dealers_section_card_title)
+//    val startColoredDealerCard = titleDealerCard.indexOf(coloredDealerCard)
 
     Box(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant)) {
         Column(
@@ -96,21 +96,20 @@ fun DealerSection(onClickDealer: () -> Unit) {
                 contentDescription = stringResource(R.string.image_map),
                 contentScale = ContentScale.Fit
             )
-            CardPeaks(
-                title = buildAnnotatedText(
-                    fullText = titleDealerCard,
-                    spans = listOf(
-                        DataSpanConfig(
-                            start = startColoredDealerCard,
-                            end = startColoredDealerCard + coloredDealerCard.length,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    )
-                ),
-                description = stringResource(R.string.dealers_section_card_description),
-                buttonText = stringResource(R.string.dealers_section_card_button)
-                // TODO
-            )
+//            CardPeaks(
+//                title = buildAnnotatedText(
+//                    fullText = titleDealerCard,
+//                    spans = listOf(
+//                        DataSpanConfig(
+//                            start = startColoredDealerCard,
+//                            end = startColoredDealerCard + coloredDealerCard.length,
+//                            color = MaterialTheme.colorScheme.primary
+//                        )
+//                    )
+//                ),
+//                description = stringResource(R.string.dealers_section_card_description),
+//                buttonText = stringResource(R.string.dealers_section_card_button)
+//            )
         }
     }
 }
