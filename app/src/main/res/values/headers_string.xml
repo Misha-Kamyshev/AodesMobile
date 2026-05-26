@@ -44,4 +44,6 @@
 
     <string name="agreement_title_header">Согласие на обработку персональных данных</string>
     <string name="agreement_colored_header">персональных данных</string>
+
+    <string name="become_dealer_title_header">Стать дилером</string>
 </resources>

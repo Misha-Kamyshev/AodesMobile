@@ -22,4 +22,12 @@
     <string name="colored_dealers_section_card_title">дилером AODES</string>
     <string name="dealers_section_card_description">Заполните короткую анкету на предоставление дилерства</string>
     <string name="dealers_section_card_button">Стать дилером</string>
+
+    <string name="become_dealer_title">Хотите стать дилером?</string>
+    <string name="become_dealer_text_1">В рамках рассмотрения запроса на предоставление дилерства мы просим вас заполнить короткую анкету, которую можно скачать по ссылке ниже и после заполнения выслать ее на эл. адрес: info@aodes-mdv.ru.</string>
+    <string name="become_dealer_link">Форма запроса потенциального дилера AODES</string>
+    <string name="become_dealer_size">58Kb</string>
+    <string name="become_dealer_text_2">После отправки запроса мы свяжемся с вами в течение 7 рабочих дней.</string>
+
+    <string name="ic_word">Иконка word-файла</string>
 </resources>
