@@ -48,7 +48,7 @@ import com.example.aodes.ui.common.components.DotsIndicator
 import kotlinx.coroutines.launch
 
 @Composable
-fun DiscountSection(items: List<DataNews>) {
+fun DiscountSection(items: List<DataNews>, onClickDiscount: (Int) -> Unit) {
     val pagerState = rememberPagerState(pageCount = { items.size })
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -66,7 +66,7 @@ fun DiscountSection(items: List<DataNews>) {
             ) { page ->
                 DiscountCard(
                     item = items[page],
-                    onClick = {},
+                    onClick = onClickDiscount,
                     modifier = Modifier.fillMaxWidth()
                         .heightIn(min = maxCardHeight)
                         .onSizeChanged { size ->
@@ -96,7 +96,7 @@ fun DiscountSection(items: List<DataNews>) {
 @Composable
 private fun DiscountCard(
     item: DataNews,
-    onClick: () -> Unit,
+    onClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val cardShape = RoundedCornerShape(25.dp)
@@ -154,7 +154,7 @@ private fun DiscountCard(
             )
         }
         Button(
-            onClick = onClick,
+            onClick = { onClick(item.id) },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 32.dp)

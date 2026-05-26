@@ -69,13 +69,18 @@ class FragmentHome : Fragment() {
                                         )
                                     }
 
-                                    is SealedHomeFragment.Discount -> DiscountSection(block.items)
+                                    is SealedHomeFragment.Discount -> DiscountSection(block.items) {
+                                        (activity as FragmentNavigator).openDetailFragment(
+                                            FragmentNewsDetail.newInstance(it)
+                                        )
+                                    }
+
                                     is SealedHomeFragment.Popular -> PopularSection(
                                         block.items,
                                         { (activity as FragmentNavigator).openCatalog() },
-                                        { idProduct ->
+                                        {
                                             (activity as FragmentNavigator).openDetailFragment(
-                                                FragmentProduct.newInstance(idProduct)
+                                                FragmentProduct.newInstance(it)
                                             )
                                         }
                                     )
@@ -86,9 +91,9 @@ class FragmentHome : Fragment() {
 
                                     is SealedHomeFragment.Videos -> VideoSection(block.items)
 
-                                    is SealedHomeFragment.News -> NewsSection(block.items) { idNews ->
+                                    is SealedHomeFragment.News -> NewsSection(block.items) {
                                         (activity as FragmentNavigator).openDetailFragment(
-                                            FragmentNewsDetail.newInstance(idNews)
+                                            FragmentNewsDetail.newInstance(it)
                                         )
                                     }
 
