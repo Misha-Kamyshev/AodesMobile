@@ -1,13 +1,17 @@
 package com.example.aodes.ui.product
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.aodes.R
@@ -18,7 +22,7 @@ import com.example.aodes.ui.about.product_advantages.ProductAdvantagesSection
 import com.example.aodes.ui.common.components.CardPeaks
 import com.example.aodes.ui.common.components.ContactsSection
 import com.example.aodes.utils.buildAnnotatedText
-import com.example.aodes.utils.openUri
+import kotlinx.coroutines.launch
 import kotlin.collections.emptyList
 
 @Composable
@@ -29,20 +33,28 @@ fun ProductScreen(
     onClickWarranty: () -> Unit,
     onClickBecomeDealer: () -> Unit,
     onClickPrivacy: () -> Unit,
+    onClickAgreement: () -> Unit,
     onClickProduct: (Int) -> Unit
 ) {
     val scrollState = rememberScrollState()
-    val context = LocalContext.current
 
     val titleSignUp = stringResource(R.string.title_block_card_sign_up)
     val coloredTitleSignUp = stringResource(R.string.colored_title_block_card_sign_up)
     val startColoredTitleSignUp = titleSignUp.indexOf(coloredTitleSignUp)
 
-    val titleSearchDealers = stringResource(R.string.title_block_search_dealers)
-    val coloredTitleSearchDealers = stringResource(R.string.colored_title_block_search_dealers)
+    val scope = rememberCoroutineScope()
+    val orderFormRequester = remember { BringIntoViewRequester() }
 
     Column(modifier = Modifier.verticalScroll(scrollState)) {
-        ProductHeroSection(dataProduct = dataProduct)
+        ProductHeroSection(
+            dataProduct = dataProduct,
+            onClickDealer = onClickDealer,
+            onClickOrder = {
+                scope.launch {
+                    orderFormRequester.bringIntoView()
+                }
+            }
+        )
 
         ProductSection(MaterialTheme.colorScheme.surfaceVariant) {
             ShortBlockCharacteristic(
@@ -112,23 +124,16 @@ fun ProductScreen(
         }
 
         ProductSection(MaterialTheme.colorScheme.surfaceVariant) {
-            CardPeaks(
-                modifier = Modifier.padding(top = 30.dp, bottom = 20.dp),
-                title = buildAnnotatedText(
-                    fullText = titleSearchDealers,
-                    spans = listOf(
-                        DataSpanConfig(
-                            start = 0,
-                            end = coloredTitleSearchDealers.length,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    )
-                ),
-                buttonText = stringResource(R.string.button_block_other_model),
-                onClick = onClickDealer,
-                secondButtonText = stringResource(R.string.second_button_block_other_model),
-                onSecondClick = { openUri(context, "https://t.me/odesfamily") }
-            )
+            Box(
+                modifier = Modifier.bringIntoViewRequester(orderFormRequester)
+            ) {
+                ProductOrderForm(
+                    dataProduct.fullName,
+                    onClickPrivacy,
+                    onClickAgreement
+                )
+            }
+
             ProductAdvantagesSection(
                 paddingHorizontal = 0.dp,
                 onClickDealer = onClickDealer,

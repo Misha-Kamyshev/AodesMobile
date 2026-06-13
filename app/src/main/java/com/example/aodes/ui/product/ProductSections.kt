@@ -37,7 +37,11 @@ fun ProductSection(
 }
 
 @Composable
-fun ProductHeroSection(dataProduct: DataProductDetail) {
+fun ProductHeroSection(
+    dataProduct: DataProductDetail,
+    onClickDealer: () -> Unit,
+    onClickOrder: () -> Unit
+) {
     var selectedColorIndex by remember { mutableIntStateOf(0) }
     val baseImage = dataProduct.linkPreviewImage
         ?: dataProduct.linkPreviewImages.getOrNull(selectedColorIndex)
@@ -81,10 +85,11 @@ fun ProductHeroSection(dataProduct: DataProductDetail) {
                     dataProduct.fullName,
                     dataProduct.price,
                     dataProduct.colors,
-                    selectedColorIndex
-                ) { index ->
-                    selectedColorIndex = index
-                }
+                    selectedColorIndex,
+                    onClickColor = { selectedColorIndex = it },
+                    onClickDealer = onClickDealer,
+                    onClickOrder = onClickOrder
+                )
             }
         }
     }

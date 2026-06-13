@@ -116,7 +116,9 @@ fun CardMainInfoProduct(
     price: Int,
     colors: List<String>,
     selectedIndex: Int,
-    onClickColor: (Int) -> Unit
+    onClickColor: (Int) -> Unit,
+    onClickDealer: () -> Unit,
+    onClickOrder: () -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -215,45 +217,31 @@ fun CardMainInfoProduct(
                 }
             }
             Button(
-                onClick = {},
+                onClick = { onClickDealer() },
                 modifier = Modifier
                     .padding(top = 20.dp)
                     .fillMaxWidth()
                     .height(50.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Red
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 )
-            ) { Text(stringResource(R.string.product_button_find_dealer)) }
-            Row(
-                Modifier
-                    .padding(top = 10.dp)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
-                Button(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(40.dp),
-                    onClick = {},
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Transparent,
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    ),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                ) { Text(text = stringResource(R.string.product_button_compare)) }
-                Button(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(40.dp),
-                    onClick = {},
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Transparent,
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    ),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                ) {
-                    Text(stringResource(R.string.product_button_favorite))
-                }
+                Text(stringResource(R.string.product_button_find_dealer))
+            }
+            Button(
+                onClick = { onClickOrder() },
+                modifier = Modifier
+                    .padding(top = 10.dp)
+                    .fillMaxWidth()
+                    .height(50.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Transparent,
+                    contentColor = MaterialTheme.colorScheme.onBackground
+                ),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+            ) {
+                Text(stringResource(R.string.product_button_order))
             }
         }
     }

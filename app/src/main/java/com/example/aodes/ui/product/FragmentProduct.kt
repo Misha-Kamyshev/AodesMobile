@@ -70,6 +70,9 @@ class FragmentProduct : Fragment() {
                                 (activity as FragmentNavigator).openDetailFragment(
                                     newInstance(idProduct)
                                 )
+                            },
+                            onClickAgreement = {
+                                //todo
                             }
                         )
                     }

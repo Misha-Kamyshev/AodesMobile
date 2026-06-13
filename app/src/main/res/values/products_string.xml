@@ -5,6 +5,7 @@
     <string name="product_color_label">Цвет</string>
     <string name="product_price_value">450 000 P</string>
     <string name="product_button_find_dealer">Найти диллера</string>
+    <string name="product_button_order">Зарезервировать</string>
     <string name="product_button_compare">Сравнить</string>
     <string name="product_button_favorite">В избранное</string>
 
@@ -41,8 +42,15 @@
     <string name="title_block_other_model">Другие модели в линейке</string>
     <string name="colored_title_block_other_model">Другие модели</string>
 
-    <string name="button_block_other_model">Найти дилера</string>
-    <string name="second_button_block_other_model">Сообщество в телеграм</string>
+    <string name="colored_full_text_block_order_product">Зарезервируйте</string>
+
+    <string name="description_block_order_product">Команда AODES MDV готова зарезервировать технику
+        в любое время.\nМы зарезервируем технику и свяжемся с вами в кратчайшие сроки.</string>
+    <string name="colored_description_block_order_product">AODES MDV</string>
+
+    <string name="button_block_order_product">Отправить заявку</string>
+
+    <string name="ok_text_block_order_product">Ваша заявка зарегистрирована,\nв ближайшее время с вами свяжется специалист</string>
 
     <string name="title_block_search_dealers">Поиск дилера AODES в вашем городе</string>
     <string name="colored_title_block_search_dealers">Поиск дилера</string>
