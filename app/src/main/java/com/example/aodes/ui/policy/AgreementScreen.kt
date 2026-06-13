@@ -38,7 +38,8 @@ fun AgreementScreen(data: List<BlockPolicy>) {
                         )
                     )
                 ),
-                painter = painterResource(R.drawable.bg_banner_contacts)
+                painter = painterResource(R.drawable.bg_banner_contacts),
+                modifier = Modifier.padding(bottom = 10.dp)
             )
         }
         items(data) { block ->

@@ -13,6 +13,7 @@ import androidx.fragment.app.activityViewModels
 import com.example.aodes.ui.common.components.UiStateScreen
 import com.example.aodes.ui.common.navigator.FragmentNavigator
 import com.example.aodes.ui.common.state.UiState
+import com.example.aodes.ui.policy.FragmentAgreement
 import com.example.aodes.ui.policy.FragmentPrivacy
 import com.example.aodes.ui.theme.AodesTheme
 import com.example.aodes.ui.viewmodel.ProductDetailViewModel
@@ -72,7 +73,9 @@ class FragmentProduct : Fragment() {
                                 )
                             },
                             onClickAgreement = {
-                                //todo
+                                (activity as FragmentNavigator).openDetailFragment(
+                                    FragmentAgreement()
+                                )
                             }
                         )
                     }
