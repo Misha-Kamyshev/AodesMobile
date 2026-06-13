@@ -10,6 +10,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -34,6 +38,8 @@ fun BlockFeedback(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     val coloredDescription = stringResource(R.string.contacts_feedback_description_colored)
     val startIndex = descriptionText.indexOf(coloredDescription)
 
+    var flagOk by remember { mutableStateOf(false) }
+
     Column(
         Modifier
             .fillMaxWidth()
@@ -50,38 +56,63 @@ fun BlockFeedback(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
             painter = painterResource(R.drawable.bg_contacts),
             contentDescription = stringResource(R.string.image_background)
         )
-        Text(
-            modifier = Modifier.padding(bottom = 15.dp).padding(horizontal = 10.dp),
-            text = buildAnnotatedText(
-                fullText = titleText,
-                spans = listOf(
-                    DataSpanConfig(
-                        start = titleText.indexOf(coloredTitle),
-                        end = titleText.length,
-                        color = MaterialTheme.colorScheme.primary
+        if (!flagOk) {
+            Text(
+                modifier = Modifier
+                    .padding(bottom = 15.dp)
+                    .padding(horizontal = 10.dp),
+                text = buildAnnotatedText(
+                    fullText = titleText,
+                    spans = listOf(
+                        DataSpanConfig(
+                            start = titleText.indexOf(coloredTitle),
+                            end = titleText.length,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                     )
-                )
-            ),
-            color = Color.White,
-            fontWeight = FontWeight.Bold,
-            fontSize = 22.sp,
-        )
-        Text(
-            modifier = Modifier.padding(bottom = 20.dp).padding(horizontal = 10.dp),
-            text = buildAnnotatedText(
-                fullText = descriptionText,
-                spans = listOf(
-                    DataSpanConfig(
-                        start = startIndex,
-                        end = startIndex + coloredDescription.length,
-                        color = MaterialTheme.colorScheme.primary
+                ),
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 22.sp,
+            )
+            Text(
+                modifier = Modifier
+                    .padding(bottom = 20.dp)
+                    .padding(horizontal = 10.dp),
+                text = buildAnnotatedText(
+                    fullText = descriptionText,
+                    spans = listOf(
+                        DataSpanConfig(
+                            start = startIndex,
+                            end = startIndex + coloredDescription.length,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                     )
-                )
-            ),
-            fontSize = 15.sp,
-            color = Color.White,
-            style = TextStyle(lineHeight = 17.sp)
-        )
-        ContactsForm(onClickPrivacy, onClickAgreement)
+                ),
+                fontSize = 15.sp,
+                color = MaterialTheme.colorScheme.onPrimary,
+                lineHeight = 17.sp
+            )
+            ContactsForm(onClickPrivacy, onClickAgreement) { flagOk = true }
+        } else {
+            Text(
+                modifier = Modifier
+                    .padding(bottom = 15.dp)
+                    .padding(horizontal = 10.dp),
+                text = stringResource(R.string.contacts_feedback_ok_title),
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 22.sp
+            )
+            Text(
+                modifier = Modifier
+                    .padding(bottom = 20.dp)
+                    .padding(horizontal = 10.dp),
+                text = stringResource(R.string.contacts_feedback_ok_text),
+                fontSize = 15.sp,
+                color = MaterialTheme.colorScheme.onPrimary,
+                lineHeight = 17.sp
+            )
+        }
     }
 }

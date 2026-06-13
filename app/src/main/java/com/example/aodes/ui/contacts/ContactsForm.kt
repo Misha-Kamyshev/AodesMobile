@@ -1,8 +1,13 @@
 package com.example.aodes.ui.contacts
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,17 +20,23 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.aodes.R
 import com.example.aodes.ui.common.components.AgreementCheckbox
 import com.example.aodes.ui.common.components.Dropdown
 import com.example.aodes.ui.common.components.TextInput
 
 @Composable
-fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
+fun ContactsForm(
+    onClickPrivacy: () -> Unit,
+    onClickAgreement: () -> Unit,
+    onClickButtonSend: () -> Unit
+) {
     val listItemsQuestion = stringArrayResource(R.array.contacts_form_question_items).toList()
-    val listItemsRegion = stringArrayResource(R.array.contacts_form_region_items).toList()
+    val listItemsRegion = stringArrayResource(R.array.form_region_items).toList()
 
     var selectedQuestion by remember { mutableStateOf<String?>(null) }
     var selectedRegion by remember { mutableStateOf<String?>(null) }
@@ -91,7 +102,7 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     Dropdown(
         items = listItemsRegion,
         selectedItem = selectedRegion,
-        placeholder = stringResource(R.string.contacts_form_placeholder_items_region),
+        placeholder = stringResource(R.string.form_placeholder_items_region),
         onItemSelected = { selectedRegion = it },
         modifier = Modifier
             .padding(bottom = 10.dp)
@@ -100,7 +111,7 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     TextInput(
         isEmpty = textCity.isEmpty(),
         state = stateCity,
-        placeholder = stringResource(R.string.contacts_form_placeholder_city),
+        placeholder = stringResource(R.string.form_placeholder_city),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -108,7 +119,7 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     TextInput(
         isEmpty = textFIO.isEmpty(),
         state = stateFIO,
-        placeholder = stringResource(R.string.contacts_form_placeholder_fio),
+        placeholder = stringResource(R.string.form_placeholder_fio),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -116,7 +127,7 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     TextInput(
         isEmpty = textPhone.isEmpty(),
         state = statePhone,
-        placeholder = stringResource(R.string.contacts_form_placeholder_phone),
+        placeholder = stringResource(R.string.form_placeholder_phone),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -124,7 +135,7 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
     TextInput(
         isEmpty = textEmail.isEmpty(),
         state = stateEmail,
-        placeholder = stringResource(R.string.contacts_form_placeholder_e_mail),
+        placeholder = stringResource(R.string.form_placeholder_e_mail),
         modifier = Modifier
             .padding(bottom = 10.dp)
             .padding(horizontal = 10.dp)
@@ -149,4 +160,28 @@ fun ContactsForm(onClickPrivacy: () -> Unit, onClickAgreement: () -> Unit) {
         onCheckedChange = { stateCheckedTwo = it },
         text = textCheckedTwo
     )
+    if (stateCheckedOne && stateCheckedTwo &&
+        !textCity.isEmpty() && !textFIO.isEmpty() &&
+        !textEmail.isEmpty() && !textPhone.isEmpty() &&
+        !selectedRegion.isNullOrEmpty() && !selectedQuestion.isNullOrEmpty()
+    ) {
+        Button(
+            onClick = { onClickButtonSend() },
+            modifier = Modifier
+                .padding(horizontal = 10.dp)
+                .fillMaxWidth()
+                .padding(bottom = 10.dp),
+            shape = RoundedCornerShape(50),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            Text(
+                text = stringResource(R.string.contacts_form_text_button),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        }
+    }
 }

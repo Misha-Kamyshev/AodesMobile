@@ -9,8 +9,7 @@
         <item>Другой вопрос</item>
     </string-array>
 
-    <string-array name="contacts_form_region_items">
-        <item>Выберите ваш регион</item>
+    <string-array name="form_region_items">
         <item>Республика Алтай</item>
         <item>Алтайский край</item>
         <item>Амурская область</item>
@@ -52,11 +51,11 @@
     </string-array>
 
     <string name="contacts_form_placeholder_items_question">Тип вопроса</string>
-    <string name="contacts_form_placeholder_items_region">Выберите ваш регион</string>
-    <string name="contacts_form_placeholder_city">Ваш город*</string>
-    <string name="contacts_form_placeholder_fio">Ваше ФИО*</string>
-    <string name="contacts_form_placeholder_phone">Ваш телефон*</string>
-    <string name="contacts_form_placeholder_e_mail">Ваш E-mail*</string>
+    <string name="form_placeholder_items_region">Выберите ваш регион</string>
+    <string name="form_placeholder_city">Ваш город*</string>
+    <string name="form_placeholder_fio">Ваше ФИО*</string>
+    <string name="form_placeholder_phone">Ваш телефон*</string>
+    <string name="form_placeholder_e_mail">Ваш E-mail*</string>
     <string name="contacts_form_placeholder_appeal">Текст обращения*</string>
 
     <string name="contacts_form_text_1_link">Я даю свое согласие на обработку персональных данных </string>
@@ -67,13 +66,18 @@
     </string>
     <string name="contacts_form_text_2_link">в политике компании в отношении обработки персональных данных*</string>
 
+    <string name="contacts_form_text_button">Отправить</string>
+
     <string name="contacts_feedback_title">Обратная связь</string>
     <string name="contacts_feedback_title_colored">связь</string>
     <string name="contacts_feedback_description">Команда AODES MDV готова ответить на любые ваши
-        вопросы о поставляемой продукции или сотрудничестве.\nМы рассмотрим обращение и свяжемся с
-        вами в кратчайшие сроки.
+        вопросы о поставляемой продукции или сотрудничестве.\nМы рассмотрим обращение и свяжемся
+        с вами в кратчайшие сроки.
     </string>
     <string name="contacts_feedback_description_colored">AODES MDV</string>
+
+    <string name="contacts_feedback_ok_title">Сообщение отправлено</string>
+    <string name="contacts_feedback_ok_text">Спасибо! Ваше обращение успешно отправлено. Наши специалисты рассмотрят его и свяжутся с вами в кратчайшие сроки.</string>
 
     <string name="contacts_info_legal_address_title">Юр. адрес</string>
     <string name="contacts_info_legal_address_value">115184, Россия, г. Москва, вн.тер.г. Муниципальный округ Замоскворечье, ул. Малая Ордынка, д. 27/5-3 стр. 1, помещ. 1/1</string>
