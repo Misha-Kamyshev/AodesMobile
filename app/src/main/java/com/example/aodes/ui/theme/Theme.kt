@@ -37,17 +37,14 @@ private val DarkColorScheme = darkColorScheme(
 
 @Immutable
 data class AodesExtraColors(
-    val searchFieldBackground: Color,
     val heroBackground: Color
 )
 
 private val LightExtraColors = AodesExtraColors(
-    searchFieldBackground = BackgroundSearchEditLight,
     heroBackground = DarkBlue
 )
 
 private val DarkExtraColors = AodesExtraColors(
-    searchFieldBackground = BackgroundSearchEditDark,
     heroBackground = BackgroundToolbarsDark
 )
 
